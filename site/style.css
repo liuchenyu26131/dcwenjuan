@@ -3045,8 +3045,104 @@ main {
   font-size: 14px;
 }
 
+.quorum-reference .quorum-reference-note {
+  color: #c7c1ba;
+}
+
+.inventory-panel {
+  margin-top: 12px;
+  padding: 22px 23px 18px;
+  background: #fffaf4;
+  border: 1px solid var(--line);
+  border-top: 4px solid #f25c05;
+  border-radius: 8px;
+}
+
+.inventory-panel .quorum-reference-head span {
+  color: #b74606;
+}
+
+.inventory-panel .quorum-reference-head h3 {
+  color: #181818;
+}
+
+.inventory-panel .quorum-reference-head p {
+  color: #625d56;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.inventory-grid > div {
+  min-width: 0;
+  padding: 13px;
+  background: #fff;
+  border: 1px solid #eadfd3;
+  border-radius: 6px;
+}
+
+.inventory-grid span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #5b554f;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.inventory-grid svg {
+  color: #ef610a;
+  font-size: 15px;
+}
+
+.inventory-grid strong {
+  display: block;
+  margin-top: 7px;
+  color: #1b1b1b;
+  font: 700 23px/1.2 Georgia, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.inventory-grid small {
+  color: #817a72;
+  font-size: 9px;
+}
+
+.inventory-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.inventory-checks span {
+  padding: 6px 10px;
+  color: #706a64;
+  background: #f1ece5;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.inventory-checks span.ok {
+  color: #754000;
+  background: #ffe1bd;
+}
+
+.inventory-checks span.fail {
+  color: #9d2d20;
+  background: #ffe1d8;
+}
+
 @media (max-width: 760px) {
   .quorum-reference {
+    padding: 19px 16px 16px;
+  }
+
+  .inventory-panel {
     padding: 19px 16px 16px;
   }
 
@@ -3063,12 +3159,20 @@ main {
     grid-template-columns: 1fr 1fr;
   }
 
+  .inventory-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .quorum-reference-grid > div {
     padding: 12px;
   }
 
   .quorum-reference-grid strong {
     font-size: 20px;
+  }
+
+  .inventory-grid strong {
+    font-size: 19px;
   }
 }
 

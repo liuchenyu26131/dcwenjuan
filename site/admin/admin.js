@@ -113,11 +113,20 @@
   $("saveSettings").addEventListener("click", async () => {
     const eligibleTotal = Number($("eligibleTotal").value);
     const totalArea = Number($("totalArea").value);
-    if (!Number.isInteger(eligibleTotal) || eligibleTotal <= 0) { toast("请输入有效的总业主代表数"); return; }
-    if (!Number.isFinite(totalArea) || totalArea <= 0) { toast("请输入有效的专有部分总面积"); return; }
+    const totalBuildings = Number($("totalBuildings").value);
+    const totalHouseholds = Number($("totalHouseholds").value);
+    const soldHouseholds = Number($("soldHouseholds").value);
+    const unsoldHouseholds = Number($("unsoldHouseholds").value);
+    const soldArea = Number($("soldArea").value);
+    const unsoldArea = Number($("unsoldArea").value);
+    if (![totalBuildings, totalHouseholds, eligibleTotal].every((v) => Number.isInteger(v) && v > 0)) { toast("总楼栋、总户数、总业主代表数必须为正整数"); return; }
+    if (![soldHouseholds, unsoldHouseholds].every((v) => Number.isInteger(v) && v >= 0)) { toast("已售户数、未售户数必须为非负整数"); return; }
+    if (![totalArea, soldArea, unsoldArea].every((v) => Number.isFinite(v) && v >= 0) || totalArea <= 0) { toast("面积必须为有效数字"); return; }
+    if (soldHouseholds + unsoldHouseholds !== totalHouseholds) { toast(`户数不闭合：${soldHouseholds} + ${unsoldHouseholds} 不等于 ${totalHouseholds}`); return; }
+    if (Math.abs(totalArea - soldArea - unsoldArea) >= 0.1) { toast("面积不闭合：已售面积 + 未售面积应等于总面积"); return; }
     try {
-      await request("/api/admin/settings", { method: "POST", body: JSON.stringify({ eligibleTotal, totalArea }) });
-      $("settingsMessage").textContent = "已保存，公开看板将实时读取";
+      await request("/api/admin/settings", { method: "POST", body: JSON.stringify({ eligibleTotal, totalArea, totalBuildings, totalHouseholds, soldHouseholds, unsoldHouseholds, soldArea, unsoldArea }) });
+      $("settingsMessage").textContent = "正式基数已保存，户数与面积均通过闭合校验";
       $("settingsMessage").className = "message ok";
       toast("正式基数已保存");
     } catch (error) { $("settingsMessage").textContent = error.message; $("settingsMessage").className = "message error"; }
@@ -127,8 +136,7 @@
     if (!confirm("确定重置公开看板基数？总业主代表数和专有部分总面积将恢复为“待设置”，不会删除登记记录。")) return;
     try {
       await request("/api/admin/settings/reset", { method: "POST", body: "{}" });
-      $("eligibleTotal").value = "";
-      $("totalArea").value = "";
+      ["eligibleTotal", "totalArea", "totalBuildings", "totalHouseholds", "soldHouseholds", "unsoldHouseholds", "soldArea", "unsoldArea"].forEach((id) => { $(id).value = ""; });
       $("settingsMessage").textContent = "基数已重置，公开看板恢复为待设置";
       $("settingsMessage").className = "message ok";
       toast("公开看板基数已重置");

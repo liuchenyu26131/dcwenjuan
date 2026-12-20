@@ -219,6 +219,40 @@
     setText("quorumReferenceNote", totalPeople > 0 && totalArea > 0
       ? "按当前正式清册基数计算：参与人数不得少于 " + integer(quorum.requiredPeople) + " 人，且参与专有部分面积不得少于 " + decimal(quorum.requiredArea) + "㎡。这只是参与门槛，最终是否通过还须满足参与者同意比例。"
       : "正式清册基数尚未填写完整，暂不能计算参与门槛。");
+    const inventory = data.inventory || {};
+    const invBuildings = number(inventory.totalBuildings);
+    const invHouseholds = number(inventory.totalHouseholds);
+    const invSoldHouseholds = number(inventory.soldHouseholds);
+    const invUnsoldHouseholds = number(inventory.unsoldHouseholds);
+    const invTotalArea = number(inventory.totalArea);
+    const invSoldArea = number(inventory.soldArea);
+    const invUnsoldArea = number(inventory.unsoldArea);
+    setText("invBuildings", invBuildings > 0 ? integer(invBuildings) : "待设置");
+    setText("invHouseholds", invHouseholds > 0 ? integer(invHouseholds) : "待设置");
+    setText("invSoldHouseholds", invHouseholds > 0 ? integer(invSoldHouseholds) : "待设置");
+    setText("invUnsoldHouseholds", invHouseholds > 0 ? integer(invUnsoldHouseholds) : "待设置");
+    setText("invTotalArea", invTotalArea > 0 ? decimal(invTotalArea) : "待设置");
+    setText("invSoldArea", invTotalArea > 0 ? decimal(invSoldArea) : "待设置");
+    setText("invUnsoldArea", invTotalArea > 0 ? decimal(invUnsoldArea) : "待设置");
+    const householdsCheck = byId("householdsCheck");
+    const areaCheck = byId("areaCheck");
+    if (invHouseholds > 0) {
+      const ok = Boolean(inventory.householdsReconciled);
+      householdsCheck.className = ok ? "ok" : "fail";
+      householdsCheck.textContent = ok ? "✓ 户数闭合：已售 " + integer(invSoldHouseholds) + " + 未售 " + integer(invUnsoldHouseholds) + " = " + integer(invHouseholds) + " 户" : "× 户数不闭合，请核对分类口径";
+    } else {
+      householdsCheck.className = "";
+      householdsCheck.textContent = "户数闭合校验：待录入";
+    }
+    if (invTotalArea > 0) {
+      const ok = Boolean(inventory.areaReconciled);
+      areaCheck.className = ok ? "ok" : "fail";
+      areaCheck.textContent = ok ? "✓ 面积闭合：已售 " + decimal(invSoldArea) + " + 未售 " + decimal(invUnsoldArea) + " = " + decimal(invTotalArea) + "㎡" : "× 面积不闭合，请核对面积口径";
+    } else {
+      areaCheck.className = "";
+      areaCheck.textContent = "面积闭合校验：待录入";
+    }
+    if (inventory.note) setText("inventoryNote", inventory.note + " 如含安置房、自持房等其他类别，应先按正式分类说明口径，不能强行凑数。");
     const phaseBox = byId("phaseBreakdown");
     const capacityBox = byId("capacityBreakdown");
     phaseBox.replaceChildren();

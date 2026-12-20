@@ -27,7 +27,17 @@
 
     <section class="panel" id="settingsPanel" hidden>
       <div class="panel-title"><span>03</span><div><h2>公开看板设置</h2><p>应登记总数必须来自正式业主清册或筹备组确认口径。</p></div></div>
-      <div class="key-row"><input id="eligibleTotal" type="number" min="1" step="1" placeholder="总业主代表数"><input id="totalArea" type="number" min="0.01" step="0.01" placeholder="专有部分总面积（㎡）"><button class="btn primary" id="saveSettings" type="button">保存正式基数</button><button class="btn danger" id="resetSettings" type="button">重置基数</button><span id="settingsMessage" class="message"></span></div>
+      <div class="settings-grid">
+        <label><span>总楼栋数</span><input id="totalBuildings" type="number" min="1" step="1" placeholder="栋"></label>
+        <label><span>总户数</span><input id="totalHouseholds" type="number" min="1" step="1" placeholder="户"></label>
+        <label><span>已售户数</span><input id="soldHouseholds" type="number" min="0" step="1" placeholder="户"></label>
+        <label><span>未售户数</span><input id="unsoldHouseholds" type="number" min="0" step="1" placeholder="户"></label>
+        <label><span>总业主代表数</span><input id="eligibleTotal" type="number" min="1" step="1" placeholder="人"></label>
+        <label><span>专有部分总面积</span><input id="totalArea" type="number" min="0.01" step="0.01" placeholder="㎡"></label>
+        <label><span>已售对应面积</span><input id="soldArea" type="number" min="0" step="0.01" placeholder="㎡"></label>
+        <label><span>未售对应面积</span><input id="unsoldArea" type="number" min="0" step="0.01" placeholder="㎡"></label>
+      </div>
+      <div class="row-actions wrap"><button class="btn primary" id="saveSettings" type="button">保存正式基数</button><button class="btn danger" id="resetSettings" type="button">重置基数</button><span id="settingsMessage" class="message"></span></div>
       <p class="message">公开接口只显示提交数、核验数、分期分栋统计和参与人身份数量，不返回姓名、房号、逐户面积或回执。</p>
     </section>
   </main>

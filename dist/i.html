@@ -3054,8 +3054,104 @@ main {
   font-size: 14px;
 }
 
+.quorum-reference .quorum-reference-note {
+  color: #c7c1ba;
+}
+
+.inventory-panel {
+  margin-top: 12px;
+  padding: 22px 23px 18px;
+  background: #fffaf4;
+  border: 1px solid var(--line);
+  border-top: 4px solid #f25c05;
+  border-radius: 8px;
+}
+
+.inventory-panel .quorum-reference-head span {
+  color: #b74606;
+}
+
+.inventory-panel .quorum-reference-head h3 {
+  color: #181818;
+}
+
+.inventory-panel .quorum-reference-head p {
+  color: #625d56;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.inventory-grid > div {
+  min-width: 0;
+  padding: 13px;
+  background: #fff;
+  border: 1px solid #eadfd3;
+  border-radius: 6px;
+}
+
+.inventory-grid span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #5b554f;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.inventory-grid svg {
+  color: #ef610a;
+  font-size: 15px;
+}
+
+.inventory-grid strong {
+  display: block;
+  margin-top: 7px;
+  color: #1b1b1b;
+  font: 700 23px/1.2 Georgia, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.inventory-grid small {
+  color: #817a72;
+  font-size: 9px;
+}
+
+.inventory-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.inventory-checks span {
+  padding: 6px 10px;
+  color: #706a64;
+  background: #f1ece5;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.inventory-checks span.ok {
+  color: #754000;
+  background: #ffe1bd;
+}
+
+.inventory-checks span.fail {
+  color: #9d2d20;
+  background: #ffe1d8;
+}
+
 @media (max-width: 760px) {
   .quorum-reference {
+    padding: 19px 16px 16px;
+  }
+
+  .inventory-panel {
     padding: 19px 16px 16px;
   }
 
@@ -3072,12 +3168,20 @@ main {
     grid-template-columns: 1fr 1fr;
   }
 
+  .inventory-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .quorum-reference-grid > div {
     padding: 12px;
   }
 
   .quorum-reference-grid strong {
     font-size: 20px;
+  }
+
+  .inventory-grid strong {
+    font-size: 19px;
   }
 }
 
@@ -3860,6 +3964,27 @@ body {
               <p class="quorum-reference-note"><i data-lucide="info"></i><span id="quorumReferenceNote">管理员尚未录入正式清册基数。</span></p>
             </div>
 
+            <div class="inventory-panel">
+              <div class="quorum-reference-head">
+                <div><span>建设单位提供 · 筹备组核对</span><h3>小区基础数据核验</h3></div>
+                <p>物业公司应配合核对交付和经营数据，但楼栋、户数、已售未售及面积应以建设单位资料、规划测绘、网签交付记录和筹备组确认的正式清册为依据。</p>
+              </div>
+              <div class="inventory-grid">
+                <div><span><i data-lucide="building-2"></i>总楼栋数</span><strong id="invBuildings">—</strong><small>栋</small></div>
+                <div><span><i data-lucide="users-round"></i>总户数</span><strong id="invHouseholds">—</strong><small>户</small></div>
+                <div><span><i data-lucide="badge-check"></i>已售户数</span><strong id="invSoldHouseholds">—</strong><small>户</small></div>
+                <div><span><i data-lucide="inbox"></i>未售户数</span><strong id="invUnsoldHouseholds">—</strong><small>户</small></div>
+                <div><span><i data-lucide="ruler"></i>总专有面积</span><strong id="invTotalArea">—</strong><small>㎡</small></div>
+                <div><span><i data-lucide="badge-check"></i>已售对应面积</span><strong id="invSoldArea">—</strong><small>㎡</small></div>
+                <div><span><i data-lucide="inbox"></i>未售对应面积</span><strong id="invUnsoldArea">—</strong><small>㎡</small></div>
+              </div>
+              <div class="inventory-checks">
+                <span id="householdsCheck"><i data-lucide="circle-minus"></i>户数闭合校验：待录入</span>
+                <span id="areaCheck"><i data-lucide="circle-minus"></i>面积闭合校验：待录入</span>
+              </div>
+              <p class="quorum-reference-note"><i data-lucide="info"></i><span id="inventoryNote">正式资料尚未完整录入。已售、未售应为互斥且穷尽的分类；如含安置房、自持房等其他类别，应先按正式分类说明口径，不能强行凑数。</span></p>
+            </div>
+
             <div class="dashboard-footnotes">
               <div><i data-lucide="database"></i><p><strong>数据口径</strong><span id="dashAreaNote">自报房产证面积只作家庭登记和核验，不公开逐户面积，也不直接作为法定表决面积。</span></p></div>
               <div><i data-lucide="shield-check"></i><p><strong>隐私边界</strong><span>公开页面只读取汇总 JSON，不读取管理员私钥、个人登记码、姓名、房号或者逐户面积。</span></p></div>
@@ -4513,6 +4638,40 @@ body {
     setText("quorumReferenceNote", totalPeople > 0 && totalArea > 0
       ? "按当前正式清册基数计算：参与人数不得少于 " + integer(quorum.requiredPeople) + " 人，且参与专有部分面积不得少于 " + decimal(quorum.requiredArea) + "㎡。这只是参与门槛，最终是否通过还须满足参与者同意比例。"
       : "正式清册基数尚未填写完整，暂不能计算参与门槛。");
+    const inventory = data.inventory || {};
+    const invBuildings = number(inventory.totalBuildings);
+    const invHouseholds = number(inventory.totalHouseholds);
+    const invSoldHouseholds = number(inventory.soldHouseholds);
+    const invUnsoldHouseholds = number(inventory.unsoldHouseholds);
+    const invTotalArea = number(inventory.totalArea);
+    const invSoldArea = number(inventory.soldArea);
+    const invUnsoldArea = number(inventory.unsoldArea);
+    setText("invBuildings", invBuildings > 0 ? integer(invBuildings) : "待设置");
+    setText("invHouseholds", invHouseholds > 0 ? integer(invHouseholds) : "待设置");
+    setText("invSoldHouseholds", invHouseholds > 0 ? integer(invSoldHouseholds) : "待设置");
+    setText("invUnsoldHouseholds", invHouseholds > 0 ? integer(invUnsoldHouseholds) : "待设置");
+    setText("invTotalArea", invTotalArea > 0 ? decimal(invTotalArea) : "待设置");
+    setText("invSoldArea", invTotalArea > 0 ? decimal(invSoldArea) : "待设置");
+    setText("invUnsoldArea", invTotalArea > 0 ? decimal(invUnsoldArea) : "待设置");
+    const householdsCheck = byId("householdsCheck");
+    const areaCheck = byId("areaCheck");
+    if (invHouseholds > 0) {
+      const ok = Boolean(inventory.householdsReconciled);
+      householdsCheck.className = ok ? "ok" : "fail";
+      householdsCheck.textContent = ok ? "✓ 户数闭合：已售 " + integer(invSoldHouseholds) + " + 未售 " + integer(invUnsoldHouseholds) + " = " + integer(invHouseholds) + " 户" : "× 户数不闭合，请核对分类口径";
+    } else {
+      householdsCheck.className = "";
+      householdsCheck.textContent = "户数闭合校验：待录入";
+    }
+    if (invTotalArea > 0) {
+      const ok = Boolean(inventory.areaReconciled);
+      areaCheck.className = ok ? "ok" : "fail";
+      areaCheck.textContent = ok ? "✓ 面积闭合：已售 " + decimal(invSoldArea) + " + 未售 " + decimal(invUnsoldArea) + " = " + decimal(invTotalArea) + "㎡" : "× 面积不闭合，请核对面积口径";
+    } else {
+      areaCheck.className = "";
+      areaCheck.textContent = "面积闭合校验：待录入";
+    }
+    if (inventory.note) setText("inventoryNote", inventory.note + " 如含安置房、自持房等其他类别，应先按正式分类说明口径，不能强行凑数。");
     const phaseBox = byId("phaseBreakdown");
     const capacityBox = byId("capacityBreakdown");
     phaseBox.replaceChildren();
