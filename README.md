@@ -5,16 +5,18 @@
 ## 一、线上入口
 
 ```text
-推荐业主入口：  https://sps.yy-gp.com/hklmf/i.html （上传最新 dist/i.html）
+推荐业主入口：  https://sps.yy-gp.com/h3reo/i.html （用最新 dist/i.html 覆盖）
 管理员台账：    https://hexi.ominivita.ltd:8443/admin.html
 后端接口：      https://hexi.ominivita.ltd:8443/api/progress
 ```
 
 `ominivita.ltd` 未办理ICP备案，直接作为微信内顶级网页可能触发安全提醒。因此推荐把业主指南和登记表部署在已有的 `sps.yy-gp.com` 静态入口，页面在后台调用 `hexi.ominivita.ltd:8443/api/*`。后端域名只用于跨域接口，不直接发给业主在微信中打开。
 
+业主入口使用 `/h3reo/i.html`。`/hklmf/i.html` 当前仍是旧的管理员页面，不要再作为指南链接发送给业主。静态服务器上必须用本项目最新的 `dist/i.html` 覆盖 `/h3reo/i.html`，否则业主看到的仍是旧版指南。
+
 当前后端只提供 IPv6 AAAA。支持 IPv6 的设备可以提交登记；只有 IPv4 的网络无法连接后端。管理员页面也只在需要管理时打开，不向业主群发布。
 
-`dist/i.html` 已采用活力橙＋黑色移动端优先界面，并把完整 Lucide 图标库裁剪为页面实际使用的图标子集。单文件约144 KB，相比原始内嵌完整图标库版本减少约69%，不依赖外部图标 CDN。
+`dist/i.html` 已采用活力橙＋黑色移动端优先界面，并把完整 Lucide 图标库裁剪为页面实际使用的图标子集。单文件约159 KB，相比原始内嵌完整图标库版本减少约66%，不依赖外部图标 CDN。
 
 ## 二、系统结构
 
