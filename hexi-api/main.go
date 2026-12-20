@@ -300,6 +300,14 @@ func (a *app) progress(w http.ResponseWriter) {
 		mode = "live"
 		source = "和喜御南台 OpenWrt SQLite 实时汇总"
 	}
+	if submitted > 0 || verified > 0 {
+		mode = "live"
+		if eligible > 0 {
+			source = "和喜御南台 OpenWrt SQLite 实时汇总"
+		} else {
+			source = "SQLite 实时登记（应登记业主代表总数待设置）"
+		}
+	}
 	writeJSON(w, http.StatusOK, map[string]any{
 		"schemaVersion": 2, "dataMode": mode, "updatedAt": time.Now().Format(time.RFC3339), "sourceLabel": source, "scopeLabel": "和喜御南台一二期",
 		"registration": map[string]any{"submitted": submitted, "verified": verified, "eligibleTotal": eligible, "coverageRate": rate},

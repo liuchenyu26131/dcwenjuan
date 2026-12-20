@@ -18,13 +18,9 @@
   window.OWNER_DASHBOARD_CONFIG = Object.freeze({
     apiBaseUrl: "https://hexi.ominivita.ltd:8443",
     directProgressUrl: "https://hexi.ominivita.ltd:8443/api/progress",
-    dataApi: "https://api.github.com/repos/liuchenyu26131/dcwenjuan/contents/dashboard/progress.json?ref=main",
-    dataMirrorUrls: [
-      "https://fastly.jsdelivr.net/gh/liuchenyu26131/dcwenjuan@main/dashboard/progress.json",
-      "https://gcore.jsdelivr.net/gh/liuchenyu26131/dcwenjuan@main/dashboard/progress.json",
-      "https://cdn.jsdelivr.net/gh/liuchenyu26131/dcwenjuan@main/dashboard/progress.json",
-      "https://gh-proxy.com/https://raw.githubusercontent.com/liuchenyu26131/dcwenjuan/main/dashboard/progress.json",
-    ],
+    // 正式看板只读取自托管 SQLite，禁止回退到旧的 GitHub 示例数据。
+    dataApi: "",
+    dataMirrorUrls: [],
     apiRetries: 3,
     retryDelayMs: 700,
     refreshSeconds: 1800,

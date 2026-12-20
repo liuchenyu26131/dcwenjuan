@@ -118,9 +118,6 @@
     if (optionalNumber(data.registration.verified) === null || optionalNumber(data.registration.eligibleTotal) === null) {
       throw new Error("登记人数或应联系基数缺失");
     }
-    if (optionalNumber(data.registration.eligibleTotal) === 0) {
-      throw new Error("应联系业主代表基数不能为零");
-    }
     if (optionalNumber(data.registration.submitted) === null) throw new Error("已提交登记数缺失");
   }
 
@@ -205,8 +202,8 @@
     setText("dashVerified", integer(registration.verified));
     setText("dashSubmitted", integer(registration.submitted));
     setText("dashPending", integer(Math.max(0, number(registration.submitted) - number(registration.verified))));
-    setText("dashEligible", integer(registration.eligibleTotal));
-    setText("dashCoverage", percentage(coverageRate));
+    setText("dashEligible", number(registration.eligibleTotal) > 0 ? integer(registration.eligibleTotal) : "待设置");
+    setText("dashCoverage", number(registration.eligibleTotal) > 0 ? percentage(coverageRate) : "待设置");
     setBar("dashVerifiedBar", coverageRate);
     setText("dashBuildings", integer(data.byBuilding.length));
     setText("dashPhases", data.byPhase.length ? data.byPhase.map((item) => item.phase).join("、") : "暂无");
@@ -380,7 +377,7 @@
 
   async function refresh() {
     const sequence = ++requestSequence;
-    const hasSource = Boolean(config.dataApi) ||
+    const hasSource = Boolean(config.directProgressUrl) || Boolean(config.dataApi) ||
       (Array.isArray(config.dataMirrorUrls) && config.dataMirrorUrls.some(Boolean));
     if (!hasSource) {
       loading.hidden = true;
