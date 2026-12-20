@@ -18,13 +18,14 @@ guide = guide.replace(
   () => inlineStyle("style.css")
 );
 guide = guide.replace(
-  /  <script src="assets\/lucide\.min\.js"><\/script>\r?\n  <script src="registration\.js"><\/script>\r?\n  <script src="dashboard-config\.js"><\/script>\r?\n  <script src="dashboard\.js"><\/script>\r?\n  <script src="guide\.js"><\/script>/,
+  /  <script src="assets\/lucide\.min\.js"><\/script>\r?\n  <script src="registration\.js"><\/script>\r?\n  <script src="dashboard-config\.js"><\/script>\r?\n  <script src="dashboard\.js"><\/script>\r?\n  <script src="guide\.js"><\/script>\r?\n  <script src="read-aloud\.js"><\/script>/,
   () => "  " + inlineScripts(
     ["assets", "lucide-subset.js"],
     ["registration.js"],
     ["dashboard-config.js"],
     ["dashboard.js"],
-    ["guide.js"]
+    ["guide.js"],
+    ["read-aloud.js"]
   )
 );
 writeFileSync(join(distRoot, "i.html"), guide, "utf8");

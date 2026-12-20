@@ -31,15 +31,23 @@
   });
 
   const progressBar = document.getElementById("progressBar");
+  const backTop = document.getElementById("backTop");
   function updateReadingProgress() {
     const doc = document.documentElement;
     const scrollable = doc.scrollHeight - window.innerHeight;
     const progress = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
     progressBar.style.width = progress + "%";
+    if (backTop) backTop.hidden = window.scrollY < 320;
   }
   window.addEventListener("scroll", updateReadingProgress, { passive: true });
   window.addEventListener("resize", updateReadingProgress);
   updateReadingProgress();
+  if (backTop) {
+    backTop.addEventListener("click", () => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
 
   const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
   const observed = tocLinks

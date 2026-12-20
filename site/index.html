@@ -78,6 +78,36 @@
         </div>
       </section>
 
+      <section class="listen-panel" id="listenPanel" aria-label="语音朗读工具">
+        <div class="listen-row">
+          <button class="listen-main" id="speakToggle" type="button" aria-label="朗读全文">
+            <i data-lucide="headset" aria-hidden="true"></i><span id="speakLabel">听全文</span>
+          </button>
+          <div class="listen-controls">
+            <select id="voiceSelect" aria-label="选择朗读音色" title="选择系统提供的中文音色">
+              <option value="">系统默认语音</option>
+            </select>
+            <select id="rateSelect" aria-label="选择朗读语速" title="选择朗读语速">
+              <option value="0.8">0.8×</option>
+              <option value="1" selected>1.0×</option>
+              <option value="1.2">1.2×</option>
+            </select>
+            <button class="listen-stop" id="speakStop" type="button" aria-label="停止朗读" title="停止朗读" disabled>
+              <i data-lucide="x" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div class="speak-progress" id="speakProgress" hidden>
+          <div class="speak-progress-track" id="speakTrack" role="slider" tabindex="0"
+               aria-label="朗读进度，可点击跳转" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+               title="点击跳转到对应段落">
+            <div class="speak-progress-fill" id="speakFill"></div>
+          </div>
+          <p class="speak-progress-text" id="speakProgressText">0 / 0 段 · 0%</p>
+        </div>
+        <p class="listen-hint" id="speakHint" aria-live="polite">准备就绪 · 点击「听全文」开始朗读</p>
+      </section>
+
       <section class="band band-alert" aria-label="优先核对事项">
         <div class="section-inner compact">
           <div class="alert-title"><i data-lucide="scan-search"></i><div><span>先做三件事</span><h2>不要只看群里怎么说，先看正式文件怎么写。</h2></div></div>
@@ -231,7 +261,7 @@
             <article><i data-lucide="monitor-check"></i><h3>电子与书面</h3><p>可用省级电子投票系统或书面方式；普通群接龙、问卷不等于正式电子票。</p></article>
           </div>
 
-          <div class="calculator" aria-labelledby="calcTitle">
+          <div class="calculator" aria-labelledby="calcTitle" data-no-speech>
             <div class="calc-head">
               <div><span class="panel-label-dark">互动工具</span><h3 id="calcTitle">法定门槛计算器</h3></div>
               <p>仅验算法定门槛，不用于采集真实业主信息，也不能代替正式计票。</p>
@@ -274,7 +304,7 @@
             <p>只展示管理员解密、核验并去标识化后的登记汇总。公开数据不包含姓名、房号、逐户面积或者任何个人登记码。</p>
           </div>
 
-          <div class="dashboard-status" id="dashboardStatus">
+          <div class="dashboard-status" id="dashboardStatus" data-no-speech>
             <div class="dashboard-status-main">
               <span class="dashboard-badge" id="dashboardMode">正在读取</span>
               <div><strong id="dashboardUpdated">正在获取最新汇总数据…</strong><span id="dashboardSource">数据来自公开的脱敏汇总文件</span></div>
@@ -282,15 +312,15 @@
             <button class="dashboard-refresh" id="refreshDashboard" type="button"><i data-lucide="refresh-cw"></i><span>刷新数据</span></button>
           </div>
 
-          <div class="dashboard-message" id="dashboardError" hidden>
+          <div class="dashboard-message" id="dashboardError" data-no-speech hidden>
             <i data-lucide="cloud-off"></i>
             <div><strong>暂时无法读取看板数据</strong><p id="dashboardErrorText">请稍后刷新。页面不会用示例数字或者旧数据冒充最新登记结果。</p></div>
           </div>
-          <div class="dashboard-message dashboard-loading" id="dashboardLoading">
+          <div class="dashboard-message dashboard-loading" id="dashboardLoading" data-no-speech>
             <i data-lucide="loader-circle"></i><div><strong>正在同步登记汇总</strong><p>读取过程不需要填写者登录，也不会接触姓名、房号、电话等原始个人信息。</p></div>
           </div>
 
-          <div id="dashboardContent" hidden>
+          <div id="dashboardContent" data-no-speech hidden>
             <div class="dashboard-kpis">
               <article><span class="kpi-label"><i data-lucide="user-round-check"></i>已核验登记</span><div class="kpi-value"><strong id="dashVerified">—</strong><small>户</small></div><div class="kpi-track"><span id="dashVerifiedBar"></span></div><p><b id="dashCoverage">—</b> 占应登记业主代表 <span id="dashEligible">—</span> 户</p></article>
               <article><span class="kpi-label"><i data-lucide="inbox"></i>已导入登记码</span><div class="kpi-value"><strong id="dashSubmitted">—</strong><small>户</small></div><p>其中待核验 <b id="dashPending">—</b> 户</p></article>
@@ -713,6 +743,10 @@
     <span>审阅基准日 2026-12-20 · 非官方文件</span>
   </footer>
 
+  <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部" hidden>
+    <i data-lucide="arrow-down" aria-hidden="true"></i>
+  </button>
+
   <dialog class="registration-dialog" id="registrationDialog" aria-labelledby="registrationTitle">
     <div class="registration-shell">
       <div class="registration-head">
@@ -759,5 +793,6 @@
   <script src="dashboard-config.js"></script>
   <script src="dashboard.js"></script>
   <script src="guide.js"></script>
+  <script src="read-aloud.js"></script>
 </body>
 </html>
