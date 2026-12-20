@@ -3227,6 +3227,203 @@ main {
   line-height: 1.65;
 }
 
+.election-doc-kit {
+  margin-top: 24px;
+  padding: 24px 22px 22px;
+  background: #f6f1eb;
+  border: 1px solid var(--line);
+  border-top: 3px solid #f25c05;
+  border-radius: 7px;
+}
+
+.election-doc-kit-head {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.election-doc-kit-head > span {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #c84a00;
+  background: #fff0e3;
+  border: 1px solid #ffd0ad;
+  border-radius: 7px;
+  font-size: 21px;
+}
+
+.election-doc-kit-head .section-kicker {
+  margin: 0 0 4px;
+  color: #b44908;
+}
+
+.election-doc-kit-head h3 {
+  margin: 0;
+  color: #1d1d1d;
+  font-size: 20px;
+}
+
+.election-doc-kit-head p:not(.section-kicker) {
+  max-width: 760px;
+  margin: 6px 0 0;
+  color: #625b54;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.doc-kit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 9px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #e2d9ce;
+  border-radius: 6px;
+}
+
+.doc-kit-legend small {
+  margin-right: 10px;
+  color: #716961;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.doc-kit-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.doc-kit-tag.legal {
+  color: #9a3d00;
+  background: #ffe9d3;
+  border-color: #ffc995;
+}
+
+.doc-kit-tag.verify {
+  color: #315c54;
+  background: #e5f0ec;
+  border-color: #c7ddd5;
+}
+
+.doc-kit-tag.private {
+  color: #6d4a79;
+  background: #f0e7f4;
+  border-color: #ddc9e6;
+}
+
+.doc-kit-group {
+  margin-top: 22px;
+}
+
+.doc-kit-group > h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 9px;
+  color: #222;
+  font-size: 14px;
+}
+
+.doc-kit-group > h4 span {
+  color: #ef5a07;
+  font: 700 11px Georgia, serif;
+}
+
+.doc-kit-rows {
+  border-top: 1px solid #d8cec3;
+}
+
+.doc-kit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.78fr);
+  gap: 18px;
+  padding: 16px 2px;
+  border-bottom: 1px solid #ded5cb;
+}
+
+.doc-kit-row > div {
+  min-width: 0;
+}
+
+.doc-kit-main .doc-kit-tag {
+  margin-bottom: 6px;
+}
+
+.doc-kit-main strong,
+.doc-kit-source span,
+.doc-kit-check span {
+  display: block;
+}
+
+.doc-kit-main strong {
+  color: #292724;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.doc-kit-main p,
+.doc-kit-source p,
+.doc-kit-check p {
+  margin: 5px 0 0;
+  color: #655e57;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.doc-kit-source,
+.doc-kit-check {
+  padding-left: 15px;
+  border-left: 1px solid #ded5cb;
+}
+
+.doc-kit-source span,
+.doc-kit-check span {
+  color: #b54808;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.doc-kit-check span {
+  color: #315c54;
+}
+
+.doc-kit-warning {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 9px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  color: #5c4b37;
+  background: #fff2dc;
+  border-left: 3px solid #e48216;
+  border-radius: 0 6px 6px 0;
+}
+
+.doc-kit-warning svg {
+  margin-top: 2px;
+  color: #c46807;
+  font-size: 18px;
+}
+
+.doc-kit-warning p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
 @media (max-width: 760px) {
   .quorum-reference {
     padding: 19px 16px 16px;
@@ -3259,6 +3456,56 @@ main {
 
   .candidate-audit-grid article {
     min-height: 0;
+  }
+
+  .election-doc-kit {
+    padding: 19px 15px 17px;
+  }
+
+  .election-doc-kit-head {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .election-doc-kit-head > span {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .election-doc-kit-head h3 {
+    font-size: 17px;
+  }
+
+  .doc-kit-legend {
+    display: block;
+    padding: 11px 12px;
+  }
+
+  .doc-kit-legend .doc-kit-tag {
+    margin: 5px 6px 3px 0;
+  }
+
+  .doc-kit-legend small {
+    display: inline;
+    margin: 0;
+  }
+
+  .doc-kit-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px 0 16px;
+  }
+
+  .doc-kit-source,
+  .doc-kit-check {
+    padding: 10px 0 0;
+    border-top: 1px solid #ded5cb;
+    border-left: 0;
+  }
+
+  .doc-kit-main strong {
+    font-size: 12px;
   }
 
   .quorum-reference-grid > div {
@@ -3983,7 +4230,7 @@ body {
             <p class="calc-warning"><i data-lucide="triangle-alert"></i>默认数字是原指南中的教学示例，不是本小区数据。实际计算应以依法核定并经业主核对的业主清册为准。</p>
           </div>
 
-          <details class="dark-detail">
+          <details class="dark-detail" open>
             <summary><span>人数和面积到底怎么算？展开核对口径</span><i data-lucide="chevron-down"></i></summary>
             <div class="detail-body">
               <div><h4>专有部分面积</h4><p>有登记按不动产登记簿；尚未登记暂按实测面积；尚未实测暂按买卖合同记载。道路、绿地、公共设施等共有部分不计入。</p></div>
@@ -4148,6 +4395,137 @@ body {
             <div class="candidate-request">
               <i data-lucide="clipboard-check"></i>
               <div><strong>业主投票前应取得的正式材料</strong><p>完整最终候选人名单及公示日期、候选人产生方式和推荐记录、资格审核标准与逐项结论、书面履职承诺、利益冲突申报或声明、异议提出与复核记录、最终名单与选票是否一致。</p></div>
+            </div>
+          </div>
+
+          <div class="election-doc-kit">
+            <div class="election-doc-kit-head">
+              <span><i data-lucide="file-search-2"></i></span>
+              <div>
+                <p class="section-kicker">投票前必查清单</p>
+                <h3>谁形成、谁提供、业主查什么</h3>
+                <p>先索取或现场查阅正式原件，再核对日期、印章、版本和公示证据。群内转发的图片、个人口头答复，不能替代筹备组正式文件。</p>
+              </div>
+            </div>
+            <div class="doc-kit-legend" aria-label="清单标记说明">
+              <span class="doc-kit-tag legal">法定公示</span><small>四川条例第二十七条要求在会前十五日于物业服务区域显著位置公示</small>
+              <span class="doc-kit-tag verify">配套核对</span><small>核对真实性、完整性和是否与最终表决文本一致</small>
+              <span class="doc-kit-tag private">仅限授权查阅</span><small>原始个人资料不进入公开网页或业主群</small>
+            </div>
+
+            <section class="doc-kit-group">
+              <h4><span>01</span>组织与会议程序</h4>
+              <div class="doc-kit-rows">
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">配套核对</span><strong>物业服务区域备案和分期、楼栋范围</strong><p>确认“一二期”是否为同一备案服务区域，投票清册是否覆盖全部应参会业主。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>建设单位提供规划、分期和区域基础资料；筹备组核对；街镇、住建部门备案信息用于印证。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>备案名称、四至、分期、楼栋清单是否前后一致。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">公示不少于7日</span><strong>筹备组成立公告、成员名单、分工及组长产生依据</strong><p>筹备组自公告之日起成立，应在六个月内组织召开首次业主大会。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>街道办事处或乡镇人民政府指导成立并公布；社区、建设单位、公安派出所等按职责参加。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>公告日期、成员构成、业主代表比例、分工、组长身份及公告期。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">配套核对</span><strong>第1至第10号公告目录、文本及公示凭证</strong><p>不能只凭公告编号猜测内容，应核对历次文件之间是否衔接、是否有版本变更。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组制作并保存会议决议、公告文本、张贴照片、起止日期和地点记录。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>有无漏号、缺页、事后补造，修改后是否重新公示完整版本。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>首次业主大会会议公告</strong><p>载明会议时间、地点、议题、形式、投票和唱票安排，不得临时增加未公示议题。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组拟制，按条例发布的通知、公告应加盖街道办事处或者乡镇人民政府印章。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>会前是否满十五日、印章是否为街镇印章、现场安排与最终规则是否一致。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="doc-kit-group">
+              <h4><span>02</span>规则与表决文本</h4>
+              <div class="doc-kit-rows">
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>管理规约草案、表决稿及示范文本对照说明</strong><p>决定小区共同事务的基本规则，不能只看标题或最后表决稿。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组起草并公示；住房城乡建设主管部门公布示范文本。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>与示范文本不一致或增减的内容，是否在表决前醒目说明。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>业主大会议事规则草案、表决稿及对照说明</strong><p>涉及业主大会如何开会、表决、授权、罢免和日常监督。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组起草并公示；住房城乡建设主管部门提供示范文本。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>会议门槛、委托规则、信息公开、财务监督和违反规则的处理。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>业主委员会选举办法</strong><p>包括应选人数、候选人数、产生方式、每票限选、当选及出缺递补规则。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组拟定并公示；与上位规定不一致时，应书面说明依据。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>差额或等额依据、同票处理、当选人数不足和候补委员安排。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>首次业主大会会议表决规则</strong><p>说明书面或省级电子投票、身份核验、委托、签收、票箱、计票、延期和争议票处理。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组依法确定并公示；采用省级电子系统的，还应公布系统名称和操作规则。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>是否使用正式电子系统、委托是否书面、延期由谁决定以及票箱如何封存交接。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">配套核对</span><strong>表决票样票、委托书、签到发票及计票表样</strong><p>票面应明确同意、不同意、弃权三项；现场使用文本应与已公示规则一致。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组制作票样和登记表并登记印制数量；居民委员会依指导规则派员监督开箱、统票。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>票样、票箱、封条、发票签收、计票记录和结果公告表是否齐全。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="doc-kit-group">
+              <h4><span>03</span>人数、面积和房屋底数</h4>
+              <div class="doc-kit-rows">
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag private">仅限授权查阅</span><strong>业主清册与分户核定底册</strong><p>包括业主身份、专有部分、面积来源、共有权人、未售和已售未交付等逐户依据。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>建设单位提供业主名册、销售交付、未售未交付及面积基础资料；物业服务人配合交付和实际使用资料；筹备组会同街镇、社区核对确认。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>本人姓名、房号、面积和身份是否准确；公开页面只能展示汇总，不能公开完整清册。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>业主投票权人数、专有部分面积汇总及楼栋数据</strong><p>包括总业主代表数、总专有面积，以及总楼栋、总户数、已售、未售和对应面积。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>建设单位提供基础数据；物业服务人配合核对交付和经营资料；筹备组会同街镇、社区确认后公示汇总口径。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>已售加未售是否等于总数、分栋合计是否闭合、面积按登记、实测还是合同口径。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="doc-kit-group">
+              <h4><span>04</span>候选人产生与资格审核</h4>
+              <div class="doc-kit-rows">
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>候选人建议名单、产生记录和资格审核结论</strong><p>公开推荐或自荐方式、审核标准、每名候选人的审核结论及拟定名单。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>候选人向筹备组提供审核所需材料；推荐主体提供联名或推荐记录；筹备组审核并提出名单，街镇、社区依法指导监督。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>是否达到法定条件、是否存在法定不得任职情形、审核时间和审核人是否可追溯。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">配套核对</span><strong>候选人书面履职承诺和利益冲突申报</strong><p>重点核对本人、配偶及双方近亲属与物业服务人、建设单位之间可能影响公正履职的关系。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>候选人本人书面提交给筹备组；涉及原始隐私的证明材料由筹备组授权保存，公开页只展示必要的申报结论。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>承诺是否亲笔签署、日期是否真实、公开摘要与原件核对是否一致。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">配套核对</span><strong>最终候选人名单、变更原因及异议复核回复</strong><p>名单、选票和现场公告必须使用同一最终版本，不能投票时临时替换。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组确认最终名单；对业主书面异议组织复核并书面答复；申请人保留送达和回复凭证。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>最终版公示时间是否足够、变更是否重新公布、异议是否逐项回应。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="doc-kit-group">
+              <h4><span>05</span>计票、结果和移交</h4>
+              <div class="doc-kit-rows">
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">投票前核对</span><strong>封箱、监票、计票、结果记录和公告表样</strong><p>明确票箱保管交接、争议票处理、唱票顺序、签字人员和数据保存方式。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组制定票务和计票表样，居民委员会委派不少于两名代表监督开箱、统票；结果由筹备组依法公告。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>参与及同意的人数、面积是否按议题分别计算，反对、弃权、无效票是否单列。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">投票后核对</span><strong>选举结果公告、备案材料和筹备组移交清单</strong><p>结果应在作出后三日内公告，公告期不少于三十日；业委会自选举产生之日起三十日内备案。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组公告结果并公示经费、移交筹备资料后解散；新业委会负责办理备案、印章和资金账户等后续事项。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>公告是否载明完整票数面积、备案回执、资料和印章是否形成交接记录。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <div class="doc-kit-warning">
+              <i data-lucide="triangle-alert"></i>
+              <p><strong>没有形成或提供怎么办：</strong>先书面向筹备组列明缺项，请其说明并补齐；涉及街镇指导、备案或建设单位基础数据的，可同时向水南镇人民政府、社区和资中县住房城乡建设主管部门反映。不要把建议核对项直接说成法律规定的公示义务，也不要在没有原件时替任何一方下结论。</p>
             </div>
           </div>
 

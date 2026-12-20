@@ -3218,6 +3218,203 @@ main {
   line-height: 1.65;
 }
 
+.election-doc-kit {
+  margin-top: 24px;
+  padding: 24px 22px 22px;
+  background: #f6f1eb;
+  border: 1px solid var(--line);
+  border-top: 3px solid #f25c05;
+  border-radius: 7px;
+}
+
+.election-doc-kit-head {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.election-doc-kit-head > span {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #c84a00;
+  background: #fff0e3;
+  border: 1px solid #ffd0ad;
+  border-radius: 7px;
+  font-size: 21px;
+}
+
+.election-doc-kit-head .section-kicker {
+  margin: 0 0 4px;
+  color: #b44908;
+}
+
+.election-doc-kit-head h3 {
+  margin: 0;
+  color: #1d1d1d;
+  font-size: 20px;
+}
+
+.election-doc-kit-head p:not(.section-kicker) {
+  max-width: 760px;
+  margin: 6px 0 0;
+  color: #625b54;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.doc-kit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 9px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #e2d9ce;
+  border-radius: 6px;
+}
+
+.doc-kit-legend small {
+  margin-right: 10px;
+  color: #716961;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.doc-kit-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.doc-kit-tag.legal {
+  color: #9a3d00;
+  background: #ffe9d3;
+  border-color: #ffc995;
+}
+
+.doc-kit-tag.verify {
+  color: #315c54;
+  background: #e5f0ec;
+  border-color: #c7ddd5;
+}
+
+.doc-kit-tag.private {
+  color: #6d4a79;
+  background: #f0e7f4;
+  border-color: #ddc9e6;
+}
+
+.doc-kit-group {
+  margin-top: 22px;
+}
+
+.doc-kit-group > h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 9px;
+  color: #222;
+  font-size: 14px;
+}
+
+.doc-kit-group > h4 span {
+  color: #ef5a07;
+  font: 700 11px Georgia, serif;
+}
+
+.doc-kit-rows {
+  border-top: 1px solid #d8cec3;
+}
+
+.doc-kit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.78fr);
+  gap: 18px;
+  padding: 16px 2px;
+  border-bottom: 1px solid #ded5cb;
+}
+
+.doc-kit-row > div {
+  min-width: 0;
+}
+
+.doc-kit-main .doc-kit-tag {
+  margin-bottom: 6px;
+}
+
+.doc-kit-main strong,
+.doc-kit-source span,
+.doc-kit-check span {
+  display: block;
+}
+
+.doc-kit-main strong {
+  color: #292724;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.doc-kit-main p,
+.doc-kit-source p,
+.doc-kit-check p {
+  margin: 5px 0 0;
+  color: #655e57;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.doc-kit-source,
+.doc-kit-check {
+  padding-left: 15px;
+  border-left: 1px solid #ded5cb;
+}
+
+.doc-kit-source span,
+.doc-kit-check span {
+  color: #b54808;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.doc-kit-check span {
+  color: #315c54;
+}
+
+.doc-kit-warning {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 9px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  color: #5c4b37;
+  background: #fff2dc;
+  border-left: 3px solid #e48216;
+  border-radius: 0 6px 6px 0;
+}
+
+.doc-kit-warning svg {
+  margin-top: 2px;
+  color: #c46807;
+  font-size: 18px;
+}
+
+.doc-kit-warning p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
 @media (max-width: 760px) {
   .quorum-reference {
     padding: 19px 16px 16px;
@@ -3250,6 +3447,56 @@ main {
 
   .candidate-audit-grid article {
     min-height: 0;
+  }
+
+  .election-doc-kit {
+    padding: 19px 15px 17px;
+  }
+
+  .election-doc-kit-head {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .election-doc-kit-head > span {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .election-doc-kit-head h3 {
+    font-size: 17px;
+  }
+
+  .doc-kit-legend {
+    display: block;
+    padding: 11px 12px;
+  }
+
+  .doc-kit-legend .doc-kit-tag {
+    margin: 5px 6px 3px 0;
+  }
+
+  .doc-kit-legend small {
+    display: inline;
+    margin: 0;
+  }
+
+  .doc-kit-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px 0 16px;
+  }
+
+  .doc-kit-source,
+  .doc-kit-check {
+    padding: 10px 0 0;
+    border-top: 1px solid #ded5cb;
+    border-left: 0;
+  }
+
+  .doc-kit-main strong {
+    font-size: 12px;
   }
 
   .quorum-reference-grid > div {
