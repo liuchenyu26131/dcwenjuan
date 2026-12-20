@@ -2955,3 +2955,451 @@ main {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* 活力橙 × 黑：移动端优先视觉层 */
+:root {
+  --ink: #181818;
+  --ink-soft: #56514b;
+  --paper: #f6f2ec;
+  --paper-strong: #fffaf4;
+  --line: #e4d9cd;
+  --green: #f25c05;
+  --green-deep: #b83c00;
+  --green-pale: #fff0e3;
+  --amber: #ff8a00;
+  --amber-pale: #fff1d7;
+  --navy: #171717;
+  --red: #c43f2c;
+  --red-pale: #fff0eb;
+  --shadow: 0 18px 55px rgba(20, 16, 12, 0.13);
+}
+
+body {
+  background: #f1ede7;
+}
+
+.topbar {
+  color: #fff;
+  background: rgba(20, 20, 20, 0.96);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.brand-mark {
+  color: #161616;
+  background: #ff6a00;
+}
+
+.brand-text small {
+  color: #c9c3bb;
+}
+
+.topbar .button-quiet,
+.topbar .icon-button {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.topbar .button-quiet:hover,
+.topbar .icon-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.toc {
+  background: #1d1c1b;
+  border-right-color: #33302c;
+}
+
+.toc-head,
+.toc-link {
+  color: #c8c2ba;
+}
+
+.toc-link span {
+  color: #837c74;
+}
+
+.toc-link:hover {
+  color: #fff;
+  background: #2a2825;
+}
+
+.toc-link.active {
+  color: #171717;
+  background: #ff6a00;
+  font-weight: 800;
+}
+
+.toc-link.active span {
+  color: #5a2300;
+}
+
+.toc-note {
+  color: #a9a39c;
+  border-top-color: #37332f;
+}
+
+.toc-note strong,
+.toc-note > svg {
+  color: #ff8126;
+}
+
+.button {
+  border-radius: 6px;
+  letter-spacing: 0.01em;
+}
+
+.button-primary {
+  color: #171717;
+  background: #ff6a00;
+  border-color: #ff6a00;
+  box-shadow: 0 7px 18px rgba(242, 92, 5, 0.2);
+}
+
+.button-primary:hover {
+  color: #fff;
+  background: #cc4500;
+  border-color: #cc4500;
+}
+
+.hero {
+  color: #fff;
+  background: #151515;
+}
+
+.eyebrow,
+.section-kicker {
+  color: #f25c05;
+}
+
+.hero-lead {
+  color: #d4cfc8;
+}
+
+.hero-brief {
+  color: var(--ink);
+  background: #fff8ef;
+  border-color: #3b3834;
+}
+
+.brief-head {
+  color: #171717;
+  background: #ff6a00;
+}
+
+.status-pill {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.16);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.hero-brief dt svg {
+  color: #e85a04;
+}
+
+.hero-brief dd strong {
+  color: #b43d00;
+}
+
+.brief-foot {
+  color: #655b52;
+  background: #f0e7dd;
+}
+
+.band-alert {
+  background: #fff1df;
+  border-color: #f3d0aa;
+}
+
+.section {
+  background: #fffaf4;
+}
+
+.section-tinted,
+.section-dashboard {
+  background: #f3ede5;
+}
+
+.section-dark {
+  color: #f7f3ee;
+  background: #181818;
+}
+
+.fact-panel,
+.stage,
+.remedy-path article,
+.contact-card,
+.dashboard-kpis article,
+.quorum-panel,
+.attendance-panel {
+  background: #fffaf4;
+  border-color: var(--line);
+}
+
+.fact-panel,
+.evidence-callout,
+.callout-icon,
+.right-item > svg,
+.principle-row svg,
+.interest-grid svg,
+.stage-head,
+.contact-icon,
+.kpi-label svg,
+.attendance-list svg,
+.phone-link {
+  --green: #f25c05;
+  --green-deep: #bd4300;
+}
+
+.evidence-callout {
+  background: #fff0e9;
+  border-left-color: #e95822;
+}
+
+.callout-icon,
+.evidence-callout .callout-note {
+  color: #b33a15;
+}
+
+.right-item {
+  background: #fffaf4;
+}
+
+.right-item > svg,
+.interest-grid svg,
+.contact-icon,
+.attendance-list svg,
+.kpi-label svg {
+  color: #e95705;
+}
+
+.stage-head,
+.action-column h3 {
+  color: #171717;
+  background: #ff6a00;
+}
+
+.stage:nth-child(2) .stage-head {
+  color: #fff;
+  background: #2a2927;
+}
+
+.stage:nth-child(3) .stage-head,
+.action-column:last-child h3 {
+  color: #171717;
+  background: #ff9a25;
+}
+
+.remedy-path article > span,
+.remedy-path article:nth-child(2) > span {
+  color: #171717;
+  background: #ff7a18;
+}
+
+.remedy-path article:nth-child(3) > span {
+  background: #e34c2f;
+}
+
+.source-list article > span,
+.panel-heading span:first-child,
+.kpi-label,
+.attendance-list span {
+  color: #b84809;
+}
+
+.compare-prompt {
+  background: #fff0d7;
+  border-left-color: #ff7900;
+}
+
+.doc-chips span {
+  background: #f3ebe1;
+  border-color: #e1d4c5;
+}
+
+.dashboard-badge.live {
+  color: #171717;
+  background: #ff8126;
+}
+
+.dashboard-badge.sample {
+  color: #fff;
+  background: #4a4641;
+}
+
+.kpi-value strong {
+  color: #1b1b1b;
+}
+
+.registration-head {
+  color: #fff;
+  background: #1b1b1b;
+}
+
+.registration-head span {
+  color: #ff9b4d;
+}
+
+.registration-intro {
+  background: #fff0e2;
+  border-left-color: #f25c05;
+}
+
+.registration-intro svg,
+.registration-intro strong,
+.registration-room-line strong {
+  color: #b64000;
+}
+
+.registration-actions .button-primary {
+  color: #171717;
+}
+
+.footer {
+  color: #b8b1a9;
+  background: #1b1b1b;
+  border-top-color: #333;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    height: 60px;
+    padding: 0 14px;
+  }
+
+  .hero {
+    min-height: calc(100svh - 60px);
+    padding: 38px 19px 36px;
+    gap: 30px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 11.5vw, 48px);
+    line-height: 1.16;
+  }
+
+  .hero-lead {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+  }
+
+  .hero-brief dl {
+    padding: 4px 15px;
+  }
+
+  .hero-brief dl > div {
+    padding: 13px 0;
+  }
+
+  .brief-head,
+  .brief-foot {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .section {
+    padding: 54px 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+    line-height: 1.24;
+  }
+
+  .section-heading > p:last-child {
+    margin-top: 13px;
+    font-size: 14px;
+  }
+
+  .fact-panel,
+  .right-item,
+  .stage,
+  .remedy-path article,
+  .contact-card,
+  .dashboard-kpis article,
+  .quorum-panel,
+  .attendance-panel {
+    padding: 19px 17px;
+  }
+
+  .evidence-callout {
+    padding: 19px 17px;
+  }
+
+  .registration-dialog {
+    width: calc(100% - 12px);
+    max-height: calc(100svh - 12px);
+    border-radius: 8px;
+  }
+
+  .registration-head {
+    padding: 15px 17px;
+  }
+
+  .registration-head h2 {
+    font-size: 22px;
+  }
+
+  .registration-body {
+    padding: 16px 16px 21px;
+  }
+
+  .registration-intro {
+    margin-bottom: 16px;
+    padding: 11px 12px;
+  }
+
+  .registration-field input,
+  .registration-field select {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .registration-room-line {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .registration-actions .button {
+    width: 100%;
+  }
+
+  .dashboard-kpis {
+    gap: 8px;
+  }
+
+  .kpi-value strong {
+    font-size: 31px;
+  }
+
+  .quorum-copy strong b {
+    font-size: 18px;
+  }
+
+  .button,
+  .phone-link,
+  .check-item,
+  .registration-consent {
+    min-height: 44px;
+  }
+}
+
+@media print {
+  .hero {
+    color: #111;
+    background: #fff;
+  }
+
+  .hero-lead {
+    color: #333;
+  }
+}

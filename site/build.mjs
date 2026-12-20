@@ -20,7 +20,7 @@ guide = guide.replace(
 guide = guide.replace(
   /  <script src="assets\/lucide\.min\.js"><\/script>\r?\n  <script src="registration\.js"><\/script>\r?\n  <script src="dashboard-config\.js"><\/script>\r?\n  <script src="dashboard\.js"><\/script>\r?\n  <script src="guide\.js"><\/script>/,
   () => "  " + inlineScripts(
-    ["assets", "lucide.min.js"],
+    ["assets", "lucide-subset.js"],
     ["registration.js"],
     ["dashboard-config.js"],
     ["dashboard.js"],
