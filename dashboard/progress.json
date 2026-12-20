@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "dataMode": "sample",
+  "updatedAt": "2026-12-20T12:00:00+08:00",
+  "sourceLabel": "示例数据，不代表本小区真实登记结果",
+  "scopeLabel": "和喜御南台一二期",
+  "registration": {
+    "submitted": 428,
+    "verified": 365,
+    "eligibleTotal": 1200,
+    "coverageRate": 0.3042
+  },
+  "awareness": {
+    "effectiveCount": 298,
+    "effectiveRate": 0.2483
+  },
+  "candidateAwareness": {
+    "listKnown": 241,
+    "listRate": 0.2008,
+    "reviewKnown": 187,
+    "reviewRate": 0.1558
+  },
+  "attendance": {
+    "inPerson": 190,
+    "proxyIntent": 74,
+    "proxyVerified": 21,
+    "helpNeeded": 36,
+    "undecided": 88
+  },
+  "assistance": {
+    "materials": 42,
+    "proxy": 35,
+    "onsite": 28,
+    "home": 9,
+    "phone": 17
+  },
+  "area": {
+    "reportedCount": 341,
+    "matchedRosterCount": 318,
+    "note": "示例：341人提交自报面积，其中318人与正式清册初步匹配；未匹配记录仍需人工核实。"
+  },
+  "forecast": {
+    "method": "示例区间：下限计入明确表示亲自参加及已核验书面委托；目标情景另计入经回访可望落实的委托和协助对象。正式统计以签到及有效选票为准。",
+    "people": {
+      "low": 211,
+      "high": 365,
+      "required": 800,
+      "note": "当前目标情景仍低于三分之二参与门槛。"
+    },
+    "area": {
+      "low": 17600,
+      "high": 31500,
+      "required": 66666.67,
+      "note": "面积为已与正式清册初步匹配的登记参考值，不是法定参与面积。"
+    }
+  }
+}
