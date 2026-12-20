@@ -123,6 +123,21 @@
     } catch (error) { $("settingsMessage").textContent = error.message; $("settingsMessage").className = "message error"; }
   });
 
+  $("resetSettings").addEventListener("click", async () => {
+    if (!confirm("确定重置公开看板基数？总业主代表数和专有部分总面积将恢复为“待设置”，不会删除登记记录。")) return;
+    try {
+      await request("/api/admin/settings/reset", { method: "POST", body: "{}" });
+      $("eligibleTotal").value = "";
+      $("totalArea").value = "";
+      $("settingsMessage").textContent = "基数已重置，公开看板恢复为待设置";
+      $("settingsMessage").className = "message ok";
+      toast("公开看板基数已重置");
+    } catch (error) {
+      $("settingsMessage").textContent = error.message;
+      $("settingsMessage").className = "message error";
+    }
+  });
+
   $("exportCsv").addEventListener("click", () => {
     const rows = [["状态", "期数", "栋数", "楼层", "标准房号", "房产证面积", "参与人姓名", "参与人身份", "提交时间", "核验时间"]];
     records.forEach((r) => rows.push([r.status === "verified" ? "已核验" : "待核验", r.phase, r.buildingDisplay, r.floor + "层", r.roomDisplay, r.certificateArea, r.participantName, r.participantCapacity, r.createdAt, r.updatedAt]));

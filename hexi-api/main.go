@@ -410,6 +410,10 @@ func (a *app) admin(w http.ResponseWriter, r *http.Request, path string) {
 		_, _ = a.db.Exec(`INSERT INTO settings(key,value,updated_at) VALUES('eligible_total',?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at`, strconv.Itoa(input.EligibleTotal), now)
 		_, _ = a.db.Exec(`INSERT INTO settings(key,value,updated_at) VALUES('total_area',?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at`, strconv.FormatFloat(input.TotalArea, 'f', 2, 64), now)
 		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "eligibleTotal": input.EligibleTotal, "totalArea": input.TotalArea})
+	case "/api/admin/settings/reset":
+		_, _ = a.db.Exec(`INSERT INTO settings(key,value,updated_at) VALUES('eligible_total','0',?) ON CONFLICT(key) DO UPDATE SET value='0',updated_at=excluded.updated_at`, now)
+		_, _ = a.db.Exec(`INSERT INTO settings(key,value,updated_at) VALUES('total_area','0',?) ON CONFLICT(key) DO UPDATE SET value='0',updated_at=excluded.updated_at`, now)
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "eligibleTotal": 0, "totalArea": 0})
 	default:
 		writeJSON(w, http.StatusNotFound, map[string]any{"ok": false, "message": "管理员接口不存在"})
 	}
