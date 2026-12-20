@@ -15,7 +15,7 @@
 
     <section class="panel">
       <div class="panel-title"><span>01</span><div><h2>管理员登录</h2><p>输入保存在 <code>_管理员私密/cloudflare-admin-api-token.txt</code> 的管理令牌。</p></div></div>
-      <div class="key-row"><input id="adminToken" type="password" autocomplete="off" placeholder="粘贴管理员令牌"><button class="btn primary" id="loginButton" type="button">验证并读取台账</button><span id="loginStatus" class="status neutral">未登录</span></div>
+      <div class="key-row"><input id="adminToken" type="password" autocomplete="off" placeholder="粘贴管理员令牌"><button class="btn primary" id="loginButton" type="button">验证并读取台账</button><label class="btn file-btn">选择令牌文件<input id="adminTokenFile" type="file" accept=".txt,text/plain"></label><span id="loginStatus" class="status neutral">未登录</span></div>
     </section>
 
     <section class="panel" id="dashboardPanel" hidden>

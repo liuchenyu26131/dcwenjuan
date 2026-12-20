@@ -50,8 +50,8 @@
     render();
   }
 
-  async function login() {
-    const candidate = $("adminToken").value.trim();
+  async function login(candidateValue) {
+    const candidate = (candidateValue !== undefined ? candidateValue : $("adminToken").value).trim();
     if (!candidate) {
       $("loginStatus").textContent = "请输入管理员令牌";
       $("loginStatus").className = "status error";
@@ -73,8 +73,20 @@
     }
   }
 
-  $("loginButton").addEventListener("click", login);
+  $("loginButton").addEventListener("click", () => login());
   $("adminToken").addEventListener("keydown", (event) => { if (event.key === "Enter") login(); });
+  $("adminTokenFile").addEventListener("change", async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      const content = (await file.text()).trim();
+      await login(content);
+    } catch (_) {
+      $("loginStatus").textContent = "令牌文件读取失败";
+      $("loginStatus").className = "status error";
+    }
+    event.target.value = "";
+  });
   $("refreshButton").addEventListener("click", async () => {
     try { await loadRecords(); $("actionMessage").textContent = "已刷新"; toast("台账已刷新"); }
     catch (error) { $("actionMessage").textContent = error.message; }

@@ -30,7 +30,7 @@ textarea,input[type=password],input[type=number],.field input{width:100%;padding
 
     <section class="panel">
       <div class="panel-title"><span>01</span><div><h2>管理员登录</h2><p>输入保存在 <code>_管理员私密/cloudflare-admin-api-token.txt</code> 的管理令牌。</p></div></div>
-      <div class="key-row"><input id="adminToken" type="password" autocomplete="off" placeholder="粘贴管理员令牌"><button class="btn primary" id="loginButton" type="button">验证并读取台账</button><span id="loginStatus" class="status neutral">未登录</span></div>
+      <div class="key-row"><input id="adminToken" type="password" autocomplete="off" placeholder="粘贴管理员令牌"><button class="btn primary" id="loginButton" type="button">验证并读取台账</button><label class="btn file-btn">选择令牌文件<input id="adminTokenFile" type="file" accept=".txt,text/plain"></label><span id="loginStatus" class="status neutral">未登录</span></div>
     </section>
 
     <section class="panel" id="dashboardPanel" hidden>
@@ -100,8 +100,8 @@ textarea,input[type=password],input[type=number],.field input{width:100%;padding
     render();
   }
 
-  async function login() {
-    const candidate = $("adminToken").value.trim();
+  async function login(candidateValue) {
+    const candidate = (candidateValue !== undefined ? candidateValue : $("adminToken").value).trim();
     if (!candidate) {
       $("loginStatus").textContent = "请输入管理员令牌";
       $("loginStatus").className = "status error";
@@ -123,8 +123,20 @@ textarea,input[type=password],input[type=number],.field input{width:100%;padding
     }
   }
 
-  $("loginButton").addEventListener("click", login);
+  $("loginButton").addEventListener("click", () => login());
   $("adminToken").addEventListener("keydown", (event) => { if (event.key === "Enter") login(); });
+  $("adminTokenFile").addEventListener("change", async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      const content = (await file.text()).trim();
+      await login(content);
+    } catch (_) {
+      $("loginStatus").textContent = "令牌文件读取失败";
+      $("loginStatus").className = "status error";
+    }
+    event.target.value = "";
+  });
   $("refreshButton").addEventListener("click", async () => {
     try { await loadRecords(); $("actionMessage").textContent = "已刷新"; toast("台账已刷新"); }
     catch (error) { $("actionMessage").textContent = error.message; }
