@@ -35,8 +35,9 @@ var (
 )
 
 type app struct {
-	db         *sql.DB
-	adminToken string
+	db            *sql.DB
+	adminToken    string
+	reviewerToken string
 }
 
 type registrationInput struct {
@@ -84,6 +85,15 @@ func readToken() string {
 	return strings.TrimSpace(os.Getenv("ADMIN_TOKEN"))
 }
 
+func readReviewerToken() string {
+	if path := strings.TrimSpace(os.Getenv("REVIEWER_TOKEN_FILE")); path != "" {
+		if data, err := os.ReadFile(path); err == nil {
+			return strings.TrimSpace(string(data))
+		}
+	}
+	return strings.TrimSpace(os.Getenv("REVIEWER_TOKEN"))
+}
+
 func openDB(path string) (*sql.DB, error) {
 	db, err := sql.Open("sqlite", path)
 	if err != nil {
@@ -112,12 +122,36 @@ CREATE TABLE IF NOT EXISTS households (
 );
 CREATE INDEX IF NOT EXISTS idx_households_phase_building ON households(phase,building,status);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS audit_logs (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ actor TEXT NOT NULL,
+ actor_role TEXT NOT NULL,
+ action TEXT NOT NULL,
+ target_type TEXT NOT NULL,
+ target_id TEXT NOT NULL,
+ old_value TEXT NOT NULL DEFAULT '',
+ new_value TEXT NOT NULL DEFAULT '',
+ reason TEXT NOT NULL DEFAULT '',
+ created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_created_at ON audit_logs(created_at,id);
 INSERT OR IGNORE INTO settings(key,value,updated_at) VALUES('eligible_total','0',datetime('now'));
 INSERT OR IGNORE INTO settings(key,value,updated_at) VALUES('total_area','0',datetime('now'));
 `
 	if _, err = db.Exec(schema); err != nil {
 		db.Close()
 		return nil, err
+	}
+	for _, statement := range []string{
+		"ALTER TABLE households ADD COLUMN voided_at TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE households ADD COLUMN void_reason TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE households ADD COLUMN voided_by TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE households ADD COLUMN original_household_key TEXT NOT NULL DEFAULT ''",
+	} {
+		if _, err = db.Exec(statement); err != nil && !strings.Contains(strings.ToLower(err.Error()), "duplicate column") {
+			db.Close()
+			return nil, err
+		}
 	}
 	return db, nil
 }
@@ -218,7 +252,7 @@ func (a *app) register(w http.ResponseWriter, r *http.Request) {
 	}
 	key := fmt.Sprintf("%s|%d|%d|%s", input.Phase, input.Building, input.Floor, input.RoomSuffix)
 	now := time.Now().Format(time.RFC3339)
-	_, err = a.db.Exec(`INSERT INTO households(receipt,household_key,phase,building,floor,room_suffix,room_number,certificate_area,participant_name,participant_capacity,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,'pending',?,?)`,
+	result, err := a.db.Exec(`INSERT INTO households(receipt,household_key,phase,building,floor,room_suffix,room_number,certificate_area,participant_name,participant_capacity,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,'pending',?,?)`,
 		receipt, key, input.Phase, input.Building, input.Floor, input.RoomSuffix, strconv.Itoa(input.Floor)+input.RoomSuffix, input.CertificateArea, input.ParticipantName, input.ParticipantCapacity, now, now)
 	if err != nil {
 		if strings.Contains(strings.ToLower(err.Error()), "unique constraint") {
@@ -228,6 +262,9 @@ func (a *app) register(w http.ResponseWriter, r *http.Request) {
 		log.Printf("register insert failed: %v", err)
 		writeJSON(w, http.StatusInternalServerError, map[string]any{"ok": false, "code": "DATABASE_ERROR", "message": "登记暂时无法保存，请稍后重试"})
 		return
+	}
+	if id, idErr := result.LastInsertId(); idErr == nil {
+		a.audit("登记申请人", "owner", "SUBMIT", "household", strconv.FormatInt(id, 10), "", "pending", "业主通过公开页面自行提交")
 	}
 	writeJSON(w, http.StatusCreated, map[string]any{"ok": true, "status": "pending", "receipt": receipt, "message": "登记已提交，等待管理员核验"})
 }
@@ -246,7 +283,7 @@ func (a *app) progress(w http.ResponseWriter) {
 	_ = a.db.QueryRow(`SELECT CAST(value AS REAL) FROM settings WHERE key='sold_area'`).Scan(&soldArea)
 	_ = a.db.QueryRow(`SELECT CAST(value AS REAL) FROM settings WHERE key='unsold_area'`).Scan(&unsoldArea)
 	var submitted, verified, reported, verifiedArea int
-	_ = a.db.QueryRow(`SELECT COUNT(*), COALESCE(SUM(CASE WHEN status='verified' THEN 1 ELSE 0 END),0), COALESCE(SUM(CASE WHEN certificate_area>0 THEN 1 ELSE 0 END),0), COALESCE(SUM(CASE WHEN status='verified' AND certificate_area>0 THEN 1 ELSE 0 END),0) FROM households`).Scan(&submitted, &verified, &reported, &verifiedArea)
+	_ = a.db.QueryRow(`SELECT COUNT(*), COALESCE(SUM(CASE WHEN status='verified' THEN 1 ELSE 0 END),0), COALESCE(SUM(CASE WHEN certificate_area>0 THEN 1 ELSE 0 END),0), COALESCE(SUM(CASE WHEN status='verified' AND certificate_area>0 THEN 1 ELSE 0 END),0) FROM households WHERE voided_at=''`).Scan(&submitted, &verified, &reported, &verifiedArea)
 	type phaseRow struct {
 		Phase     string `json:"phase"`
 		Submitted int    `json:"submitted"`
@@ -263,7 +300,7 @@ func (a *app) progress(w http.ResponseWriter) {
 		Count    int    `json:"count"`
 	}
 	phases := []phaseRow{}
-	rows, _ := a.db.Query(`SELECT phase,COUNT(*),COALESCE(SUM(CASE WHEN status='verified' THEN 1 ELSE 0 END),0) FROM households GROUP BY phase ORDER BY phase`)
+	rows, _ := a.db.Query(`SELECT phase,COUNT(*),COALESCE(SUM(CASE WHEN status='verified' THEN 1 ELSE 0 END),0) FROM households WHERE voided_at='' GROUP BY phase ORDER BY phase`)
 	if rows != nil {
 		for rows.Next() {
 			var row phaseRow
@@ -274,7 +311,7 @@ func (a *app) progress(w http.ResponseWriter) {
 		rows.Close()
 	}
 	buildings := []buildingRow{}
-	rows, _ = a.db.Query(`SELECT building,COUNT(*),COALESCE(SUM(CASE WHEN status='verified' THEN 1 ELSE 0 END),0) FROM households GROUP BY building ORDER BY building`)
+	rows, _ = a.db.Query(`SELECT building,COUNT(*),COALESCE(SUM(CASE WHEN status='verified' THEN 1 ELSE 0 END),0) FROM households WHERE voided_at='' GROUP BY building ORDER BY building`)
 	if rows != nil {
 		for rows.Next() {
 			var row buildingRow
@@ -288,7 +325,7 @@ func (a *app) progress(w http.ResponseWriter) {
 		rows.Close()
 	}
 	counts := map[string]int{}
-	rows, _ = a.db.Query(`SELECT participant_capacity,COUNT(*) FROM households WHERE status='verified' GROUP BY participant_capacity`)
+	rows, _ = a.db.Query(`SELECT participant_capacity,COUNT(*) FROM households WHERE status='verified' AND voided_at='' GROUP BY participant_capacity`)
 	if rows != nil {
 		for rows.Next() {
 			var capacity string
@@ -351,8 +388,31 @@ func authorized(r *http.Request, token string) bool {
 	return len(supplied) == len(token) && subtle.ConstantTimeCompare([]byte(supplied), []byte(token)) == 1
 }
 
+type operator struct {
+	Name string
+	Role string
+}
+
+func (a *app) authenticate(r *http.Request) (operator, bool) {
+	if authorized(r, a.adminToken) {
+		return operator{Name: "主管理员", Role: "admin"}, true
+	}
+	if authorized(r, a.reviewerToken) {
+		return operator{Name: "复核员", Role: "reviewer"}, true
+	}
+	return operator{}, false
+}
+
+func (a *app) audit(actor, role, action, targetType, targetID, oldValue, newValue, reason string) {
+	_, err := a.db.Exec(`INSERT INTO audit_logs(actor,actor_role,action,target_type,target_id,old_value,new_value,reason,created_at) VALUES(?,?,?,?,?,?,?,?,?)`,
+		actor, role, action, targetType, targetID, oldValue, newValue, reason, time.Now().Format(time.RFC3339))
+	if err != nil {
+		log.Printf("audit write failed: %v", err)
+	}
+}
+
 func (a *app) list() ([]household, error) {
-	rows, err := a.db.Query(`SELECT id,receipt,household_key,phase,building,floor,room_suffix,room_number,certificate_area,participant_name,participant_capacity,status,created_at,updated_at FROM households ORDER BY id DESC`)
+	rows, err := a.db.Query(`SELECT id,receipt,household_key,phase,building,floor,room_suffix,room_number,certificate_area,participant_name,participant_capacity,status,created_at,updated_at FROM households WHERE voided_at='' ORDER BY id DESC`)
 	if err != nil {
 		return nil, err
 	}
@@ -373,7 +433,8 @@ func (a *app) list() ([]household, error) {
 }
 
 func (a *app) admin(w http.ResponseWriter, r *http.Request, path string) {
-	if !authorized(r, a.adminToken) {
+	op, ok := a.authenticate(r)
+	if !ok {
 		writeJSON(w, http.StatusUnauthorized, map[string]any{"ok": false, "code": "UNAUTHORIZED", "message": "管理员凭证无效"})
 		return
 	}
@@ -383,12 +444,32 @@ func (a *app) admin(w http.ResponseWriter, r *http.Request, path string) {
 			writeJSON(w, http.StatusInternalServerError, map[string]any{"ok": false, "message": "读取台账失败"})
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "records": list})
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "actor": op.Name, "role": op.Role, "records": list})
+		return
+	}
+	if path == "/api/admin/audit" && r.Method == http.MethodGet {
+		rows, err := a.db.Query(`SELECT id,actor,actor_role,action,target_type,target_id,old_value,new_value,reason,created_at FROM audit_logs ORDER BY id DESC LIMIT 200`)
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"ok": false, "message": "读取审计日志失败"})
+			return
+		}
+		defer rows.Close()
+		logs := []map[string]any{}
+		for rows.Next() {
+			var id int64
+			var actor, role, action, targetType, targetID, oldValue, newValue, reason, createdAt string
+			if rows.Scan(&id, &actor, &role, &action, &targetType, &targetID, &oldValue, &newValue, &reason, &createdAt) == nil {
+				logs = append(logs, map[string]any{"id": id, "actor": actor, "role": role, "action": action, "targetType": targetType, "targetId": targetID, "oldValue": oldValue, "newValue": newValue, "reason": reason, "createdAt": createdAt})
+			}
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "actor": op.Name, "role": op.Role, "logs": logs})
 		return
 	}
 	var input struct {
 		ID               int64   `json:"id"`
 		Status           string  `json:"status"`
+		Reason           string  `json:"reason"`
+		Kind             string  `json:"kind"`
 		EligibleTotal    int     `json:"eligibleTotal"`
 		TotalArea        float64 `json:"totalArea"`
 		TotalBuildings   int     `json:"totalBuildings"`
@@ -409,22 +490,45 @@ func (a *app) admin(w http.ResponseWriter, r *http.Request, path string) {
 			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "message": "参数无效"})
 			return
 		}
-		result, _ := a.db.Exec(`UPDATE households SET status=?,updated_at=? WHERE id=?`, input.Status, now, input.ID)
-		changed, _ := result.RowsAffected()
-		if changed == 0 {
+		var oldStatus string
+		if err := a.db.QueryRow(`SELECT status FROM households WHERE id=? AND voided_at=''`, input.ID).Scan(&oldStatus); err != nil {
 			writeJSON(w, http.StatusNotFound, map[string]any{"ok": false, "message": "记录不存在"})
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+		_, _ = a.db.Exec(`UPDATE households SET status=?,updated_at=? WHERE id=?`, input.Status, now, input.ID)
+		a.audit(op.Name, op.Role, "STATUS_"+strings.ToUpper(input.Status), "household", strconv.FormatInt(input.ID, 10), oldStatus, input.Status, strings.TrimSpace(input.Reason))
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "actor": op.Name})
 	case "/api/admin/delete":
-		result, _ := a.db.Exec(`DELETE FROM households WHERE id=?`, input.ID)
-		changed, _ := result.RowsAffected()
-		if changed == 0 {
+		reason := strings.TrimSpace(input.Reason)
+		if reason == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "message": "作废登记必须填写原因"})
+			return
+		}
+		var oldStatus, householdKey string
+		if err := a.db.QueryRow(`SELECT status,household_key FROM households WHERE id=? AND voided_at=''`, input.ID).Scan(&oldStatus, &householdKey); err != nil {
 			writeJSON(w, http.StatusNotFound, map[string]any{"ok": false, "message": "记录不存在"})
 			return
 		}
+		_, err := a.db.Exec(`UPDATE households SET original_household_key=?,household_key=?,voided_at=?,void_reason=?,voided_by=?,updated_at=? WHERE id=?`,
+			householdKey, fmt.Sprintf("void:%d:%s", input.ID, householdKey), now, reason, op.Name, now, input.ID)
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"ok": false, "message": "作废记录失败"})
+			return
+		}
+		a.audit(op.Name, op.Role, "VOID", "household", strconv.FormatInt(input.ID, 10), oldStatus, "voided", reason)
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "actor": op.Name})
+	case "/api/admin/export-log":
+		if op.Role != "admin" {
+			writeJSON(w, http.StatusForbidden, map[string]any{"ok": false, "message": "复核员不能导出真实明细"})
+			return
+		}
+		a.audit(op.Name, op.Role, "EXPORT_CSV", "household", "all", "", input.Kind, "管理员从页面导出真实明细CSV")
 		writeJSON(w, http.StatusOK, map[string]any{"ok": true})
 	case "/api/admin/settings":
+		if op.Role != "admin" {
+			writeJSON(w, http.StatusForbidden, map[string]any{"ok": false, "message": "复核员不能修改正式基数"})
+			return
+		}
 		if input.EligibleTotal <= 0 || input.TotalArea <= 0 || input.TotalArea > 10000000 ||
 			input.TotalBuildings <= 0 || input.TotalHouseholds <= 0 || input.SoldHouseholds < 0 || input.UnsoldHouseholds < 0 ||
 			input.SoldArea < 0 || input.UnsoldArea < 0 {
@@ -440,24 +544,27 @@ func (a *app) admin(w http.ResponseWriter, r *http.Request, path string) {
 			return
 		}
 		settings := map[string]string{
-			"eligible_total":    strconv.Itoa(input.EligibleTotal),
-			"total_area":        strconv.FormatFloat(input.TotalArea, 'f', 2, 64),
-			"total_buildings":   strconv.Itoa(input.TotalBuildings),
-			"total_households":  strconv.Itoa(input.TotalHouseholds),
-			"sold_households":   strconv.Itoa(input.SoldHouseholds),
-			"unsold_households": strconv.Itoa(input.UnsoldHouseholds),
-			"sold_area":         strconv.FormatFloat(input.SoldArea, 'f', 2, 64),
-			"unsold_area":       strconv.FormatFloat(input.UnsoldArea, 'f', 2, 64),
+			"eligible_total": strconv.Itoa(input.EligibleTotal), "total_area": strconv.FormatFloat(input.TotalArea, 'f', 2, 64),
+			"total_buildings": strconv.Itoa(input.TotalBuildings), "total_households": strconv.Itoa(input.TotalHouseholds),
+			"sold_households": strconv.Itoa(input.SoldHouseholds), "unsold_households": strconv.Itoa(input.UnsoldHouseholds),
+			"sold_area": strconv.FormatFloat(input.SoldArea, 'f', 2, 64), "unsold_area": strconv.FormatFloat(input.UnsoldArea, 'f', 2, 64),
 		}
 		for key, value := range settings {
 			_, _ = a.db.Exec(`INSERT INTO settings(key,value,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at`, key, value, now)
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "eligibleTotal": input.EligibleTotal, "totalArea": input.TotalArea})
+		newValue, _ := json.Marshal(settings)
+		a.audit(op.Name, op.Role, "SET_BASELINE", "settings", "public_baseline", "", string(newValue), strings.TrimSpace(input.Reason))
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "actor": op.Name, "eligibleTotal": input.EligibleTotal, "totalArea": input.TotalArea})
 	case "/api/admin/settings/reset":
+		if op.Role != "admin" {
+			writeJSON(w, http.StatusForbidden, map[string]any{"ok": false, "message": "复核员不能重置正式基数"})
+			return
+		}
 		for _, key := range []string{"eligible_total", "total_area", "total_buildings", "total_households", "sold_households", "unsold_households", "sold_area", "unsold_area"} {
 			_, _ = a.db.Exec(`INSERT INTO settings(key,value,updated_at) VALUES(?,'0',?) ON CONFLICT(key) DO UPDATE SET value='0',updated_at=excluded.updated_at`, key, now)
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "eligibleTotal": 0, "totalArea": 0})
+		a.audit(op.Name, op.Role, "RESET_BASELINE", "settings", "public_baseline", "configured", "0", "管理员重置公开看板基数")
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "actor": op.Name, "eligibleTotal": 0, "totalArea": 0})
 	default:
 		writeJSON(w, http.StatusNotFound, map[string]any{"ok": false, "message": "管理员接口不存在"})
 	}
@@ -530,7 +637,7 @@ func main() {
 	}
 	defer db.Close()
 	go backupLoop(db, backupDir)
-	application := &app{db: db, adminToken: readToken()}
+	application := &app{db: db, adminToken: readToken(), reviewerToken: readReviewerToken()}
 	server := &http.Server{Addr: listen, Handler: application, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second, WriteTimeout: 15 * time.Second, IdleTimeout: 60 * time.Second}
 	log.Printf("hexi SQLite API listening on %s", listen)
 	log.Fatal(server.ListenAndServe())

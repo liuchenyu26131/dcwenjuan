@@ -3146,6 +3146,87 @@ main {
   background: #ffe1d8;
 }
 
+.candidate-audit {
+  margin-top: 34px;
+  padding-top: 6px;
+}
+
+.compact-heading {
+  max-width: 820px;
+  margin-bottom: 24px;
+}
+
+.candidate-audit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.candidate-audit-grid article {
+  position: relative;
+  min-height: 210px;
+  padding: 20px 18px;
+  background: #f6f1eb;
+  border: 1px solid var(--line);
+  border-top: 3px solid #f25c05;
+  border-radius: 7px;
+}
+
+.candidate-audit-grid article > span {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+  color: #b5aca3;
+  font: 700 10px Georgia, serif;
+}
+
+.candidate-audit-grid svg {
+  color: #e95705;
+  font-size: 23px;
+}
+
+.candidate-audit-grid h3 {
+  margin: 15px 0 6px;
+  font-size: 14px;
+}
+
+.candidate-audit-grid p {
+  margin: 0;
+  color: #5e5852;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.candidate-request {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 11px;
+  margin-top: 12px;
+  padding: 16px 18px;
+  color: #f5f1ec;
+  background: #1b1b1b;
+  border-radius: 7px;
+}
+
+.candidate-request > svg {
+  margin-top: 2px;
+  color: #ff8126;
+  font-size: 21px;
+}
+
+.candidate-request strong {
+  display: block;
+  color: #ff9a4a;
+  font-size: 12px;
+}
+
+.candidate-request p {
+  margin: 4px 0 0;
+  color: #d0cac3;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
 @media (max-width: 760px) {
   .quorum-reference {
     padding: 19px 16px 16px;
@@ -3170,6 +3251,14 @@ main {
 
   .inventory-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .candidate-audit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .candidate-audit-grid article {
+    min-height: 0;
   }
 
   .quorum-reference-grid > div {
@@ -4039,6 +4128,29 @@ body {
               <p>身份证号、完整征信报告、犯罪记录证明原件、银行流水、具体收入、详细健康资料、家庭成员政治身份和已填选票。</p>
             </div>
           </div>
+
+          <div class="candidate-audit">
+            <div class="section-heading compact-heading">
+              <p class="section-kicker">候选人知情与核验</p>
+              <h2>名单、资格审核及公示，业主应在投票前看清</h2>
+              <p>“背景调查”不是让业主传播私人征信或病历。筹备组应依法审核候选人资格，业主有权核对名单、审核标准、结论、利益冲突和异议处理。</p>
+            </div>
+            <div class="candidate-audit-grid">
+              <article><span>01</span><i data-lucide="file-search-2"></i><h3>至少提前十五日公示</h3><p>候选人建议名单、选举办法、表决规则等应在首次会议召开十五日前，在物业服务区域显著位置公示。名单变更后应重新公布完整最终版本和变更原因。</p></article>
+              <article><span>02</span><i data-lucide="users-round"></i><h3>候选人怎样产生</h3><p>可由十名以上业主联名推荐，也可由社区（村）党组织、居（村）民委员会根据自荐和推荐产生。应公开推荐期限、方式、产生记录及资格审查结论。</p></article>
+              <article><span>03</span><i data-lucide="badge-check"></i><h3>法定积极条件</h3><p>应为区域内自然人业主或单位业主授权代表；具有完全民事行为能力；遵纪守法、公正廉洁、热心公益、责任心强并书面承诺；具备履职健康条件和相应时间。</p></article>
+              <article><span>04</span><i data-lucide="shield-ban"></i><h3>不得任职情形</h3><p>被纳入失信被执行人名单；在物业管理活动中违法受行政处罚或被追究刑事责任；本人、配偶及双方近亲属在本小区物业服务人任职；法律法规或议事规则约定的其他情形。</p></article>
+              <article><span>05</span><i data-lucide="key-round"></i><h3>利益冲突要说清</h3><p>重点核对候选人与物业服务人、建设单位是否存在可能影响公正履职的任职或利益关系。具体收入、银行流水、家庭财产和成员政治身份一般不属于必须公开的信息。</p></article>
+              <article><span>06</span><i data-lucide="clipboard-pen-line"></i><h3>公开审核结论，不公开原始隐私</h3><p>业主可核对审查标准、材料由谁审核、结论及异议复核。完整征信、犯罪记录证明、病历、证件号码等原始材料只由筹备组依法保存，不进入公开网页或业主群。</p></article>
+              <article><span>07</span><i data-lucide="message-square-text"></i><h3>缴费与任后监督要分开</h3><p>四川条例未把已交全额物业费作为普遍法定准入门槛；但当选成员支付物业费、交存维修资金等情况，业委会应每半年至少公示一次，公示不少于三十日。</p></article>
+              <article><span>08</span><i data-lucide="pen-line"></i><h3>有异议如何提出</h3><p>在公示期内书面向筹备组说明具体候选人、法定情形、已知事实和请求核验事项，要求复核并书面回复；对程序有疑问可向水南镇、社区或住建部门反映，并保留送达证据。</p></article>
+            </div>
+            <div class="candidate-request">
+              <i data-lucide="clipboard-check"></i>
+              <div><strong>业主投票前应取得的正式材料</strong><p>完整最终候选人名单及公示日期、候选人产生方式和推荐记录、资格审核标准与逐项结论、书面履职承诺、利益冲突申报或声明、异议提出与复核记录、最终名单与选票是否一致。</p></div>
+            </div>
+          </div>
+
           <p class="fine-print"><i data-lucide="info"></i>“全额交物业费”不是四川条例第三十三条列明的普遍法定准入条件；但当选成员交纳物业费、交存维修资金等情况，业主委员会应按规定每半年至少公示一次，公示期不少于三十日。</p>
         </div>
       </section>

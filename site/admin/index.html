@@ -40,6 +40,12 @@
       <div class="row-actions wrap"><button class="btn primary" id="saveSettings" type="button">保存正式基数</button><button class="btn danger" id="resetSettings" type="button">重置基数</button><span id="settingsMessage" class="message"></span></div>
       <p class="message">公开接口只显示提交数、核验数、分期分栋统计和参与人身份数量，不返回姓名、房号、逐户面积或回执。</p>
     </section>
+
+    <section class="panel" id="auditPanel" hidden>
+      <div class="panel-title"><span>04</span><div><h2>操作审计日志</h2><p>记录提交、核验、取消核验、作废、基数修改、重置和真实明细导出；不保存姓名、面积等明文内容。</p></div></div>
+      <div class="row-actions"><button class="btn" id="refreshAudit" type="button">刷新审计日志</button></div>
+      <div class="audit-list" id="auditList"></div>
+    </section>
   </main>
   <div id="toast" role="status"></div>
   <script src="admin.js"></script>

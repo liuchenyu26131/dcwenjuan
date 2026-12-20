@@ -39,7 +39,7 @@
     body.replaceChildren();
     records.forEach((record) => {
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td><span class="badge ${record.status}">${record.status === "verified" ? "已核验" : "待核验"}</span></td><td>${escapeHtml(record.phase)}</td><td>${escapeHtml(record.buildingDisplay)}</td><td>${record.floor}层</td><td>${escapeHtml(record.roomDisplay)}</td><td>${Number(record.certificateArea).toLocaleString("zh-CN",{maximumFractionDigits:2})}㎡</td><td>${escapeHtml(record.participantName)}</td><td>${escapeHtml(record.participantCapacity)}</td><td>${new Date(record.createdAt).toLocaleString("zh-CN")}</td><td><button class="btn mini" data-verify="${record.id}">${record.status === "verified" ? "取消核验" : "核验"}</button><button class="btn mini danger" data-delete="${record.id}">删除</button></td>`;
+      tr.innerHTML = `<td><span class="badge ${record.status}">${record.status === "verified" ? "已核验" : "待核验"}</span></td><td>${escapeHtml(record.phase)}</td><td>${escapeHtml(record.buildingDisplay)}</td><td>${record.floor}层</td><td>${escapeHtml(record.roomDisplay)}</td><td>${Number(record.certificateArea).toLocaleString("zh-CN",{maximumFractionDigits:2})}㎡</td><td>${escapeHtml(record.participantName)}</td><td>${escapeHtml(record.participantCapacity)}</td><td>${new Date(record.createdAt).toLocaleString("zh-CN")}</td><td><button class="btn mini" data-verify="${record.id}">${record.status === "verified" ? "取消核验" : "核验"}</button><button class="btn mini danger" data-delete="${record.id}">作废</button></td>`;
       body.appendChild(tr);
     });
   }
@@ -48,6 +48,7 @@
     const data = await request("/api/admin/list", { method: "GET" });
     records = data.records || [];
     render();
+    return data;
   }
 
   async function login(candidateValue) {
@@ -60,12 +61,14 @@
     token = candidate;
     $("loginStatus").textContent = "正在验证…";
     try {
-      await loadRecords();
-      $("loginStatus").textContent = "已连接 SQLite 台账";
+      const data = await loadRecords();
+      $("loginStatus").textContent = `已连接 SQLite 台账（${data.actor}）`;
       $("loginStatus").className = "status ok";
       $("adminToken").value = "";
       $("dashboardPanel").hidden = false;
       $("settingsPanel").hidden = false;
+      $("auditPanel").hidden = false;
+      await loadAudit();
     } catch (error) {
       token = "";
       $("loginStatus").textContent = error.message;
@@ -92,6 +95,20 @@
     catch (error) { $("actionMessage").textContent = error.message; }
   });
 
+  async function loadAudit() {
+    const data = await request("/api/admin/audit", { method: "GET" });
+    const box = $("auditList");
+    box.replaceChildren();
+    (data.logs || []).forEach((entry) => {
+      const row = document.createElement("div");
+      row.className = "audit-row";
+      row.innerHTML = `<strong>${escapeHtml(entry.action)}</strong><span>${new Date(entry.createdAt).toLocaleString("zh-CN")} · ${escapeHtml(entry.actor)}（${escapeHtml(entry.role)}）</span><p>对象：${escapeHtml(entry.targetType)} #${escapeHtml(entry.targetId)}${entry.reason ? "；原因：" + escapeHtml(entry.reason) : ""}</p>`;
+      box.appendChild(row);
+    });
+    if (!data.logs || !data.logs.length) box.textContent = "暂无审计记录";
+  }
+  $("refreshAudit").addEventListener("click", () => loadAudit().then(() => toast("审计日志已刷新")).catch((error) => toast(error.message)));
+
   $("recordsBody").addEventListener("click", async (event) => {
     const verifyId = Number(event.target.dataset.verify);
     const deleteId = Number(event.target.dataset.delete);
@@ -102,10 +119,12 @@
         await loadRecords();
         toast("核验状态已更新");
       }
-      if (deleteId && confirm("确定删除这条登记？删除后该唯一户号将被释放，原业主可重新提交。")) {
-        await request("/api/admin/delete", { method: "POST", body: JSON.stringify({ id: deleteId }) });
+      if (deleteId) {
+        const reason = prompt("请输入作废原因（必填），例如：房号填写错误，经核对正式清册后重新登记。");
+        if (!reason) return;
+        await request("/api/admin/delete", { method: "POST", body: JSON.stringify({ id: deleteId, reason }) });
         await loadRecords();
-        toast("登记已删除");
+        toast("登记已作废并写入审计日志");
       }
     } catch (error) { toast(error.message); }
   });
@@ -146,7 +165,13 @@
     }
   });
 
-  $("exportCsv").addEventListener("click", () => {
+  $("exportCsv").addEventListener("click", async () => {
+    try {
+      await request("/api/admin/export-log", { method: "POST", body: JSON.stringify({ kind: "CSV" }) });
+    } catch (error) {
+      toast(error.message);
+      return;
+    }
     const rows = [["状态", "期数", "栋数", "楼层", "标准房号", "房产证面积", "参与人姓名", "参与人身份", "提交时间", "核验时间"]];
     records.forEach((r) => rows.push([r.status === "verified" ? "已核验" : "待核验", r.phase, r.buildingDisplay, r.floor + "层", r.roomDisplay, r.certificateArea, r.participantName, r.participantCapacity, r.createdAt, r.updatedAt]));
     const csv = "\ufeff" + rows.map((row) => row.map((cell) => `"${String(cell ?? "").replaceAll('"', '""')}"`).join(",")).join("\r\n");
