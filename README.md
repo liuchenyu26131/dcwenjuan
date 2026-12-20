@@ -133,3 +133,43 @@ GitHub Actions 在 `site/**` 更新后重建并提交 `dist/i.html`、`dist/admi
 - `survey.html`、旧调查问卷和腾讯文档不作为本流程的正式数据来源。
 - 管理员页面和公开指南均不得内嵌私钥、GitHub 写令牌、服务器密码或数据库密码。
 - 正式使用前，管理员应建立正式业主清册，逐户核对并记录处理情况。
+
+## 九、Cloudflare Workers + D1 第一阶段
+
+Cloudflare Worker 已部署，用于下一阶段的直接提交与原子防重复：
+
+```text
+https://hexi-register-api.liuyanli222.workers.dev
+D1 数据库：hexiyunantai1220
+数据库 ID：5c248daf-8606-43b7-8eae-4fa7b02c01cb
+```
+
+当前 Worker 接口：
+
+```text
+GET  /ping            检查服务与 D1 连接
+POST /ping            检查 POST 与 D1 连接，不写数据
+POST /register        一户一档登记；同户主键冲突返回 409
+GET  /progress        只输出脱敏汇总
+管理员接口            必须携带 ADMIN_TOKEN，仅用于受控管理台
+```
+
+唯一主键为 `期数|栋数|楼层|房号尾号`，D1 表结构已创建。第一次虚构测试验证了登记 201、同户重复 409、管理员核验和汇总；测试记录已删除，目前 `households` 为 0 条，`eligible_total` 为 0。
+
+管理员 API 令牌单独保存在：
+
+```text
+_管理员私密/cloudflare-admin-api-token.txt
+```
+
+该令牌已作为 Worker Secret `ADMIN_TOKEN` 上传，不进入 GitHub 或静态页面。管理员现阶段的私钥用于旧的加密登记码方案；接入 Worker 后，网页直接提交，不再需要业主复制加密登记码。
+
+部署命令在 `cloudflare-worker/` 执行：
+
+```powershell
+npx wrangler d1 execute hexiyunantai1220 --remote --file migrations\0001_households.sql
+npx wrangler secret put ADMIN_TOKEN
+npx wrangler deploy
+```
+
+正式切换页面前，必须先从国内手机流量、家庭宽带和微信内置浏览器访问 `/ping`，确认 `workers.dev` 的实际可用性。未完成网络验证前，不收集真实业主资料。

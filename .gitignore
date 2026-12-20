@@ -1,0 +1,13 @@
+# Cloudflare local state
+cloudflare-worker/.wrangler/
+**/.dev.vars
+
+# Never commit private keys or API tokens
+_管理员私密/
+*.private.json
+*私钥*
+*admin-api-token*
+
+# Local caches
+__pycache__/
+*.pyc

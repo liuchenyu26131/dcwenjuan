@@ -1,0 +1,13 @@
+name = "hexi-register-api"
+main = "src/index.js"
+compatibility_date = "2026-12-20"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://sps.yy-gp.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hexiyunantai1220"
+database_id = "5c248daf-8606-43b7-8eae-4fa7b02c01cb"
+migrations_dir = "migrations"
