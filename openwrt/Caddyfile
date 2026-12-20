@@ -3,7 +3,7 @@
 	auto_https disable_redirects
 }
 
-https://hexi.ominivita.ltd:8443 {
+https://hexi.ominivita.ltd {
 	tls /etc/hexi/tls/fullchain.pem /etc/hexi/tls/key.pem
 
 	@api path /api/*
