@@ -1,0 +1,437 @@
+(function () {
+  "use strict";
+
+  const config = window.OWNER_DASHBOARD_CONFIG || {};
+  const byId = (id) => document.getElementById(id);
+  const content = byId("dashboardContent");
+  const loading = byId("dashboardLoading");
+  const errorBox = byId("dashboardError");
+  const errorText = byId("dashboardErrorText");
+  const refreshButton = byId("refreshDashboard");
+  const modeBadge = byId("dashboardMode");
+  const updatedText = byId("dashboardUpdated");
+  const sourceText = byId("dashboardSource");
+
+  document.querySelectorAll("[data-survey-link]").forEach((link) => {
+    if (config.surveyUrl) link.href = config.surveyUrl;
+  });
+
+  let lastGoodData = null;
+  let lastFetchAt = 0;
+  let refreshTimer = null;
+  let requestSequence = 0;
+  const cacheKey = "owner_dashboard_progress_v1";
+
+  function readCachedData() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+      if (!cached) return null;
+      requireStructure(cached);
+      return cached;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function cacheData(data) {
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify(data));
+    } catch (_) {
+      // Private browsing may deny localStorage; the in-memory snapshot still works.
+    }
+  }
+
+  function number(value, fallback = 0) {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+  }
+
+  function optionalNumber(value) {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+  }
+
+  function integer(value, fallback = "—") {
+    const parsed = optionalNumber(value);
+    return parsed === null ? fallback : Math.round(parsed).toLocaleString("zh-CN");
+  }
+
+  function decimal(value, digits = 2, fallback = "—") {
+    const parsed = optionalNumber(value);
+    return parsed === null
+      ? fallback
+      : parsed.toLocaleString("zh-CN", { minimumFractionDigits: 0, maximumFractionDigits: digits });
+  }
+
+  function percentage(rate, fallback = "—") {
+    const parsed = optionalNumber(rate);
+    return parsed === null ? fallback : (parsed * 100).toFixed(1).replace(/\.0$/, "") + "%";
+  }
+
+  function computeRate(numerator, denominator, supplied) {
+    const explicit = optionalNumber(supplied);
+    if (explicit !== null) return Math.min(1, explicit);
+    const top = optionalNumber(numerator);
+    const bottom = optionalNumber(denominator);
+    return top !== null && bottom ? Math.min(1, top / bottom) : null;
+  }
+
+  function clampPercent(value) {
+    if (!Number.isFinite(value)) return 0;
+    return Math.max(0, Math.min(100, value));
+  }
+
+  function setText(id, value) {
+    const element = byId(id);
+    if (element) element.textContent = value;
+  }
+
+  function setBar(id, rate) {
+    const element = byId(id);
+    if (!element) return;
+    element.style.width = clampPercent((optionalNumber(rate) || 0) * 100) + "%";
+  }
+
+  function formatTimestamp(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "更新时间未提供";
+    return new Intl.DateTimeFormat("zh-CN", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(date).replace(/\//g, "-");
+  }
+
+  function requireStructure(data) {
+    if (!data || typeof data !== "object") throw new Error("数据不是有效对象");
+    if (number(data.schemaVersion) !== 1) throw new Error("不支持的数据结构版本");
+    if (!data.registration || !data.awareness || !data.candidateAwareness || !data.attendance || !data.forecast) {
+      throw new Error("汇总文件缺少必要模块");
+    }
+    if (!data.updatedAt || Number.isNaN(new Date(data.updatedAt).getTime())) {
+      throw new Error("汇总文件缺少有效更新时间");
+    }
+    if (optionalNumber(data.registration.verified) === null || optionalNumber(data.registration.eligibleTotal) === null) {
+      throw new Error("登记人数或应联系基数缺失");
+    }
+    if (optionalNumber(data.registration.eligibleTotal) === 0) {
+      throw new Error("应联系业主代表基数不能为零");
+    }
+    if (!data.forecast.people || !data.forecast.area) {
+      throw new Error("预测区间结构不完整");
+    }
+  }
+
+  function renderForecast(forecast) {
+    const people = forecast.people || {};
+    const area = forecast.area || {};
+    const peopleRequired = number(people.required);
+    const peopleLow = number(people.low);
+    const peopleHigh = number(people.high);
+    const areaRequired = number(area.required);
+    const areaLow = number(area.low);
+    const areaHigh = number(area.high);
+
+    setText("forecastPeopleLow", integer(peopleLow));
+    setText("forecastPeopleHigh", integer(peopleHigh));
+    setText("requiredPeople", integer(peopleRequired));
+    setText("forecastAreaLow", decimal(areaLow));
+    setText("forecastAreaHigh", decimal(areaHigh));
+    setText("requiredArea", decimal(areaRequired));
+
+    const peopleScale = Math.max(peopleRequired, peopleHigh, 1) * 1.1;
+    const peopleStart = clampPercent((peopleLow / peopleScale) * 100);
+    const peopleEnd = Math.max(peopleStart, clampPercent((peopleHigh / peopleScale) * 100));
+    const peopleBar = byId("forecastPeopleBar");
+    peopleBar.style.setProperty("--range-start", peopleStart + "%");
+    peopleBar.style.setProperty("--range-end", peopleEnd + "%");
+    byId("requiredPeopleMark").style.left = clampPercent((peopleRequired / peopleScale) * 100) + "%";
+
+    const areaScale = Math.max(areaRequired, areaHigh, 1) * 1.1;
+    const areaStart = clampPercent((areaLow / areaScale) * 100);
+    const areaEnd = Math.max(areaStart, clampPercent((areaHigh / areaScale) * 100));
+    const areaBar = byId("forecastAreaBar");
+    areaBar.style.setProperty("--range-start", areaStart + "%");
+    areaBar.style.setProperty("--range-end", areaEnd + "%");
+    byId("requiredAreaMark").style.left = clampPercent((areaRequired / areaScale) * 100) + "%";
+
+    const peopleGap = Math.max(0, Math.ceil(peopleRequired - peopleHigh));
+    const areaGap = Math.max(0, areaRequired - areaHigh);
+    byId("peopleGap").textContent = peopleRequired > 0
+      ? peopleGap > 0
+        ? `目标情景距人数参考门槛约差 ${integer(peopleGap)} 人。${people.note || ""}`
+        : `目标情景已达到人数门槛参考值，仍需以正式签到和选票确认。${people.note || ""}`
+      : "尚未提供人数门槛参考值。";
+    byId("areaGap").textContent = areaRequired > 0
+      ? areaGap > 0
+        ? `目标情景距面积参考门槛约差 ${decimal(areaGap)} ㎡。${area.note || ""}`
+        : `目标情景已达到面积门槛参考值，仍需以正式核定面积和有效选票确认。${area.note || ""}`
+      : "尚未提供面积门槛参考值。";
+    setText("forecastMethod", forecast.method || "预测口径由数据汇总脚本提供；实际结果以法定记录为准。");
+  }
+
+  function renderAssistance(assistance) {
+    const container = byId("dashAssistance");
+    const definitions = [
+      ["materials", "查阅材料"],
+      ["proxy", "委托办理"],
+      ["onsite", "现场引导"],
+      ["home", "入户帮助"],
+      ["phone", "电话解释"],
+    ];
+    const entries = definitions.filter(([key]) => optionalNumber(assistance && assistance[key]) !== null);
+    container.replaceChildren();
+    entries.forEach(([key, label]) => {
+      const chip = document.createElement("span");
+      const name = document.createElement("b");
+      const value = document.createElement("strong");
+      name.textContent = label;
+      value.textContent = integer(assistance[key]) + " 人";
+      chip.append(name, value);
+      container.appendChild(chip);
+    });
+    if (!entries.length) {
+      const empty = document.createElement("em");
+      empty.textContent = "暂无分类汇总";
+      container.appendChild(empty);
+    }
+  }
+
+  function renderDashboard(data) {
+    const registration = data.registration;
+    const awareness = data.awareness;
+    const candidate = data.candidateAwareness;
+    const attendance = data.attendance;
+    const coverageRate = computeRate(registration.verified, registration.eligibleTotal, registration.coverageRate);
+    const awarenessRate = computeRate(awareness.effectiveCount, registration.eligibleTotal, awareness.effectiveRate);
+    const candidateListRate = computeRate(candidate.listKnown, registration.eligibleTotal, candidate.listRate);
+    const candidateReviewRate = computeRate(candidate.reviewKnown, registration.eligibleTotal, candidate.reviewRate);
+
+    setText("dashVerified", integer(registration.verified));
+    setText("dashEligible", integer(registration.eligibleTotal));
+    setText("dashCoverage", percentage(coverageRate));
+    setBar("dashVerifiedBar", coverageRate);
+
+    setText("dashAwareness", integer(awareness.effectiveCount));
+    setText("dashAwarenessRate", percentage(awarenessRate));
+    setBar("dashAwarenessBar", awarenessRate);
+
+    setText("dashCandidateList", integer(candidate.listKnown));
+    setText("dashCandidateListRate", percentage(candidateListRate));
+    setBar("dashCandidateListBar", candidateListRate);
+
+    setText("dashCandidateReview", integer(candidate.reviewKnown));
+    setText("dashCandidateReviewRate", percentage(candidateReviewRate));
+    setBar("dashCandidateReviewBar", candidateReviewRate);
+
+    setText("dashInPerson", integer(attendance.inPerson) + " 人");
+    setText("dashProxyIntent", integer(attendance.proxyIntent) + " 人");
+    setText("dashProxyVerified", integer(attendance.proxyVerified) + " 人");
+    setText("dashHelpNeeded", integer(attendance.helpNeeded) + " 人");
+    setText("dashUndecided", integer(attendance.undecided) + " 人");
+    renderAssistance(data.assistance);
+    renderForecast(data.forecast);
+    setText("dashAreaNote", data.area && data.area.note
+      ? data.area.note
+      : "已提交自报面积与正式清册的匹配情况，以受控环境汇总结果为准。");
+  }
+
+  function updateMode(data) {
+    if (data.dataMode === "live") {
+      modeBadge.textContent = "公开汇总";
+      modeBadge.className = "dashboard-badge live";
+    } else {
+      modeBadge.textContent = "示例数据";
+      modeBadge.className = "dashboard-badge sample";
+    }
+  }
+
+  function setRefreshing(refreshing) {
+    refreshButton.disabled = refreshing;
+    refreshButton.classList.toggle("refreshing", refreshing);
+  }
+
+  async function fetchWithTimeout(url) {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), number(config.requestTimeoutMs, 8000));
+    try {
+      const separator = url.includes("?") ? "&" : "?";
+      const response = await fetch(url + separator + "_=" + Date.now(), {
+        method: "GET",
+        mode: "cors",
+        credentials: "omit",
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error("数据服务器返回 HTTP " + response.status);
+      const text = await response.text();
+      try {
+        return JSON.parse(text);
+      } catch (_) {
+        throw new Error("返回内容不是有效的 JSON，请检查仓库文件或分支地址");
+      }
+    } catch (error) {
+      if (error.name === "AbortError") throw new Error("读取数据超时");
+      throw error;
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  function decodeBase64Utf8(base64) {
+    const binary = atob(String(base64).replace(/\s/g, ""));
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  function wait(milliseconds) {
+    return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+  }
+
+  async function fetchFromGitHubApi() {
+    if (!config.dataApi) throw new Error("未配置 GitHub API 主源");
+    const attempts = Math.max(1, number(config.apiRetries, 3));
+    let lastError = null;
+    for (let attempt = 1; attempt <= attempts; attempt += 1) {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), number(config.requestTimeoutMs, 8000));
+      try {
+        const url = config.dataApi + (config.dataApi.includes("?") ? "&" : "?") + "_=" + Date.now();
+        const response = await fetch(url, {
+          method: "GET",
+          mode: "cors",
+          credentials: "omit",
+          cache: "no-store",
+          headers: {
+            Accept: "application/vnd.github+json",
+          },
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("GitHub API 返回 HTTP " + response.status);
+        const envelope = await response.json();
+        if (!envelope || typeof envelope.content !== "string") {
+          throw new Error("GitHub API 返回内容缺少文件数据");
+        }
+        return JSON.parse(decodeBase64Utf8(envelope.content));
+      } catch (error) {
+        lastError = error.name === "AbortError" ? new Error("读取超时") : error;
+        if (attempt < attempts) await wait(number(config.retryDelayMs, 700) * attempt);
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    }
+    throw lastError || new Error("GitHub API 读取失败");
+  }
+
+  function notOlderThanSaved(data) {
+    const remoteTime = Date.parse(data.updatedAt || "");
+    const localTime = lastGoodData ? Date.parse(lastGoodData.updatedAt || "") : 0;
+    if (Number.isFinite(remoteTime) && Number.isFinite(localTime) && localTime && remoteTime < localTime) {
+      throw new Error("镜像快照早于本机已保存数据，已丢弃");
+    }
+  }
+
+  async function fetchDashboardData() {
+    const failures = [];
+    try {
+      const data = await fetchFromGitHubApi();
+      requireStructure(data);
+      notOlderThanSaved(data);
+      return { data, source: "GitHub API 实时读取" };
+    } catch (error) {
+      failures.push("GitHub API：" + error.message);
+    }
+
+    const mirrors = Array.isArray(config.dataMirrorUrls) ? config.dataMirrorUrls.filter(Boolean) : [];
+    for (const url of mirrors) {
+      try {
+        const data = await fetchWithTimeout(url);
+        requireStructure(data);
+        notOlderThanSaved(data);
+        return { data, source: "备用公开镜像" };
+      } catch (error) {
+        failures.push("备用镜像：" + error.message);
+      }
+    }
+    throw new Error(failures.join("；"));
+  }
+
+  async function refresh() {
+    const sequence = ++requestSequence;
+    const hasSource = Boolean(config.dataApi) ||
+      (Array.isArray(config.dataMirrorUrls) && config.dataMirrorUrls.some(Boolean));
+    if (!hasSource) {
+      loading.hidden = true;
+      content.hidden = true;
+      errorBox.hidden = false;
+      errorText.textContent = "尚未在 dashboard-config.js 中配置公开汇总 JSON 地址。";
+      return;
+    }
+    setRefreshing(true);
+    errorBox.hidden = true;
+    if (!lastGoodData) loading.hidden = false;
+    try {
+      const result = await fetchDashboardData();
+      const data = result.data;
+      requireStructure(data);
+      if (sequence !== requestSequence) return;
+      lastGoodData = data;
+      lastFetchAt = Date.now();
+      cacheData(data);
+      renderDashboard(data);
+      updateMode(data);
+      updatedText.textContent = "数据截至 " + formatTimestamp(data.updatedAt);
+      sourceText.textContent = (data.sourceLabel || "公开脱敏汇总数据，由授权管理员定期发布") + " · " + result.source;
+      loading.hidden = true;
+      errorBox.hidden = true;
+      content.hidden = false;
+    } catch (error) {
+      if (sequence !== requestSequence) return;
+      loading.hidden = true;
+      if (lastGoodData) {
+        errorBox.hidden = false;
+        errorText.textContent = "本次刷新失败，页面继续显示上次成功读取的数据，请留意上方更新时间。原因：" + error.message;
+      } else {
+        content.hidden = true;
+        errorBox.hidden = false;
+        errorText.textContent = "无法读取公开汇总文件。请确认 dashboard-config.js 地址、仓库分支、文件路径和跨域访问是否正常。技术信息：" + error.message;
+        updatedText.textContent = "尚未取得有效汇总数据";
+        sourceText.textContent = "页面不会用演示数字代替实际登记";
+        modeBadge.textContent = "读取失败";
+        modeBadge.className = "dashboard-badge error";
+      }
+    } finally {
+      if (sequence === requestSequence) setRefreshing(false);
+    }
+  }
+
+  lastGoodData = readCachedData();
+  if (lastGoodData) {
+    renderDashboard(lastGoodData);
+    updateMode(lastGoodData);
+    updatedText.textContent = "本机缓存 · 数据截至 " + formatTimestamp(lastGoodData.updatedAt);
+    sourceText.textContent = (lastGoodData.sourceLabel || "公开脱敏汇总数据") + " · 正在后台核对最新版本";
+    loading.hidden = true;
+    content.hidden = false;
+  }
+
+  refreshButton.addEventListener("click", refresh);
+  refresh();
+
+  const refreshSeconds = Math.max(60, number(config.refreshSeconds, 1800));
+  refreshTimer = window.setInterval(() => {
+    if (!document.hidden) refresh();
+  }, refreshSeconds * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && lastGoodData && Date.now() - lastFetchAt >= refreshSeconds * 1000) refresh();
+  });
+  window.addEventListener("beforeunload", () => window.clearInterval(refreshTimer));
+})();

@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="和喜御南台首次业主大会认知、意见与参会服务问卷交互预览">
+  <title>信息收集问卷预览｜和喜御南台一二期</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23146f63'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f4c36e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="survey-topbar">
+    <a class="survey-brand" href="../index.html">
+      <span>和</span>
+      <div><strong>业主大会指南</strong><small>返回网页版指南</small></div>
+    </a>
+    <div class="top-links">
+      <a href="../index.html"><i data-lucide="book-open"></i><span>阅读指南</span></a>
+      <button id="restartTop" type="button"><i data-lucide="rotate-ccw"></i><span>重新开始</span></button>
+    </div>
+  </header>
+
+  <div class="preview-notice">
+    <i data-lucide="flask-conical"></i>
+    <p><strong>交互预览模式</strong>　答案只保留在当前页面，不会上传或保存。正式收集请在腾讯文档按配套录入稿创建；正式入口应分别发布匿名问卷和实名登记表。</p>
+  </div>
+
+  <main>
+    <section class="survey-intro" id="surveyIntro">
+      <div class="intro-copy">
+        <p class="eyebrow">非表决 · 信息收集 · 2026-12-20</p>
+        <h1>业主大会认知、意见与参会服务问卷</h1>
+        <p class="intro-lead">先了解大家知道什么、还有哪些疑惑，再了解参会是否有困难、需要哪些协助。所有答案都不产生投票、委托或者候选人报名效力。</p>
+        <div class="meta-row">
+          <span><i data-lucide="clock-3"></i>约 6—10 分钟</span>
+          <span><i data-lucide="shield-check"></i>匿名与实名分开</span>
+          <span><i data-lucide="circle-help"></i>不确定可以如实选择</span>
+        </div>
+      </div>
+      <div class="boundary-box">
+        <div><i data-lucide="vote"></i><p><strong>不是投票</strong>不登记同意、反对或者弃权，不统计议题赞成率。</p></div>
+        <div><i data-lucide="file-signature"></i><p><strong>不是委托</strong>勾选“需要代理”不能代替正式书面委托。</p></div>
+        <div><i data-lucide="user-round-check"></i><p><strong>不是报名</strong>愿意参选或服务，只是后续联系和说明需求的线索。</p></div>
+      </div>
+    </section>
+
+    <section class="mode-section" id="modeSection">
+      <div class="mode-heading">
+        <p class="eyebrow">请选择填写入口</p>
+        <h2>两种入口，收集的信息不同</h2>
+        <p>如果需要按楼栋统计知晓、参会意向和代理需求，请选择实名登记；如果只想表达意见和疑问，请选择匿名问卷。</p>
+      </div>
+      <div class="mode-grid">
+        <button class="mode-card" type="button" data-mode="anonymous">
+          <span class="mode-icon"><i data-lucide="messages-square"></i></span>
+          <span class="mode-tag">不收集姓名、楼栋、房号、电话</span>
+          <strong>匿名意见与认知问卷</strong>
+          <span>适合所有人。了解公示获取、法律认知盲点、参与障碍和对小区治理事项的关注。</span>
+          <em>开始匿名问卷 <i data-lucide="arrow-right"></i></em>
+        </button>
+        <button class="mode-card" type="button" data-mode="register">
+          <span class="mode-icon"><i data-lucide="building-2"></i></span>
+          <span class="mode-tag">含姓名、楼栋、房号、面积、电话</span>
+          <strong>知晓与参会服务登记</strong>
+          <span>用于联系业主、核对知晓情况、了解亲自参会或委托需求，并安排资料、填表、现场或入户协助。</span>
+          <em>开始实名登记 <i data-lucide="arrow-right"></i></em>
+        </button>
+      </div>
+      <p class="mode-foot"><i data-lucide="info"></i>正式发布时建议使用两个独立表单入口。匿名问卷不出现身份字段；实名登记资料仅由授权人员处理。</p>
+    </section>
+
+    <section class="form-shell" id="formShell" hidden>
+      <div class="form-progress">
+        <div class="progress-copy"><span id="stepLabel">第 1 步</span><strong id="stepTitle"></strong></div>
+        <div class="progress-track"><span id="formProgress"></span></div>
+        <span id="stepCount"></span>
+      </div>
+
+      <form id="anonymousForm" class="survey-form" data-mode="anonymous" novalidate hidden>
+        <fieldset class="survey-step" data-title="基本情况">
+          <legend>先了解您与本次调查的关系</legend>
+          <p class="step-help">只用于分组分析，不询问具体身份。</p>
+          <div class="question">
+            <label class="question-title">您与房屋或业主的关系 <b>必填</b></label>
+            <div class="option-grid">
+              <label class="choice"><input type="radio" name="a_role" value="业主本人" required><span>业主本人</span></label>
+              <label class="choice"><input type="radio" name="a_role" value="共有权人推选代表"><span>共有权人推选代表</span></label>
+              <label class="choice"><input type="radio" name="a_role" value="单位业主授权代表"><span>单位业主授权代表</span></label>
+              <label class="choice"><input type="radio" name="a_role" value="物业使用人"><span>承租人、借用人等使用人</span></label>
+              <label class="choice"><input type="radio" name="a_role" value="其他"><span>其他／暂不说明</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">房屋目前的使用状态 <b>必填</b></label>
+            <div class="option-grid">
+              <label class="choice"><input type="radio" name="a_use" value="自住" required><span>已装修、自住</span></label>
+              <label class="choice"><input type="radio" name="a_use" value="装修中"><span>正在装修</span></label>
+              <label class="choice"><input type="radio" name="a_use" value="未装修未入住"><span>未装修或者尚未入住</span></label>
+              <label class="choice"><input type="radio" name="a_use" value="出租"><span>出租或者交由他人使用</span></label>
+              <label class="choice"><input type="radio" name="a_use" value="已购未交付"><span>已购买、尚未交付</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">您通过哪些渠道了解到本次调查或会议信息 <b>可多选</b></label>
+            <div class="option-grid compact-grid">
+              <label class="choice"><input type="checkbox" name="a_channel" value="楼栋微信群"><span>楼栋或者小区微信群</span></label>
+              <label class="choice"><input type="checkbox" name="a_channel" value="纸质公告"><span>小区纸质公告、公示栏</span></label>
+              <label class="choice"><input type="checkbox" name="a_channel" value="邻居转告"><span>邻居、亲友转告</span></label>
+              <label class="choice"><input type="checkbox" name="a_channel" value="社区或筹备组"><span>社区、筹备组或者物业通知</span></label>
+              <label class="choice"><input type="checkbox" name="a_channel" value="其他"><span>其他渠道</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="survey-step" data-title="您看到和查到了什么" hidden>
+          <legend>公告与公示的可及性</legend>
+          <p class="step-help">请按真实经历回答。没有看到不等于没有公示，看到群内照片也不等于看到了全部公示原件。</p>
+          <div class="question">
+            <label class="question-title">您是否看到过第11号公告 <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="a_notice" value="原件" required><span>看到现场张贴的纸质原件</span></label>
+              <label class="choice"><input type="radio" name="a_notice" value="完整照片"><span>看到较完整的照片或者电子文本</span></label>
+              <label class="choice"><input type="radio" name="a_notice" value="部分"><span>只看到部分、别人转述的摘要</span></label>
+              <label class="choice"><input type="radio" name="a_notice" value="未看到"><span>没有看到过</span></label>
+              <label class="choice"><input type="radio" name="a_notice" value="不确定"><span>记不清或者不确定</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">您在物业公示栏看到哪些本次会议材料 <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="a_docs" value="全部" required><span>公告所列主要文件和附件都看到了</span></label>
+              <label class="choice"><input type="radio" name="a_docs" value="部分"><span>只看到其中一部分</span></label>
+              <label class="choice"><input type="radio" name="a_docs" value="知道地点但没看"><span>知道公示地点，但还没有去看</span></label>
+              <label class="choice"><input type="radio" name="a_docs" value="不知道地点"><span>不知道在哪里公示</span></label>
+              <label class="choice"><input type="radio" name="a_docs" value="没看到"><span>去过，但没有看到或者辨认困难</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">关于业主委员会候选人正式名单及其公示，您目前的情况是 <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="a_candidate_list" value="看到完整正式名单及公示说明" required><span>看到过完整的正式候选人名单及公示说明</span></label>
+              <label class="choice"><input type="radio" name="a_candidate_list" value="只看到部分名单或简要信息"><span>只看到部分候选人姓名或者简要信息</span></label>
+              <label class="choice"><input type="radio" name="a_candidate_list" value="只听人提及，未看到正式名单"><span>只听人提及候选人，但未看到正式名单或者公示原件</span></label>
+              <label class="choice"><input type="radio" name="a_candidate_list" value="不知道有候选人名单公示"><span>此前不知道有候选人名单或者公示安排</span></label>
+              <label class="choice"><input type="radio" name="a_candidate_list" value="不确定"><span>记不清或者不确定</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">关于候选人资格审核、依法开展的相关背景核查及公示，您了解到什么程度 <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="a_candidate_review" value="了解审核核查并看到正式公示说明" required><span>知道已开展资格审核和相关背景核查，并看到正式公示结论或者说明</span></label>
+              <label class="choice"><input type="radio" name="a_candidate_review" value="知道已审核核查，但未看到公示说明"><span>知道已开展审核或者背景核查，但未看到正式公示结论或者说明</span></label>
+              <label class="choice"><input type="radio" name="a_candidate_review" value="只听过口头说法，未见正式依据"><span>只听过“已经审核”“没有问题”等口头说法，未见到正式依据</span></label>
+              <label class="choice"><input type="radio" name="a_candidate_review" value="不知道是否开展或公示"><span>不知道是否开展审核、背景核查，也不知道是否公示</span></label>
+              <label class="choice"><input type="radio" name="a_candidate_review" value="不确定"><span>记不清或者不确定</span></label>
+            </div>
+            <p class="field-hint">这里只了解公示是否被业主知悉，不收集对具体候选人的信用、犯罪记录、健康或者家庭经济传闻。</p>
+          </div>
+          <div class="question">
+            <label class="question-title">下列哪些是您目前最希望弄明白的事项 <b>可多选</b></label>
+            <div class="option-grid compact-grid">
+              <label class="choice"><input type="checkbox" name="a_confusions" value="筹备过程"><span>筹备组怎样成立、由谁负责</span></label>
+              <label class="choice"><input type="checkbox" name="a_confusions" value="票权"><span>谁有投票权、面积人数怎么算</span></label>
+              <label class="choice"><input type="checkbox" name="a_confusions" value="投票方式"><span>能否延期、电子投票或者委托</span></label>
+              <label class="choice"><input type="checkbox" name="a_confusions" value="通过门槛"><span>多少参与、多少同意算通过</span></label>
+              <label class="choice"><input type="checkbox" name="a_confusions" value="候选人"><span>候选人名单、资格审核、背景核查、利益冲突及公示情况</span></label>
+              <label class="choice"><input type="checkbox" name="a_confusions" value="两规内容"><span>两份草案对我的权利义务</span></label>
+              <label class="choice"><input type="checkbox" name="a_confusions" value="监督"><span>怎样监督发票、票箱和计票</span></label>
+              <label class="choice"><input type="checkbox" name="a_confusions" value="异议"><span>有异议向谁反映、怎样救济</span></label>
+              <label class="choice"><input type="checkbox" name="a_confusions" value="其他"><span>其他问题</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="survey-step knowledge-step" data-title="情景判断">
+          <legend>遇到这些情况，您认为依法应怎样处理？</legend>
+          <p class="step-help">这是了解普法需求的题目，不是资格考试。不确定的题目请直接选择“不确定”，不要猜测。</p>
+
+          <article class="quiz-card" data-correct="A" data-topic="未装修未入住">
+            <label class="question-title">1. 业主已收房，但没有装修、没有入住，是否享有投票权？ <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="k_right" value="A" required><span>依法取得业主身份即有，不因未装修、未入住而丧失</span></label>
+              <label class="choice"><input type="radio" name="k_right" value="B"><span>没有，实际入住后才有</span></label>
+              <label class="choice"><input type="radio" name="k_right" value="C"><span>没有，不交物业费就没有</span></label>
+              <label class="choice"><input type="radio" name="k_right" value="D"><span>不确定</span></label>
+            </div>
+            <p class="answer-note">四川现行规则下，未装修、未实际入住本身不导致已依法取得业主身份的人失权。</p>
+          </article>
+
+          <article class="quiz-card" data-correct="C" data-topic="签收未填">
+            <label class="question-title">2. 某业主签收书面表决票，但没有填写任何选项，应怎样处理？ <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="k_blank" value="A" required><span>计为同意</span></label>
+              <label class="choice"><input type="radio" name="k_blank" value="B"><span>计为不同意</span></label>
+              <label class="choice"><input type="radio" name="k_blank" value="C"><span>视为参与表决，但按弃权处理</span></label>
+              <label class="choice"><input type="radio" name="k_blank" value="D"><span>不算参与，也不计入任何基数</span></label>
+              <label class="choice"><input type="radio" name="k_blank" value="E"><span>不确定</span></label>
+            </div>
+            <p class="answer-note">签收书面票或登录系统即视为参与；未作意思表示视为弃权，弃权不得作为同意或不同意统计。</p>
+          </article>
+
+          <article class="quiz-card" data-correct="B" data-topic="未售未交付">
+            <label class="question-title">3. 开发企业名下尚未出售和已售但尚未交付的房屋，业主人数原则上怎样计算？ <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="k_dev" value="A" required><span>每套房屋各算一人</span></label>
+              <label class="choice"><input type="radio" name="k_dev" value="B"><span>尚未出售和已售未交付部分合并按一人</span></label>
+              <label class="choice"><input type="radio" name="k_dev" value="C"><span>全部不计入</span></label>
+              <label class="choice"><input type="radio" name="k_dev" value="D"><span>不确定</span></label>
+            </div>
+            <p class="answer-note">司法解释规定，建设单位尚未出售和虽已出售但尚未交付的部分，以及同一买受人拥有多个专有部分的，按一人计算。</p>
+          </article>
+
+          <article class="quiz-card" data-correct="C" data-topic="双门槛">
+            <label class="question-title">4. 对本次两项规则草案和业委会成员选举，一般应达到什么门槛？ <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="k_threshold" value="A" required><span>赞成票超过全体业主的一半即可</span></label>
+              <label class="choice"><input type="radio" name="k_threshold" value="B"><span>面积和人数均过半数参与，参与者过半数同意</span></label>
+              <label class="choice"><input type="radio" name="k_threshold" value="C"><span>面积和人数均不少于三分之二参与，参与者面积、人数均过半数同意</span></label>
+              <label class="choice"><input type="radio" name="k_threshold" value="D"><span>只需人数达标，不计算面积</span></label>
+              <label class="choice"><input type="radio" name="k_threshold" value="E"><span>不确定</span></label>
+            </div>
+            <p class="answer-note">法定门槛是“双三分之二参与 + 参与者双过半同意”，两项须同时达到。</p>
+          </article>
+
+          <article class="quiz-card" data-correct="B" data-topic="延长期限">
+            <label class="question-title">5. 按四川2024年指导规则，首次会议确需延长投票期限并履行正式程序，延长期限通常不宜超过多少日？ <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="k_extend" value="A" required><span>7日</span></label>
+              <label class="choice"><input type="radio" name="k_extend" value="B"><span>30日</span></label>
+              <label class="choice"><input type="radio" name="k_extend" value="C"><span>90日</span></label>
+              <label class="choice"><input type="radio" name="k_extend" value="D"><span>没有参考上限</span></label>
+              <label class="choice"><input type="radio" name="k_extend" value="E"><span>不确定</span></label>
+            </div>
+            <p class="answer-note">规则表述为“延长期限不宜超过三十日”，并应按公示规则、公告实际情况和延长期限。</p>
+          </article>
+
+          <article class="quiz-card" data-correct="C" data-topic="委托形式">
+            <label class="question-title">6. 业主在群里回复“我同意由某人代理”，是否当然等于已经完成有效书面委托？ <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="k_proxy" value="A" required><span>是，群内实名回复即可</span></label>
+              <label class="choice"><input type="radio" name="k_proxy" value="B"><span>是，只要受托人也是业主</span></label>
+              <label class="choice"><input type="radio" name="k_proxy" value="C"><span>不是，应按正式要求形成并提交书面委托，由工作人员核验</span></label>
+              <label class="choice"><input type="radio" name="k_proxy" value="D"><span>不确定</span></label>
+            </div>
+            <p class="answer-note">群聊可以表达需求，但不能当然替代公告附件所列书面委托和核验程序。</p>
+          </article>
+        </fieldset>
+
+        <fieldset class="survey-step" data-title="参会需求与利益关注">
+          <legend>您最关心什么，哪些安排会影响您参与？</legend>
+          <div class="question">
+            <label class="question-title">目前三小时现场投票，对您的实际参与是否方便？ <b>必填</b></label>
+            <div class="scale-row">
+              <span>很不方便</span>
+              <label><input type="radio" name="a_time" value="1" required><i>1</i></label>
+              <label><input type="radio" name="a_time" value="2"><i>2</i></label>
+              <label><input type="radio" name="a_time" value="3"><i>3</i></label>
+              <label><input type="radio" name="a_time" value="4"><i>4</i></label>
+              <label><input type="radio" name="a_time" value="5"><i>5</i></label>
+              <span>很方便</span>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">您认为可能影响参与的主要困难有哪些 <b>可多选</b></label>
+            <div class="option-grid compact-grid">
+              <label class="choice"><input type="checkbox" name="a_barriers" value="时间"><span>时间冲突、在外地或者行动不便</span></label>
+              <label class="choice"><input type="checkbox" name="a_barriers" value="材料"><span>看不到或者读不完公示材料</span></label>
+              <label class="choice"><input type="checkbox" name="a_barriers" value="不懂规则"><span>不懂票权、门槛或者选票填写</span></label>
+              <label class="choice"><input type="checkbox" name="a_barriers" value="地点"><span>不知道具体投票位置和流程</span></label>
+              <label class="choice"><input type="checkbox" name="a_barriers" value="委托"><span>不知道怎样委托或者找不到受托人</span></label>
+              <label class="choice"><input type="checkbox" name="a_barriers" value="数字"><span>不会使用手机或者电子系统</span></label>
+              <label class="choice"><input type="checkbox" name="a_barriers" value="没有"><span>目前没有明显困难</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">哪些安排有助于您知情和参与 <b>可多选</b></label>
+            <div class="option-grid compact-grid">
+              <label class="choice"><input type="checkbox" name="a_supports" value="电子全文"><span>可核验的完整电子文本</span></label>
+              <label class="choice"><input type="checkbox" name="a_supports" value="一页解读"><span>一页图解和重点条款说明</span></label>
+              <label class="choice"><input type="checkbox" name="a_supports" value="答疑"><span>集中书面答疑或者现场说明</span></label>
+              <label class="choice"><input type="checkbox" name="a_supports" value="延长"><span>依规则延长投票或者增加投票点</span></label>
+              <label class="choice"><input type="checkbox" name="a_supports" value="电子投票"><span>依法启用省级电子投票系统</span></label>
+              <label class="choice"><input type="checkbox" name="a_supports" value="入户"><span>对确有困难者提供入户帮助</span></label>
+              <label class="choice"><input type="checkbox" name="a_supports" value="纸本"><span>提供规范纸质材料查阅</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">以下共同事项，您最希望本次规则重点写清楚哪三项 <b>最多选3项</b></label>
+            <div class="option-grid compact-grid" data-max="3">
+              <label class="choice"><input type="checkbox" name="a_priorities" value="选聘物业"><span>物业选聘、续聘、解聘与交接</span></label>
+              <label class="choice"><input type="checkbox" name="a_priorities" value="收费服务"><span>物业收费与服务质量监督</span></label>
+              <label class="choice"><input type="checkbox" name="a_priorities" value="公共收益"><span>公共收益和共有资金使用</span></label>
+              <label class="choice"><input type="checkbox" name="a_priorities" value="维修资金"><span>维修资金筹集、使用和审计</span></label>
+              <label class="choice"><input type="checkbox" name="a_priorities" value="停车"><span>停车管理和收费</span></label>
+              <label class="choice"><input type="checkbox" name="a_priorities" value="装修"><span>装饰装修和违约责任</span></label>
+              <label class="choice"><input type="checkbox" name="a_priorities" value="业委会权限"><span>业委会权限、任期与会议制度</span></label>
+              <label class="choice"><input type="checkbox" name="a_priorities" value="公开审计"><span>信息公开、财务和离任审计</span></label>
+              <label class="choice"><input type="checkbox" name="a_priorities" value="罢免换届"><span>委员罢免、辞职、递补与换届</span></label>
+            </div>
+            <p class="inline-error" data-error-for="a_priorities" hidden>最多选择三项。</p>
+          </div>
+          <div class="question">
+            <label class="question-title">为判断候选人是否适合履职，您认为有必要公开哪些信息 <b>可多选</b></label>
+            <div class="option-grid compact-grid">
+              <label class="choice"><input type="checkbox" name="a_disclosure" value="基本履历"><span>姓名、基本履历和参选意愿</span></label>
+              <label class="choice"><input type="checkbox" name="a_disclosure" value="推荐来源"><span>自荐、推荐来源和产生过程</span></label>
+              <label class="choice"><input type="checkbox" name="a_disclosure" value="书面承诺"><span>公正履职、廉洁和信息保护承诺</span></label>
+              <label class="choice"><input type="checkbox" name="a_disclosure" value="资格审查"><span>法定资格审核结论</span></label>
+              <label class="choice"><input type="checkbox" name="a_disclosure" value="利益冲突"><span>是否在物业服务人任职等利益冲突申报</span></label>
+              <label class="choice"><input type="checkbox" name="a_disclosure" value="缴费"><span>当选后依法应公开的物业费、维修资金交存情况</span></label>
+              <label class="choice"><input type="checkbox" name="a_disclosure" value="收入"><span>本人及家庭具体收入、银行流水</span></label>
+              <label class="choice"><input type="checkbox" name="a_disclosure" value="政治"><span>家庭成员政治身份</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="survey-step" data-title="疑惑与表达方式">
+          <legend>把您最想问的问题留下来</legend>
+          <div class="question">
+            <label class="question-title" for="a_question">如果可以向筹备组、社区或者主管部门集中问一个问题，您最想问什么？ <small>选填</small></label>
+            <textarea id="a_question" name="a_question" rows="5" maxlength="500" placeholder="请勿填写姓名、房号、电话或者他人的隐私信息。"></textarea>
+          </div>
+          <div class="question">
+            <label class="question-title">您更喜欢哪种解释方式 <b>可多选</b></label>
+            <div class="option-grid compact-grid">
+              <label class="choice"><input type="checkbox" name="a_format" value="网页指南"><span>可搜索的网页指南</span></label>
+              <label class="choice"><input type="checkbox" name="a_format" value="一页图解"><span>一页纸图解</span></label>
+              <label class="choice"><input type="checkbox" name="a_format" value="短视频"><span>短视频说明</span></label>
+              <label class="choice"><input type="checkbox" name="a_format" value="现场说明"><span>现场说明会</span></label>
+              <label class="choice"><input type="checkbox" name="a_format" value="书面问答"><span>集中书面问答</span></label>
+              <label class="choice"><input type="checkbox" name="a_format" value="电话或入户"><span>电话解释或者入户帮助</span></label>
+            </div>
+          </div>
+          <div class="submit-panel">
+            <div><i data-lucide="send"></i><p><strong>准备提交匿名问卷</strong><span>本预览不会上传。正式腾讯问卷提交后，结果只用于汇总分析。</span></p></div>
+            <button class="primary-button" type="submit">核对并完成 <i data-lucide="arrow-right"></i></button>
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+        </fieldset>
+      </form>
+
+      <form id="registerForm" class="survey-form" data-mode="register" novalidate hidden>
+        <fieldset class="survey-step" data-title="知情同意与楼栋信息">
+          <legend>知晓与参会服务登记</legend>
+          <div class="privacy-card">
+            <h3><i data-lucide="shield-check"></i>信息处理说明</h3>
+            <p>本登记用于了解您是否知悉会议、参会是否有困难以及需要哪些服务。姓名、房号、电话及房产证载明面积属于个人信息，仅限授权管理员处理，不用于正式投票、商业用途或者公开排名。</p>
+            <p>正式表单应写明处理者、保存期限、查阅更正和删除渠道。面积只填写数值，请不要上传身份证、房产证、选票或者委托书照片。</p>
+          </div>
+          <label class="consent-line"><input type="checkbox" name="r_consent" required><span>我已阅读说明，同意上述信息用于本次业主大会知晓核对、参会服务和需求统计。</span></label>
+          <div class="two-column">
+            <div class="question">
+              <label class="question-title" for="r_phase">所在期数 <b>必填</b></label>
+              <select id="r_phase" name="r_phase" required>
+                <option value="">请选择</option>
+              </select>
+            </div>
+            <div class="question">
+              <label class="question-title" for="r_role">登记人身份 <b>必填</b></label>
+              <select id="r_role" name="r_role" required>
+                <option value="">请选择</option><option>自然人业主</option><option>共有权人推选代表</option><option>单位业主授权代表</option><option>业主委托的代理人</option>
+              </select>
+              <p class="field-hint">正式表单选项应与正式业主清册口径一致。</p>
+            </div>
+          </div>
+          <div class="two-column">
+            <div class="question">
+              <label class="question-title" for="r_building">栋数 <b>必填</b></label>
+              <select id="r_building" name="r_building" required>
+                <option value="">请选择栋数</option>
+              </select>
+              <p class="field-hint">暂按最高50栋预制；正式发布前可按实际楼栋表调整。</p>
+            </div>
+            <div class="question">
+              <label class="question-title" for="r_floor">所在楼层 <b>必填，最高20层</b></label>
+              <select id="r_floor" name="r_floor" required>
+                <option value="">请选择楼层</option>
+              </select>
+            </div>
+          </div>
+          <div class="two-column">
+            <div class="question">
+              <label class="question-title" for="r_room_suffix">房号尾号 <b>必填</b></label>
+              <select id="r_room_suffix" name="r_room_suffix" required>
+                <option value="">请选择房号尾号</option>
+              </select>
+              <p class="field-hint">暂按每层01至08室预制，可在配置中按实际户型调整。</p>
+            </div>
+            <div class="question">
+              <span class="question-title">标准化房号</span>
+              <div class="room-preview" id="roomPreview" aria-live="polite">
+                <span><i data-lucide="house"></i></span>
+                <div><small>选择栋数、楼层和尾号后自动生成</small><strong>请先完成选择</strong></div>
+              </div>
+              <input id="r_room_number" name="r_room_number" type="hidden">
+              <input id="r_room_display" name="r_room_display" type="hidden">
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title" for="r_property_area">不动产权证或者房产证载明的房屋面积 <b>必填，仅填数字</b></label>
+            <div class="area-input-wrap">
+              <input id="r_property_area" name="r_property_area" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="例如：98.65" required>
+              <span>平方米（㎡）</span>
+            </div>
+            <p class="field-hint">请按证书“建筑面积”栏填写，只填阿拉伯数字，最多保留两位小数，不填写套内面积、公摊面积或者预测面积。此处只登记面积数值，请勿上传证书照片或者填写证书编号。</p>
+            <p class="field-hint">业主自报面积仅用于参会服务、需求汇总和与正式清册初步比对，不直接作为法定表决面积或计票依据。</p>
+          </div>
+          <div class="question">
+            <label class="question-title">您是否为该户业主投票权的登记代表 <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="r_rep" value="是" required><span>是，本户或者本人名下专有部分由我登记</span></label>
+              <label class="choice"><input type="radio" name="r_rep" value="共有待推选"><span>属于共有产权，尚未确定由谁代表</span></label>
+              <label class="choice"><input type="radio" name="r_rep" value="代理人"><span>我是代理人，仅咨询代理服务；业主知晓情况仍需业主本人确认</span></label>
+              <label class="choice"><input type="radio" name="r_rep" value="不确定"><span>不确定</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="survey-step" data-title="联系与知晓确认" hidden>
+          <legend>便于把准确信息送达给您</legend>
+          <div class="two-column">
+            <div class="question">
+              <label class="question-title" for="r_name">姓名 <b>必填</b></label>
+              <input id="r_name" name="r_name" type="text" maxlength="30" autocomplete="name" placeholder="仅授权人员可见" required>
+            </div>
+            <div class="question">
+              <label class="question-title" for="r_phone">联系电话 <b>必填</b></label>
+              <input id="r_phone" name="r_phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="仅用于本次联系" required>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">在此之前，您是否已知道本次会议 <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="r_seen" value="知道并看过通知" required><span>已经看到第11号公告或者照片</span></label>
+              <label class="choice"><input type="radio" name="r_seen" value="听人提及"><span>听人提及，但还没看到完整通知</span></label>
+              <label class="choice"><input type="radio" name="r_seen" value="刚知道"><span>填写本表时刚刚知道</span></label>
+              <label class="choice"><input type="radio" name="r_seen" value="仍不清楚"><span>仍不清楚具体安排</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">本次会议在什么时间召开 <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="r_timefact" value="正确" required><span>2027年1月10日8:00—11:00</span></label>
+              <label class="choice"><input type="radio" name="r_timefact" value="错误"><span>2026年12月11日8:00—11:00</span></label>
+              <label class="choice"><input type="radio" name="r_timefact" value="不确定"><span>不确定</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">本次会议表决哪些事项 <b>多选，必填</b></label>
+            <div class="option-grid compact-grid">
+              <label class="choice"><input type="checkbox" name="r_agenda" value="管理规约"><span>管理规约草案</span></label>
+              <label class="choice"><input type="checkbox" name="r_agenda" value="议事规则"><span>业主大会议事规则草案</span></label>
+              <label class="choice"><input type="checkbox" name="r_agenda" value="业委会成员"><span>选举业主委员会成员</span></label>
+              <label class="choice"><input type="checkbox" name="r_agenda" value="物业费调整"><span>调整物业费</span></label>
+              <label class="choice"><input type="checkbox" name="r_agenda" value="不确定"><span>不确定</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">您知道在哪里查看公示材料、怎样现场投票吗 <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="r_access" value="都知道" required><span>公示地点和投票安排都知道</span></label>
+              <label class="choice"><input type="radio" name="r_access" value="只知道其一"><span>只知道其中一个</span></label>
+              <label class="choice"><input type="radio" name="r_access" value="只知道群内安排"><span>只在群里看到说法，尚未核对正式公告</span></label>
+              <label class="choice"><input type="radio" name="r_access" value="都不知道"><span>都还不知道</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">您是否看到过业主委员会候选人正式名单及其公示说明 <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="r_candidate_list" value="看到完整正式名单及公示说明" required><span>看到过完整的正式名单及公示说明</span></label>
+              <label class="choice"><input type="radio" name="r_candidate_list" value="只看到部分名单或简要信息"><span>只看到部分候选人姓名或者简要信息</span></label>
+              <label class="choice"><input type="radio" name="r_candidate_list" value="只听人提及，未看到正式名单"><span>只听人提及候选人，没有看到正式名单或者公示原件</span></label>
+              <label class="choice"><input type="radio" name="r_candidate_list" value="不知道有候选人名单公示"><span>此前不知道有候选人名单或者公示安排</span></label>
+              <label class="choice"><input type="radio" name="r_candidate_list" value="不确定"><span>记不清或者不确定</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">您是否了解候选人资格审核、依法开展的相关背景核查及公示情况 <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="r_candidate_review" value="了解审核核查并看到正式公示说明" required><span>知道已开展审核和背景核查，并看到正式公示结论或者说明</span></label>
+              <label class="choice"><input type="radio" name="r_candidate_review" value="知道已审核核查，但未看到公示说明"><span>知道已开展审核或者背景核查，但没有看到正式公示结论或者说明</span></label>
+              <label class="choice"><input type="radio" name="r_candidate_review" value="只听过口头说法，未见正式依据"><span>只听过“都已审核”“没有问题”等说法，没有看到正式依据</span></label>
+              <label class="choice"><input type="radio" name="r_candidate_review" value="不知道是否开展或公示"><span>不知道是否开展审核、背景核查，也不知道是否公示</span></label>
+              <label class="choice"><input type="radio" name="r_candidate_review" value="不确定"><span>记不清或者不确定</span></label>
+            </div>
+            <p class="field-hint">本表不收集任何候选人的信用记录、犯罪记录、健康情况、具体收入或者其他隐私材料。</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="survey-step" data-title="参会安排与代理需求" hidden>
+          <legend>您准备怎样参加，需要什么帮助？</legend>
+          <p class="step-help">这里只登记当前打算和服务需求，不代表已经投票、完成委托或者正式报名。</p>
+          <div class="question">
+            <label class="question-title">对本次会议，您目前的安排是 <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="r_plan" value="亲自参加" required><span>准备在规定时间亲自到场投票</span></label>
+              <label class="choice"><input type="radio" name="r_plan" value="准备委托"><span>可能无法到场，准备依法书面委托</span></label>
+              <label class="choice"><input type="radio" name="r_plan" value="已有书面委托"><span>已经签署或者提交书面委托</span></label>
+              <label class="choice"><input type="radio" name="r_plan" value="希望电子投票"><span>希望采用省级电子投票系统，等待正式通知</span></label>
+              <label class="choice"><input type="radio" name="r_plan" value="无法参加"><span>确定无法参加，暂不委托</span></label>
+              <label class="choice"><input type="radio" name="r_plan" value="尚未决定"><span>还没有决定</span></label>
+            </div>
+          </div>
+          <div class="question conditional-proxy" hidden>
+            <label class="question-title">您的书面委托进展 <b>必填</b></label>
+            <div class="option-list">
+              <label class="choice"><input type="radio" name="r_proxy" value="需要委托书"><span>还没有委托书，需要获取正式文本</span></label>
+              <label class="choice"><input type="radio" name="r_proxy" value="已领未签"><span>已领取，尚未填写或签署</span></label>
+              <label class="choice"><input type="radio" name="r_proxy" value="已签未交"><span>已经签署，尚未提交核验</span></label>
+              <label class="choice"><input type="radio" name="r_proxy" value="已提交"><span>已经提交，等待或者收到核验结果</span></label>
+              <label class="choice"><input type="radio" name="r_proxy" value="需要配对"><span>尚无受托人，希望了解依法委托渠道</span></label>
+            </div>
+            <p class="field-hint">此处不填写具体投票选择，也不上传委托书。有效委托以正式原件核验结果为准。</p>
+          </div>
+          <div class="question">
+            <label class="question-title">您需要哪些协助 <b>可多选</b></label>
+            <div class="option-grid compact-grid">
+              <label class="choice"><input type="checkbox" name="r_help" value="查看材料"><span>查看或者读懂公示材料</span></label>
+              <label class="choice"><input type="checkbox" name="r_help" value="委托书"><span>获取、填写委托书或者核验要求</span></label>
+              <label class="choice"><input type="checkbox" name="r_help" value="现场引导"><span>领票、写票、投箱现场引导</span></label>
+              <label class="choice"><input type="checkbox" name="r_help" value="入户"><span>因高龄、残障、行动不便需要入户帮助</span></label>
+              <label class="choice"><input type="checkbox" name="r_help" value="电话解释"><span>电话解释会议安排</span></label>
+              <label class="choice"><input type="checkbox" name="r_help" value="不需要"><span>目前不需要协助</span></label>
+            </div>
+          </div>
+          <div class="question">
+            <label class="question-title">在条件符合且尊重个人意愿的前提下，您是否愿意参加志愿工作 <b>可多选</b></label>
+            <div class="option-grid compact-grid">
+              <label class="choice"><input type="checkbox" name="r_volunteer" value="楼栋联络"><span>楼栋联络和通知提醒</span></label>
+              <label class="choice"><input type="checkbox" name="r_volunteer" value="材料讲解"><span>协助讲解指南和公示材料</span></label>
+              <label class="choice"><input type="checkbox" name="r_volunteer" value="现场志愿"><span>现场引导或者依法参与监督</span></label>
+              <label class="choice"><input type="checkbox" name="r_volunteer" value="参选意向"><span>希望了解业委会候选人报名条件</span></label>
+              <label class="choice"><input type="checkbox" name="r_volunteer" value="暂不参加"><span>暂不参加志愿工作</span></label>
+            </div>
+            <p class="field-hint">愿意参选仅作为后续提供正式报名说明的线索，不构成候选人报名。</p>
+          </div>
+          <div class="question">
+            <label class="question-title" for="r_note">其他需要说明的参会困难或者服务需求 <small>选填</small></label>
+            <textarea id="r_note" name="r_note" rows="4" maxlength="400" placeholder="请勿填写其他业主的个人信息、具体投票选择或者上传证件。"></textarea>
+          </div>
+          <div class="submit-panel">
+            <div><i data-lucide="clipboard-check"></i><p><strong>准备生成登记回执</strong><span>本预览不会上传。正式登记提交后，资料仍为待核验状态。</span></p></div>
+            <button class="primary-button" type="submit">核对并完成 <i data-lucide="arrow-right"></i></button>
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+        </fieldset>
+      </form>
+
+      <div class="step-actions" id="stepActions">
+        <button class="outline-button" id="prevButton" type="button"><i data-lucide="arrow-left"></i>上一步</button>
+        <button class="primary-button" id="nextButton" type="button">下一步 <i data-lucide="arrow-right"></i></button>
+      </div>
+    </section>
+
+    <section class="result-panel" id="resultPanel" hidden aria-live="polite"></section>
+  </main>
+
+  <footer class="survey-footer">
+    <span>和喜御南台一二期 · 信息收集问卷交互预览</span>
+    <a href="../index.html">返回指南 <i data-lucide="arrow-up-right"></i></a>
+  </footer>
+
+  <script src="../assets/lucide.min.js"></script>
+  <script src="registration-options.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
