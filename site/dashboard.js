@@ -345,6 +345,16 @@
 
   async function fetchDashboardData() {
     const failures = [];
+    if (config.directProgressUrl) {
+      try {
+        const data = await fetchWithTimeout(config.directProgressUrl);
+        requireStructure(data);
+        notOlderThanSaved(data);
+        return { data, source: "自托管 SQLite 实时读取" };
+      } catch (error) {
+        failures.push("自托管接口：" + error.message);
+      }
+    }
     try {
       const data = await fetchFromGitHubApi();
       requireStructure(data);

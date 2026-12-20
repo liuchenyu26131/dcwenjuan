@@ -16,6 +16,7 @@
    * 原始实名表地址或者带访问口令的链接写入本文件。
    */
   window.OWNER_DASHBOARD_CONFIG = Object.freeze({
+    directProgressUrl: "/api/progress",
     dataApi: "https://api.github.com/repos/liuchenyu26131/dcwenjuan/contents/dashboard/progress.json?ref=main",
     dataMirrorUrls: [
       "https://fastly.jsdelivr.net/gh/liuchenyu26131/dcwenjuan@main/dashboard/progress.json",

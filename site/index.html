@@ -533,7 +533,7 @@
       <div class="registration-body">
         <div class="registration-intro">
           <i data-lucide="shield-check"></i>
-          <p><strong>资料只在您的浏览器内加密。</strong>本页不会上传或显示给其他业主。提交后生成一段登记码，请按说明私下发给管理员核验；管理员也只能看到汇总看板。</p>
+          <p><strong>资料将直接提交到本社区自托管的登记服务。</strong>只有指定管理员登录后才能核验，其他业主看不到您的姓名、房号、面积或登记回执。</p>
         </div>
         <form id="householdRegistrationForm" novalidate>
           <div class="registration-grid">
@@ -551,22 +551,21 @@
             <label class="registration-field"><span>参与本次选举的业主代表姓名</span><input id="regParticipantName" type="text" maxlength="30" autocomplete="name" placeholder="请填写真实姓名" required><small>须为业主本人、共有权人推选代表、单位授权代表或依法受托人。</small></label>
           </div>
           <label class="registration-field registration-capacity"><span>参与人身份</span><select id="regCapacity" required><option value="">请选择身份</option><option value="业主本人">业主本人</option><option value="共有权人推选代表">共有权人推选代表</option><option value="单位业主授权代表">单位业主授权代表</option><option value="业主书面委托代理人">业主书面委托代理人</option></select></label>
-          <label class="registration-consent"><input id="regConsent" type="checkbox" required><span>我确认以上信息真实，同意将其加密为登记码，交由管理员用于本次业主大会参会登记与核验。</span></label>
+          <label class="registration-consent"><input id="regConsent" type="checkbox" required><span>我确认以上信息真实，同意提交给管理员用于本次业主大会参会登记与核验；同一户首次成功提交后不能重复登记。</span></label>
           <p class="registration-error" id="registrationError" role="alert" hidden></p>
-          <div class="registration-actions"><button class="button button-primary button-large" id="generateRegistrationCode" type="submit"><i data-lucide="lock-keyhole"></i>加密并生成登记码</button></div>
+          <div class="registration-actions"><button class="button button-primary button-large" id="generateRegistrationCode" type="submit"><i data-lucide="send"></i>确认提交登记</button></div>
         </form>
         <div class="registration-result" id="registrationResult" hidden>
-          <div class="registration-success"><i data-lucide="circle-check-big"></i><div><strong>登记码已生成</strong><p>请复制下面整段文字，通过私聊发给楼栋登记员或管理员。不要发到公开群，也不要修改其中内容。</p></div></div>
-          <textarea id="registrationCodeOutput" readonly rows="6" aria-label="加密登记码"></textarea>
-          <div class="registration-result-actions"><button class="button button-primary" id="copyRegistrationCode" type="button"><i data-lucide="copy"></i>复制登记码</button><button class="button button-quiet" id="editRegistration" type="button"><i data-lucide="pencil"></i>修改资料</button><button class="button button-quiet" id="generateAnotherRegistration" type="button"><i data-lucide="plus"></i>登记下一户</button></div>
-          <p class="registration-code-note"><i data-lucide="info"></i>登记码是加密文本，只有持有管理员私钥的设备可以还原内容。管理员核验前，本次登记尚未完成。</p>
+          <div class="registration-success"><i data-lucide="circle-check-big"></i><div><strong>登记已提交，等待管理员核验</strong><p>同一户已经锁定，不能再次提交。如需更正，请联系管理员删除原记录后重新登记。</p></div></div>
+          <label class="registration-field"><span>登记回执编号</span><textarea id="registrationCodeOutput" readonly rows="2"></textarea></label>
+          <div class="registration-result-actions"><button class="button button-primary" id="copyRegistrationCode" type="button"><i data-lucide="copy"></i>复制回执编号</button><button class="button button-quiet" id="generateAnotherRegistration" type="button"><i data-lucide="plus"></i>登记下一户</button></div>
+          <p class="registration-code-note"><i data-lucide="info"></i>回执编号仅用于管理员核对，不代表已经通过核验，也不能用于查询其他登记。</p>
         </div>
       </div>
     </div>
   </dialog>
 
   <script src="assets/lucide.min.js"></script>
-  <script src="registration-public-key.js"></script>
   <script src="registration.js"></script>
   <script src="dashboard-config.js"></script>
   <script src="dashboard.js"></script>

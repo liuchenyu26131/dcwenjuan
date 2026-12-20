@@ -9,34 +9,26 @@
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-  <header class="admin-top"><div><span class="mark">管</span><div><strong>一户一档登记管理台</strong><small>仅管理员本机使用</small></div></div><a href="../i.html">返回指南</a></header>
+  <header class="admin-top"><div><span class="mark">管</span><div><strong>一户一档登记管理台</strong><small>OpenWrt · SQLite · 仅授权管理员</small></div></div><a href="/">返回指南</a></header>
   <main>
-    <section class="admin-hero"><p>本地解密 · 本地整理 · 只发布汇总</p><h1>登记码核验与整理</h1><aside><strong>不要上传私钥或解密后的资料。</strong>本页不会把姓名、房号、面积发送到服务器。GitHub 只接收最终生成的汇总 JSON。</aside></section>
-
-    <section class="panel" id="keyPanel">
-      <div class="panel-title"><span>01</span><div><h2>载入管理员私钥</h2><p>私钥文件只在当前浏览器内存中使用，刷新页面后需重新选择。</p></div></div>
-      <div class="key-row"><input id="privateKeyFile" type="file" accept=".json,application/json"><span id="keyStatus" class="status neutral">尚未载入私钥</span></div>
-    </section>
+    <section class="admin-hero"><p>本机实时台账 · 脱敏公开汇总</p><h1>登记核验与导出</h1><aside><strong>姓名、房号、面积只保存在路由器私有SQLite。</strong>管理员令牌只用于当前页面会话，不写入网页源码；浏览器关闭后应清除。</aside></section>
 
     <section class="panel">
-      <div class="panel-title"><span>02</span><div><h2>导入业主登记码</h2><p>每行粘贴一段以 HJYT1. 开头的加密登记码，可一次导入多段。</p></div></div>
-      <textarea id="codesInput" rows="6" placeholder="HJYT1.eyJ2Ijox..."></textarea>
-      <div class="row-actions"><button class="btn primary" id="importCodes" type="button">解密并导入</button><span id="importMessage" class="message"></span></div>
+      <div class="panel-title"><span>01</span><div><h2>管理员登录</h2><p>输入保存在 <code>_管理员私密/cloudflare-admin-api-token.txt</code> 的管理令牌。</p></div></div>
+      <div class="key-row"><input id="adminToken" type="password" autocomplete="off" placeholder="粘贴管理员令牌"><button class="btn primary" id="loginButton" type="button">验证并读取台账</button><span id="loginStatus" class="status neutral">未登录</span></div>
     </section>
 
-    <section class="panel">
-      <div class="panel-title"><span>03</span><div><h2>本地登记台账</h2><p>记录只保存在当前浏览器。请定期导出 CSV 和 JSON 备份，避免清理浏览器后丢失。</p></div></div>
-      <div class="stats"><div><strong id="statTotal">0</strong><span>已导入</span></div><div><strong id="statVerified">0</strong><span>已核验</span></div><div><strong id="statPending">0</strong><span>待核验</span></div><div><strong id="statSubmittedArea">0</strong><span>已填面积</span></div></div>
-      <div class="table-wrap"><table><thead><tr><th>状态</th><th>期数</th><th>楼栋</th><th>楼层</th><th>房号</th><th>房产证面积</th><th>参与人</th><th>身份</th><th>导入时间</th><th>操作</th></tr></thead><tbody id="recordsBody"></tbody></table><div id="emptyRecords" class="empty">尚无本地登记记录</div></div>
-      <div class="row-actions wrap"><button class="btn" id="exportCsv" type="button">导出 CSV</button><button class="btn" id="exportBackup" type="button">导出 JSON 备份</button><label class="btn file-btn">导入 JSON 备份<input id="importBackup" type="file" accept=".json,application/json"></label><button class="btn danger" id="clearRecords" type="button">清空本机台账</button></div>
+    <section class="panel" id="dashboardPanel" hidden>
+      <div class="panel-title"><span>02</span><div><h2>实时登记台账</h2><p>数据直接读取自软路由 SQLite；每次核验都会立即影响公开汇总。</p></div></div>
+      <div class="stats"><div><strong id="statTotal">0</strong><span>已提交</span></div><div><strong id="statVerified">0</strong><span>已核验</span></div><div><strong id="statPending">0</strong><span>待核验</span></div><div><strong id="statArea">0</strong><span>已填面积</span></div></div>
+      <div class="row-actions wrap"><button class="btn" id="refreshButton" type="button">刷新台账</button><button class="btn" id="exportCsv" type="button">导出真实明细 CSV</button><span id="actionMessage" class="message"></span></div>
+      <div class="table-wrap"><table><thead><tr><th>状态</th><th>期数</th><th>楼栋</th><th>楼层</th><th>房号</th><th>房产证面积</th><th>参与人</th><th>身份</th><th>提交时间</th><th>操作</th></tr></thead><tbody id="recordsBody"></tbody></table><div id="emptyRecords" class="empty" hidden>暂无登记记录</div></div>
     </section>
 
-    <section class="panel">
-      <div class="panel-title"><span>04</span><div><h2>生成并发布公开汇总</h2><p>公开 JSON 只包含汇总人数、分栋数量和参与人身份分布，不包含姓名、房号或逐户面积。</p></div></div>
-      <label class="field">应登记业主代表总数（来自正式清册）<input id="eligibleTotal" type="number" min="1" step="1" placeholder="例如：1200"></label>
-      <div id="summaryPreview" class="summary-preview">等待登记数据</div>
-      <div class="row-actions wrap"><button class="btn" id="downloadProgress" type="button">下载 progress.json</button></div>
-      <div class="publish-box"><h3>可选：直接提交到 liuchenyu26131/dcwenjuan</h3><p>仅为仓库 <code>dcwenjuan</code> 创建仅 Contents 读写的细粒度令牌。令牌只保存在当前页面内存，不写入网页或本地台账。</p><input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_…"><button class="btn primary" id="publishGithub" type="button">先提交历史快照，再更新看板</button><span id="publishMessage" class="message"></span></div>
+    <section class="panel" id="settingsPanel" hidden>
+      <div class="panel-title"><span>03</span><div><h2>公开看板设置</h2><p>应登记总数必须来自正式业主清册或筹备组确认口径。</p></div></div>
+      <div class="key-row"><input id="eligibleTotal" type="number" min="1" step="1" placeholder="应登记业主代表总数"><button class="btn primary" id="saveSettings" type="button">保存基数并刷新公开看板</button><span id="settingsMessage" class="message"></span></div>
+      <p class="message">公开接口只显示提交数、核验数、分期分栋统计和参与人身份数量，不返回姓名、房号、逐户面积或回执。</p>
     </section>
   </main>
   <div id="toast" role="status"></div>

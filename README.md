@@ -1,177 +1,167 @@
 # 和喜御南台业主大会指南与一户一档登记
 
-本项目采用**两个网页入口、无业务后端**的方案：
+本项目已经部署在 OpenWrt/iStoreOS 软路由上，形成不依赖第三方问卷平台的轻量自托管服务。
 
-| 页面 | 用途 | 谁能使用 |
-| --- | --- | --- |
-| `i.html` | 业主学习指南、查看公开汇总、填写一户一档并生成加密登记码 | 全体业主 |
-| `admin.html` | 管理员在本机解密登记码、核验、去重、导出 CSV 和 JSON、发布脱敏汇总 | 指定管理员 |
-
-`survey.html` 是已停用的调查问卷预览，不再作为正式采集入口。腾讯文档问卷不是本项目的数据源。
-
-## 一、立即部署
-
-在仓库 `dist/` 或本地 `06_发布包/` 中取两个文件，上传到同一个静态目录：
+## 一、线上入口
 
 ```text
-dist/i.html       → https://sps.yy-gp.com/<目录>/i.html
-dist/admin.html   → https://sps.yy-gp.com/<目录>/admin.html
+业主指南与登记：https://hexi.ominivita.ltd:8443/
+管理员台账：    https://hexi.ominivita.ltd:8443/admin.html
+公开接口：      https://hexi.ominivita.ltd:8443/api/progress
 ```
 
-两个文件都内嵌样式和脚本，不需要上传 CSS、JS 或图标目录。`i.html` 不包含私钥；管理员私钥也绝不能上传到静态服务器或 GitHub。
+当前只提供 IPv6 AAAA。支持 IPv6 的电脑和手机可以直接访问；只有 IPv4 的网络不能直接打开新站点，原静态服务器可作为指南展示备份。
 
-## 二、业主怎样登记
-
-1. 打开 `i.html`，阅读指南和公开汇总。
-2. 点击“一户一档登记”。
-3. 选择期数、栋数、数字楼层、数字房号尾号。
-4. 填写不动产权证或者房产证载明的建筑面积。
-5. 填写参与本次选举的业主代表姓名和身份。
-6. 浏览器使用管理员公钥加密，生成以 `HJYT1.` 开头的登记码。
-7. 业主复制登记码，通过私聊发给楼栋登记员或管理员。
-
-业主页面**不会上传或保存**表单内容。登记码是加密文本，不包含可直接识别的姓名、房号或面积。静态页面不能核验产权，也不能阻止别人生成无效登记码，因此管理员必须与正式业主清册核对后才能标记“已核验”。
-
-## 三、管理员怎样整理
-
-1. 用 HTTPS 或本机安全环境打开 `admin.html`。
-2. 点击“载入管理员私钥”，选择项目负责人单独保管的私钥文件。
-3. 把收到的登记码粘贴到导入框，可一次粘贴多段。
-4. 解密成功后记录进入当前浏览器本地台账，初始状态为“待核验”。
-5. 与正式清册核对后点击“核验”。
-6. 随时导出 CSV 保存真实明细，并导出 JSON 做本地备份。
-7. 清空浏览器前必须先导出备份，否则本地台账可能丢失。
-
-私钥只在当前页面内存中使用，刷新页面后要重新选择文件。私钥不能发到群里、不能上传 GitHub、不能写进 HTML。
-
-## 四、管理员私钥
-
-当前私钥单独保存在本地项目目录之外：
+## 二、系统结构
 
 ```text
-_管理员私密/一户一档登记私钥_请勿上传.json
+业主浏览器
+  ├─ 阅读指南
+  ├─ 选择期数、栋数、楼层、房号尾号
+  ├─ 填写房产证面积、参与人姓名和身份
+  └─ HTTPS POST /api/register
+              │
+              ▼
+OpenWrt Caddy :8443
+  ├─ /、/admin.html 静态页面
+  └─ /api/* → 127.0.0.1:8787
+              │
+              ▼
+Go 登记 API（仅本机监听）
+              │
+              ▼
+SQLite /srv/hexi/data/registrations.sqlite3
+              │
+              └─ 每小时自动 VACUUM INTO 备份到 /srv/hexi/backups
 ```
 
-请把该文件复制到加密磁盘或离线存储作为备份，不要放进 `06_发布包`、Git 工作区、网盘公开分享或者聊天记录。仓库只保存可以公开的加密公钥。
+登记资料只进入软路由私有 SQLite。公开接口 `/api/progress` 只查询汇总数字，不返回姓名、房号、逐户面积、回执或个人登记记录。
 
-如果私钥丢失，新的登记码将无法解密；如果私钥泄露，持有它的人可以解密被截获的登记码。需要轮换密钥时，应同时更新 `site/registration-public-key.js` 并重新构建 `dist/i.html`。
+## 三、一户一档规则
 
-## 五、一户只能登记一次的生效规则
-
-在没有共享业务后端和私有数据库的条件下，本方案采用：
-
-> 每户只能有一条正式登记记录，以管理员首次成功导入该户登记码为准。
-
-唯一键固定为：
+唯一键为：
 
 ```text
-期数 | 栋数 | 楼层 | 房号尾号
+期数|栋数|楼层|房号尾号
 ```
 
-例如“二期、十七栋、十七层、02室”的唯一键为 `二期|17|17|02`，标准化房号为 `1702室`。房产证面积、参与人姓名和参与人身份不作为唯一键；同一户后续改变这些内容不会生成第二户。
+例如“二期、十七栋、十七层、02室”为 `二期|17|17|02`，标准房号为 `1702室`。SQLite 对 `household_key` 设置 UNIQUE 约束，同一户第二次提交返回 HTTP 409，不覆盖第一份成功记录。
 
-业主在 `i.html` 生成的登记码只是“登记申请”。管理员在 `admin.html` 首次解密并成功导入后，该户才进入正式台账并锁定唯一键。后续同一户的登记码会因唯一键重复被跳过，不覆盖已有记录。需要更正面积、参与人姓名或身份时，由管理员删除错误原记录，再导入业主提供的正确登记码。
+房产证面积、参与人姓名和身份不是唯一键。填错时由管理员删除原记录后，业主再重新提交。
 
-纯静态页面不能阻止其他人在自己的设备上继续生成同户登记码，也不能在业主页面即时显示“该户已被登记”，也无法独立验证填写人是否业主。它保证的是**管理员台账和登记核验口径中一户只有一条有效记录**。管理员必须结合正式业主清册核验；未经核验的记录不能自动认定为有效业主登记。
+## 四、业主登记
 
-## 六、公开汇总与 GitHub
+业主打开 `https://hexi.ominivita.ltd:8443/`，点击“一户一档登记”，填写：
 
-管理员在 `admin.html` 填写经正式清册确认的应登记业主代表总数，页面会生成 `schemaVersion: 2` 的汇总：
+- 期数：一期、二期；
+- 栋数：一栋至五十栋；
+- 楼层：1层至20层；
+- 房号尾号：01室至08室；
+- 不动产权证或房产证载明建筑面积；
+- 参与本次业主大会的业主代表姓名；
+- 参与人身份：业主本人、共有权人推选代表、单位授权代表或书面委托代理人。
 
-- 已导入登记码数量；
-- 已核验数量及覆盖率；
-- 分期提交、核验数量；
-- 分栋提交、核验数量；
-- 参与人身份汇总数量；
-- 已填写面积和已核验面积登记数量。
+提交成功后只获得一个随机回执编号，页面不提供个人记录查询入口，其他业主不能查看登记内容。
 
-公开汇总不含姓名、房号、个人登记码、逐户面积、电话或证书材料。自报面积只作登记核验，不直接作为法定表决面积。
+## 五、管理员操作
 
-管理员可以选择：
-
-1. 下载 `progress.json`，手动提交到 GitHub；或
-2. 在 `admin.html` 临时输入只授权 `liuchenyu26131/dcwenjuan` 仓库 `Contents` 读写的 GitHub 细粒度令牌，页面先提交 `dashboard/history/YYYY-MM-DD.json`，再更新 `dashboard/progress.json`。
-
-GitHub 令牌只留在当前页面内存，不写入台账或网页。不要使用账号密码或者大权限令牌。
-
-公开页面通过 GitHub Contents API 实时读取 `dashboard/progress.json`。API 失败时使用 jsDelivr 等镜像，并用 `updatedAt` 防止旧镜像覆盖本机较新缓存。
-
-## 七、源码和构建
-
-```text
-site/
-  index.html                 指南和业主登记模板
-  style.css                  指南与登记样式
-  guide.js                   指南交互
-  registration.js            浏览器加密登记码
-  registration-public-key.js 公钥，可公开
-  dashboard-config.js        看板数据源
-  dashboard.js               看板读取和缓存
-  admin/                     管理员页面源码
-  survey/                    已停用问卷预览源码
-  build.mjs                  单文件构建脚本
-dist/
-  i.html                     业主入口，可部署
-  admin.html                 管理员入口，可部署
-dashboard/
-  progress.json              脱敏公开汇总
-  history/                   每日汇总快照
-```
-
-修改 `site/style.css` 等源码后执行：
-
-```bash
-node site/build.mjs
-```
-
-GitHub Actions 在 `site/**` 更新后重建并提交 `dist/i.html`、`dist/admin.html` 等构建产物。不要直接手工修改 `dist` 文件。
-
-## 八、数据和隐私边界
-
-- 业主原始加密登记码可以私聊传递，管理员解密后的明文只保存在受控设备和本地 CSV/备份中。
-- GitHub 只保存汇总 JSON，不保存任何逐户记录。
-- `survey.html`、旧调查问卷和腾讯文档不作为本流程的正式数据来源。
-- 管理员页面和公开指南均不得内嵌私钥、GitHub 写令牌、服务器密码或数据库密码。
-- 正式使用前，管理员应建立正式业主清册，逐户核对并记录处理情况。
-
-## 九、Cloudflare Workers + D1 第一阶段
-
-Cloudflare Worker 已部署，用于下一阶段的直接提交与原子防重复：
-
-```text
-https://hexi-register-api.liuyanli222.workers.dev
-D1 数据库：hexiyunantai1220
-数据库 ID：5c248daf-8606-43b7-8eae-4fa7b02c01cb
-```
-
-当前 Worker 接口：
-
-```text
-GET  /ping            检查服务与 D1 连接
-POST /ping            检查 POST 与 D1 连接，不写数据
-POST /register        一户一档登记；同户主键冲突返回 409
-GET  /progress        只输出脱敏汇总
-管理员接口            必须携带 ADMIN_TOKEN，仅用于受控管理台
-```
-
-唯一主键为 `期数|栋数|楼层|房号尾号`，D1 表结构已创建。第一次虚构测试验证了登记 201、同户重复 409、管理员核验和汇总；测试记录已删除，目前 `households` 为 0 条，`eligible_total` 为 0。
-
-管理员 API 令牌单独保存在：
+打开 `https://hexi.ominivita.ltd:8443/admin.html`，输入管理员令牌文件中的内容：
 
 ```text
 _管理员私密/cloudflare-admin-api-token.txt
 ```
 
-该令牌已作为 Worker Secret `ADMIN_TOKEN` 上传，不进入 GitHub 或静态页面。管理员现阶段的私钥用于旧的加密登记码方案；接入 Worker 后，网页直接提交，不再需要业主复制加密登记码。
+令牌只保存在当前页面内存，不写入 localStorage。管理员可以：
 
-部署命令在 `cloudflare-worker/` 执行：
+- 实时查看 SQLite 全部登记；
+- 对照正式业主清册核验或取消核验；
+- 删除错误记录，释放唯一户号供重新填写；
+- 导出含真实明细的本地 CSV；
+- 设置正式应登记业主代表总数；
+- 每次核验后公开汇总立即更新。
 
-```powershell
-npx wrangler d1 execute hexiyunantai1220 --remote --file migrations\0001_households.sql
-npx wrangler secret put ADMIN_TOKEN
-npx wrangler deploy
+管理员密码或令牌不能发到群、写入网页源码或提交 GitHub。原加密登记码与本地解密方式已停用。
+
+## 六、OpenWrt 服务
+
+核心服务均由 procd 管理并设置开机启动：
+
+```text
+/usr/bin/ddns-go        /etc/init.d/ddns-go
+/usr/bin/caddy          /etc/init.d/caddy
+/usr/bin/hexi-api       /etc/init.d/hexi-api
 ```
 
-2026-12-20 国内实际网络测试结果：`workers.dev` 地址无法正常访问。因此 Cloudflare Workers 方案停止用于正式登记，不把 `i.html` 切换到该接口，也不向其提交真实业主资料。D1 中仅有表结构和已清理的测试结果，没有真实业主数据。
+配置文件：
 
-正式使用继续采用本项目前八章确定的纯静态方案：业主生成加密登记码，管理员用私钥在本地解密、导入和核验，以首次成功导入的唯一户号锁定该户，GitHub只接收脱敏汇总。Cloudflare 源码仅作为技术记录保留，不属于上线链路。
+```text
+/etc/hexi/Caddyfile
+/etc/hexi/tls/fullchain.pem
+/etc/hexi/tls/key.pem
+/etc/hexi/admin_token
+/srv/hexi/data/registrations.sqlite3
+```
+
+`ddns-go` 监听局域网 `192.168.100.1:9876`，用于在软路由界面查看 AAAA 更新状态；不对公网开放。Caddy 仅开放 IPv6 TCP 8443。`hexi-api` 只监听 `127.0.0.1:8787`。
+
+## 七、IPv6 与 HTTPS
+
+当前运营商分配公网 IPv6，未分配公网 IPv4。OpenWrt 已启用 DHCPv6-PD，并把 `/60` 中的 `/64` 分配给 LAN；路由器固定使用后缀 `::1`。
+
+```text
+hexi.ominivita.ltd AAAA → 当前 LAN 前缀 + ::1
+TTL：600秒
+```
+
+前缀变化后由 `ddns-go` 每分钟检测并更新 DNSPod AAAA。HTTPS 证书由 acme.sh 使用 DNSPod DNS-01 签发，与 IPv6 地址变化无关；acme.sh 已安装 cron，续期后自动重载 Caddy。
+
+## 八、备份与恢复
+
+`hexi-api` 每小时使用 SQLite `VACUUM INTO` 生成一致性备份：
+
+```text
+/srv/hexi/backups/registrations-YYYYMMDD.sqlite3
+```
+
+备份保留约8天，权限 root-only。它们包含真实个人信息，只能保存在软路由私密目录或离线加密介质，不能上传 GitHub 或公开网盘。
+
+OpenWrt 配置备份保存在本地：
+
+```text
+_管理员私密/openwrt-before-hexi.tar.gz
+```
+
+正式收集前应再备份一次部署后的配置。恢复 SQLite 前先停止 `hexi-api`，用已验证的备份文件替换数据库，再启动服务。
+
+## 九、源码与部署
+
+```text
+site/                 指南、登记页、管理员页源文件
+site/admin/           管理员前端
+dist/i.html           构建后的业主单文件
+dist/admin.html       构建后的管理员单文件
+hexi-api/             Go + SQLite API 源码
+cloudflare-worker/    国内不可用的 Cloudflare 技术验证，已不在上线链路
+```
+
+构建前端：
+
+```bash
+node site/build.mjs
+```
+
+构建 x86_64 Linux API：
+
+```bash
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o hexi-api-linux-amd64 .
+```
+
+## 十、安全与使用边界
+
+- 只开放 IPv6 TCP 8443；不开放 LuCI、SSH、ddns-go 管理页或 API 8787。
+- 登记接口是公开写入端点，允许业主提交，但没有公开读取接口。
+- 管理员接口必须携带高熵 Bearer Token，令牌只保存在 OpenWrt root-only 文件和当前管理员页面内存。
+- 静态页面不能代替产权核验；管理员应使用正式业主清册核对，核验状态才计入公开汇总。
+- 公开汇总不含个人明细，也不能替代正式签到、选票或法定计票。
+- 家庭停电、软路由故障或运营商网络中断时服务会暂时不可用；重要数据应保留离线 SQLite 备份。
+- 原始个人资料不得提交 GitHub。`dashboard/progress.json` 仅保留历史示例或可选脱敏快照。

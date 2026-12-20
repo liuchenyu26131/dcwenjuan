@@ -3492,7 +3492,7 @@ main {
       <div class="registration-body">
         <div class="registration-intro">
           <i data-lucide="shield-check"></i>
-          <p><strong>资料只在您的浏览器内加密。</strong>本页不会上传或显示给其他业主。提交后生成一段登记码，请按说明私下发给管理员核验；管理员也只能看到汇总看板。</p>
+          <p><strong>资料将直接提交到本社区自托管的登记服务。</strong>只有指定管理员登录后才能核验，其他业主看不到您的姓名、房号、面积或登记回执。</p>
         </div>
         <form id="householdRegistrationForm" novalidate>
           <div class="registration-grid">
@@ -3510,15 +3510,15 @@ main {
             <label class="registration-field"><span>参与本次选举的业主代表姓名</span><input id="regParticipantName" type="text" maxlength="30" autocomplete="name" placeholder="请填写真实姓名" required><small>须为业主本人、共有权人推选代表、单位授权代表或依法受托人。</small></label>
           </div>
           <label class="registration-field registration-capacity"><span>参与人身份</span><select id="regCapacity" required><option value="">请选择身份</option><option value="业主本人">业主本人</option><option value="共有权人推选代表">共有权人推选代表</option><option value="单位业主授权代表">单位业主授权代表</option><option value="业主书面委托代理人">业主书面委托代理人</option></select></label>
-          <label class="registration-consent"><input id="regConsent" type="checkbox" required><span>我确认以上信息真实，同意将其加密为登记码，交由管理员用于本次业主大会参会登记与核验。</span></label>
+          <label class="registration-consent"><input id="regConsent" type="checkbox" required><span>我确认以上信息真实，同意提交给管理员用于本次业主大会参会登记与核验；同一户首次成功提交后不能重复登记。</span></label>
           <p class="registration-error" id="registrationError" role="alert" hidden></p>
-          <div class="registration-actions"><button class="button button-primary button-large" id="generateRegistrationCode" type="submit"><i data-lucide="lock-keyhole"></i>加密并生成登记码</button></div>
+          <div class="registration-actions"><button class="button button-primary button-large" id="generateRegistrationCode" type="submit"><i data-lucide="send"></i>确认提交登记</button></div>
         </form>
         <div class="registration-result" id="registrationResult" hidden>
-          <div class="registration-success"><i data-lucide="circle-check-big"></i><div><strong>登记码已生成</strong><p>请复制下面整段文字，通过私聊发给楼栋登记员或管理员。不要发到公开群，也不要修改其中内容。</p></div></div>
-          <textarea id="registrationCodeOutput" readonly rows="6" aria-label="加密登记码"></textarea>
-          <div class="registration-result-actions"><button class="button button-primary" id="copyRegistrationCode" type="button"><i data-lucide="copy"></i>复制登记码</button><button class="button button-quiet" id="editRegistration" type="button"><i data-lucide="pencil"></i>修改资料</button><button class="button button-quiet" id="generateAnotherRegistration" type="button"><i data-lucide="plus"></i>登记下一户</button></div>
-          <p class="registration-code-note"><i data-lucide="info"></i>登记码是加密文本，只有持有管理员私钥的设备可以还原内容。管理员核验前，本次登记尚未完成。</p>
+          <div class="registration-success"><i data-lucide="circle-check-big"></i><div><strong>登记已提交，等待管理员核验</strong><p>同一户已经锁定，不能再次提交。如需更正，请联系管理员删除原记录后重新登记。</p></div></div>
+          <label class="registration-field"><span>登记回执编号</span><textarea id="registrationCodeOutput" readonly rows="2"></textarea></label>
+          <div class="registration-result-actions"><button class="button button-primary" id="copyRegistrationCode" type="button"><i data-lucide="copy"></i>复制回执编号</button><button class="button button-quiet" id="generateAnotherRegistration" type="button"><i data-lucide="plus"></i>登记下一户</button></div>
+          <p class="registration-code-note"><i data-lucide="info"></i>回执编号仅用于管理员核对，不代表已经通过核验，也不能用于查询其他登记。</p>
         </div>
       </div>
     </div>
@@ -3539,27 +3539,21 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 //# sourceMappingURL=lucide.min.js.map
 
 ;
-(function(){"use strict";window.OWNER_REGISTRATION_PUBLIC_KEY=Object.freeze({"kty":"RSA","n":"xUPaWMx5W243lrf8K_nfHYxEbts_heOXmSsVW85eLHQYFwulf1ksiIawbnv3eO4aiaafudbKLDu8Wvs1Iwc1mT9yNXJsJmEXqTvjqiZBU30kNNROoatGwEz3fvw0rNn2e07WJlk2glOaVwa8wrIT0GqAUz12icZAUDFDqqZt9wPzt6AbDjyvnacX6weRwOAtD8Al-BuSAD3cXcnznI5C9Hy8ExVX07xV6apA2ZCLxRC6EtOyJ5yqmTW8ndJwgb4Drv4-1rU2gDAFfuZSRw0PoXix6dVf2rebBuOSWqA0W1VUXnvDy4tXGG0O9gyXJbRng3_YBc1upvgJT7azCQl5Cw","e":"AQAB","alg":"RSA-OAEP-256","ext":true,"key_ops":["encrypt"]});})();
-
-;
 (function () {
   "use strict";
-
-  const publicKeyJwk = window.OWNER_REGISTRATION_PUBLIC_KEY;
   const dialog = document.getElementById("registrationDialog");
   if (!dialog) return;
-
-  const form = document.getElementById("householdRegistrationForm");
-  const result = document.getElementById("registrationResult");
-  const errorBox = document.getElementById("registrationError");
-  const output = document.getElementById("registrationCodeOutput");
-  const phase = document.getElementById("regPhase");
-  const building = document.getElementById("regBuilding");
-  const floor = document.getElementById("regFloor");
-  const suffix = document.getElementById("regSuffix");
-  const roomPreview = document.getElementById("regRoomPreview");
-  const roomNumber = document.getElementById("regRoomNumber");
-  const roomDisplay = document.getElementById("regRoomDisplay");
+  const $ = (id) => document.getElementById(id);
+  const form = $("householdRegistrationForm");
+  const result = $("registrationResult");
+  const errorBox = $("registrationError");
+  const phase = $("regPhase");
+  const building = $("regBuilding");
+  const floor = $("regFloor");
+  const suffix = $("regSuffix");
+  const roomPreview = $("regRoomPreview");
+  const roomNumber = $("regRoomNumber");
+  const roomDisplay = $("regRoomDisplay");
   const digits = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
 
   function chineseNumber(value) {
@@ -3571,22 +3565,19 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     return (tens === 1 ? "" : digits[tens]) + "十" + (ones ? digits[ones] : "");
   }
 
-  function addOptions(select, values, label) {
-    values.forEach((item) => {
+  function addOptions(select, items, label) {
+    items.forEach((item) => {
       const option = document.createElement("option");
       option.value = String(item.value);
-      option.textContent = typeof label === "function" ? label(item) : item.label;
+      option.textContent = label(item);
       select.appendChild(option);
     });
   }
 
-  addOptions(phase, [
-    { value: "一期", label: "一期" },
-    { value: "二期", label: "二期" },
-  ]);
-  addOptions(building, Array.from({ length: 50 }, (_, index) => ({ value: index + 1 })), (item) => chineseNumber(item.value) + "栋");
-  addOptions(floor, Array.from({ length: 20 }, (_, index) => ({ value: index + 1 })), (item) => item.value + "层");
-  addOptions(suffix, Array.from({ length: 8 }, (_, index) => ({ value: String(index + 1).padStart(2, "0") })), (item) => item.value + "室");
+  addOptions(phase, [{ value: "一期", label: "一期" }, { value: "二期", label: "二期" }], (item) => item.label);
+  addOptions(building, Array.from({ length: 50 }, (_, i) => ({ value: i + 1 })), (item) => chineseNumber(item.value) + "栋");
+  addOptions(floor, Array.from({ length: 20 }, (_, i) => ({ value: i + 1 })), (item) => item.value + "层");
+  addOptions(suffix, Array.from({ length: 8 }, (_, i) => ({ value: String(i + 1).padStart(2, "0") })), (item) => item.value + "室");
 
   function updateRoom() {
     if (!building.value || !floor.value || !suffix.value) {
@@ -3595,76 +3586,27 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       roomPreview.textContent = "请先选择栋数、楼层和房号";
       return;
     }
-    const number = floor.value + suffix.value;
-    roomNumber.value = number;
-    roomDisplay.value = number + "室";
+    roomNumber.value = floor.value + suffix.value;
+    roomDisplay.value = roomNumber.value + "室";
     roomPreview.textContent = building.options[building.selectedIndex].textContent + " · " + roomDisplay.value;
   }
-
   [building, floor, suffix].forEach((select) => select.addEventListener("change", updateRoom));
 
   function openDialog() {
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
     document.body.style.overflow = "hidden";
-    document.getElementById("closeRegistration").focus();
   }
-
   function closeDialog() {
     if (typeof dialog.close === "function") dialog.close();
     else dialog.removeAttribute("open");
     document.body.style.overflow = "";
   }
-
-  document.getElementById("openRegistrationTop").addEventListener("click", openDialog);
-  document.getElementById("openRegistrationBottom").addEventListener("click", openDialog);
-  document.getElementById("closeRegistration").addEventListener("click", closeDialog);
-  dialog.addEventListener("cancel", () => {
-    document.body.style.overflow = "";
-  });
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) closeDialog();
-  });
-
-  function bytesToBase64Url(bytes) {
-    let binary = "";
-    bytes.forEach((byte) => {
-      binary += String.fromCharCode(byte);
-    });
-    return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/g, "");
-  }
-
-  async function encryptRegistration(payload) {
-    if (!window.crypto || !window.crypto.subtle) {
-      throw new Error("当前页面不是安全 HTTPS 环境，浏览器没有提供加密能力");
-    }
-    if (!publicKeyJwk) throw new Error("登记加密公钥尚未配置");
-    const rsaKey = await crypto.subtle.importKey(
-      "jwk",
-      publicKeyJwk,
-      { name: "RSA-OAEP", hash: "SHA-256" },
-      false,
-      ["encrypt"]
-    );
-    const aesKey = await crypto.subtle.generateKey(
-      { name: "AES-GCM", length: 256 },
-      true,
-      ["encrypt"]
-    );
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const plaintext = new TextEncoder().encode(JSON.stringify(payload));
-    const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, plaintext);
-    const rawAesKey = await crypto.subtle.exportKey("raw", aesKey);
-    const encryptedKey = await crypto.subtle.encrypt({ name: "RSA-OAEP" }, rsaKey, rawAesKey);
-    const envelope = {
-      v: 1,
-      alg: "RSA-OAEP-256+A256GCM",
-      iv: bytesToBase64Url(iv),
-      key: bytesToBase64Url(new Uint8Array(encryptedKey)),
-      data: bytesToBase64Url(new Uint8Array(encrypted)),
-    };
-    return "HJYT1." + bytesToBase64Url(new TextEncoder().encode(JSON.stringify(envelope)));
-  }
+  $("openRegistrationTop").addEventListener("click", openDialog);
+  $("openRegistrationBottom").addEventListener("click", openDialog);
+  $("closeRegistration").addEventListener("click", closeDialog);
+  dialog.addEventListener("cancel", () => { document.body.style.overflow = ""; });
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) closeDialog(); });
 
   function showError(message) {
     errorBox.textContent = message;
@@ -3680,59 +3622,52 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       invalid.reportValidity();
       return;
     }
-    const button = document.getElementById("generateRegistrationCode");
+    const button = $("generateRegistrationCode");
     button.disabled = true;
     try {
       const payload = {
-        schema: "owner-household-registration",
-        version: 1,
-        submittedAt: new Date().toISOString(),
-        household: {
-          phase: phase.value,
-          building: Number(building.value),
-          floor: Number(floor.value),
-          roomSuffix: suffix.value,
-          roomNumber: roomNumber.value,
-          roomDisplay: roomDisplay.value,
-          buildingDisplay: building.options[building.selectedIndex].textContent,
-          certificateArea: Number(document.getElementById("regArea").value),
-        },
-        participant: {
-          name: document.getElementById("regParticipantName").value.trim(),
-          capacity: document.getElementById("regCapacity").value,
-        },
+        phase: phase.value,
+        building: Number(building.value),
+        floor: Number(floor.value),
+        roomSuffix: suffix.value,
+        certificateArea: Number($("regArea").value),
+        participantName: $("regParticipantName").value.trim(),
+        participantCapacity: $("regCapacity").value,
       };
-      output.value = await encryptRegistration(payload);
+      const response = await fetch("/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        credentials: "omit",
+        cache: "no-store",
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (response.status === 409) throw new Error("该户已经登记，不能重复提交。如需更正，请联系管理员。");
+        throw new Error(data.message || "登记暂时无法提交，请稍后重试");
+      }
+      $("registrationCodeOutput").value = data.receipt || "";
       form.hidden = true;
       result.hidden = false;
-      output.focus();
-      output.select();
     } catch (error) {
-      showError("生成登记码失败：" + error.message);
+      showError("提交失败：" + error.message);
     } finally {
       button.disabled = false;
     }
   });
 
-  document.getElementById("copyRegistrationCode").addEventListener("click", async () => {
-    const note = document.querySelector(".registration-code-note");
+  $("copyRegistrationCode").addEventListener("click", async () => {
+    const output = $("registrationCodeOutput");
     try {
       await navigator.clipboard.writeText(output.value);
-      note.lastChild.textContent = " 已复制。请通过私聊发送给管理员，不要发到公开群。";
     } catch (_) {
       output.focus();
       output.select();
       document.execCommand("copy");
-      note.lastChild.textContent = " 已选中并尝试复制。请通过私聊发送给管理员。";
     }
   });
 
-  document.getElementById("editRegistration").addEventListener("click", () => {
-    result.hidden = true;
-    form.hidden = false;
-  });
-
-  document.getElementById("generateAnotherRegistration").addEventListener("click", () => {
+  $("generateAnotherRegistration").addEventListener("click", () => {
     form.reset();
     updateRoom();
     showError("");
@@ -3760,6 +3695,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
    * 原始实名表地址或者带访问口令的链接写入本文件。
    */
   window.OWNER_DASHBOARD_CONFIG = Object.freeze({
+    directProgressUrl: "/api/progress",
     dataApi: "https://api.github.com/repos/liuchenyu26131/dcwenjuan/contents/dashboard/progress.json?ref=main",
     dataMirrorUrls: [
       "https://fastly.jsdelivr.net/gh/liuchenyu26131/dcwenjuan@main/dashboard/progress.json",
@@ -4125,6 +4061,16 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 
   async function fetchDashboardData() {
     const failures = [];
+    if (config.directProgressUrl) {
+      try {
+        const data = await fetchWithTimeout(config.directProgressUrl);
+        requireStructure(data);
+        notOlderThanSaved(data);
+        return { data, source: "自托管 SQLite 实时读取" };
+      } catch (error) {
+        failures.push("自托管接口：" + error.message);
+      }
+    }
     try {
       const data = await fetchFromGitHubApi();
       requireStructure(data);
