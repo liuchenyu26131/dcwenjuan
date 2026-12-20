@@ -2262,6 +2262,282 @@ main {
   line-height: 1.55;
 }
 
+.registration-dialog {
+  width: min(820px, calc(100% - 24px));
+  max-height: calc(100vh - 24px);
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper-strong);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 28px 90px rgba(10, 38, 34, 0.35);
+}
+
+.registration-dialog::backdrop {
+  background: rgba(12, 35, 31, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.registration-shell {
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.registration-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  color: #fff;
+  background: var(--green-deep);
+}
+
+.registration-head > div {
+  display: grid;
+}
+
+.registration-head span {
+  color: #b9d9cf;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.registration-head h2 {
+  margin: 2px 0 0;
+  font-family: "STSong", "Songti SC", "SimSun", serif;
+  font-size: 25px;
+}
+
+.registration-head .icon-button {
+  flex: none;
+  color: #fff;
+}
+
+.registration-head .icon-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.registration-body {
+  padding: 22px 24px 27px;
+  overflow-y: auto;
+}
+
+.registration-intro {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  margin-bottom: 21px;
+  padding: 13px 15px;
+  background: var(--green-pale);
+  border-left: 4px solid var(--green);
+  border-radius: 0 7px 7px 0;
+}
+
+.registration-intro svg {
+  margin-top: 2px;
+  color: var(--green-deep);
+  font-size: 20px;
+}
+
+.registration-intro p {
+  margin: 0;
+  color: #45625a;
+  font-size: 11px;
+}
+
+.registration-intro strong {
+  display: block;
+  color: var(--green-deep);
+  font-size: 12px;
+}
+
+.registration-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+
+.registration-grid-two {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 13px;
+}
+
+.registration-field {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.registration-field input,
+.registration-field select,
+#registrationCodeOutput {
+  width: 100%;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #cdd3c8;
+  border-radius: 6px;
+  outline: none;
+}
+
+.registration-field input,
+.registration-field select {
+  height: 43px;
+  padding: 0 10px;
+}
+
+.registration-field input:focus,
+.registration-field select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(20, 111, 99, 0.12);
+}
+
+.registration-field small {
+  color: #74817d;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.registration-unit {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+}
+
+.registration-unit input {
+  border-radius: 6px 0 0 6px;
+}
+
+.registration-unit em {
+  display: grid;
+  place-items: center;
+  color: #486159;
+  background: #edf1e9;
+  border: 1px solid #cdd3c8;
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.registration-room-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 12px;
+  padding: 10px 13px;
+  background: #f0f2eb;
+  border: 1px dashed #bec9bd;
+  border-radius: 6px;
+}
+
+.registration-room-line span {
+  color: #71807b;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.registration-room-line strong {
+  color: var(--green-deep);
+  font-size: 13px;
+}
+
+.registration-capacity {
+  margin-top: 13px;
+}
+
+.registration-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 17px;
+  color: #536760;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.registration-consent input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 1px 0 0;
+  accent-color: var(--green);
+}
+
+.registration-error {
+  margin: 12px 0 0;
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.registration-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.registration-result {
+  margin-top: 5px;
+}
+
+.registration-success {
+  display: grid;
+  grid-template-columns: 31px 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.registration-success svg {
+  color: var(--green);
+  font-size: 27px;
+}
+
+.registration-success strong {
+  font-size: 15px;
+}
+
+.registration-success p {
+  margin: 3px 0 0;
+  color: #5d706a;
+  font-size: 11px;
+}
+
+#registrationCodeOutput {
+  margin: 0;
+  padding: 12px;
+  resize: vertical;
+  font: 10px/1.55 Consolas, monospace;
+  word-break: break-all;
+}
+
+.registration-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.registration-code-note {
+  display: flex;
+  gap: 7px;
+  margin: 15px 0 0;
+  color: #6b603f;
+  font-size: 10px;
+}
+
+.registration-code-note svg {
+  flex: none;
+  color: var(--amber);
+}
+
 @media (max-width: 1120px) {
   :root {
     --sidebar: 220px;
@@ -2568,6 +2844,14 @@ main {
 
   .dashboard-message {
     align-items: flex-start;
+  }
+
+  .registration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-grid-two {
+    grid-template-columns: 1fr;
   }
 
   .check-progress {

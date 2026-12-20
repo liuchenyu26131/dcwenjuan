@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "dataMode": "sample",
   "updatedAt": "2026-12-20T12:00:00+08:00",
   "sourceLabel": "示例数据，不代表本小区真实登记结果",
@@ -8,50 +8,25 @@
     "submitted": 428,
     "verified": 365,
     "eligibleTotal": 1200,
-    "coverageRate": 0.3042
+    "coverageRate": 0.304167
   },
-  "awareness": {
-    "effectiveCount": 298,
-    "effectiveRate": 0.2483
-  },
-  "candidateAwareness": {
-    "listKnown": 241,
-    "listRate": 0.2008,
-    "reviewKnown": 187,
-    "reviewRate": 0.1558
-  },
-  "attendance": {
-    "inPerson": 190,
-    "proxyIntent": 74,
-    "proxyVerified": 21,
-    "helpNeeded": 36,
-    "undecided": 88
-  },
-  "assistance": {
-    "materials": 42,
-    "proxy": 35,
-    "onsite": 28,
-    "home": 9,
-    "phone": 17
-  },
+  "byPhase": [
+    { "phase": "一期", "submitted": 230, "verified": 196 },
+    { "phase": "二期", "submitted": 198, "verified": 169 }
+  ],
+  "byBuilding": [
+    { "building": 17, "buildingDisplay": "十七栋", "submitted": 31, "verified": 27 },
+    { "building": 18, "buildingDisplay": "十八栋", "submitted": 24, "verified": 21 }
+  ],
   "area": {
-    "reportedCount": 341,
-    "matchedRosterCount": 318,
-    "note": "示例：341人提交自报面积，其中318人与正式清册初步匹配；未匹配记录仍需人工核实。"
+    "reportedCount": 428,
+    "verifiedCount": 365,
+    "note": "示例：自报房产证面积只作登记和核验，不公开逐户面积，也不直接作为法定表决面积。"
   },
-  "forecast": {
-    "method": "示例区间：下限计入明确表示亲自参加及已核验书面委托；目标情景另计入经回访可望落实的委托和协助对象。正式统计以签到及有效选票为准。",
-    "people": {
-      "low": 211,
-      "high": 365,
-      "required": 800,
-      "note": "当前目标情景仍低于三分之二参与门槛。"
-    },
-    "area": {
-      "low": 17600,
-      "high": 31500,
-      "required": 66666.67,
-      "note": "面积为已与正式清册初步匹配的登记参考值，不是法定参与面积。"
-    }
-  }
+  "participantTypes": [
+    { "capacity": "业主本人", "count": 310 },
+    { "capacity": "共有权人推选代表", "count": 35 },
+    { "capacity": "单位业主授权代表", "count": 0 },
+    { "capacity": "业主书面委托代理人", "count": 20 }
+  ]
 }

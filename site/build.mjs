@@ -18,9 +18,11 @@ guide = guide.replace(
   () => inlineStyle("style.css")
 );
 guide = guide.replace(
-  /  <script src="assets\/lucide\.min\.js"><\/script>\r?\n  <script src="dashboard-config\.js"><\/script>\r?\n  <script src="dashboard\.js"><\/script>\r?\n  <script src="guide\.js"><\/script>/,
+  /  <script src="assets\/lucide\.min\.js"><\/script>\r?\n  <script src="registration-public-key\.js"><\/script>\r?\n  <script src="registration\.js"><\/script>\r?\n  <script src="dashboard-config\.js"><\/script>\r?\n  <script src="dashboard\.js"><\/script>\r?\n  <script src="guide\.js"><\/script>/,
   () => "  " + inlineScripts(
     ["assets", "lucide.min.js"],
+    ["registration-public-key.js"],
+    ["registration.js"],
     ["dashboard-config.js"],
     ["dashboard.js"],
     ["guide.js"]
@@ -44,5 +46,18 @@ survey = survey.replace(
 survey = survey.replaceAll("../index.html", "i.html");
 writeFileSync(join(distRoot, "survey.html"), survey, "utf8");
 
+let admin = read("admin", "index.html");
+admin = admin.replace(
+  /<link rel="stylesheet" href="admin\.css">/,
+  () => inlineStyle("admin", "admin.css")
+);
+admin = admin.replace(
+  /  <script src="admin\.js"><\/script>/,
+  () => "  " + inlineScripts(["admin", "admin.js"])
+);
+admin = admin.replaceAll('href="../i.html"', 'href="i.html"');
+writeFileSync(join(distRoot, "admin.html"), admin, "utf8");
+
 console.log(`Built dist/i.html (${Buffer.byteLength(guide)} bytes)`);
 console.log(`Built dist/survey.html (${Buffer.byteLength(survey)} bytes)`);
+console.log(`Built dist/admin.html (${Buffer.byteLength(admin)} bytes)`);

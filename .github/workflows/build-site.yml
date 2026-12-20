@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist/i.html dist/survey.html
+          git add dist/i.html dist/survey.html dist/admin.html
           if git diff --cached --quiet; then
             echo "Generated files are already current."
             exit 0

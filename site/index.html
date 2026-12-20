@@ -20,9 +20,9 @@
       <button class="button button-quiet" id="printButton" type="button">
         <i data-lucide="printer"></i><span>打印 / 存为 PDF</span>
       </button>
-      <a class="button button-primary" href="survey.html" data-survey-link>
-        <i data-lucide="clipboard-list"></i><span>打开调查问卷</span>
-      </a>
+      <button class="button button-primary" id="openRegistrationTop" type="button">
+        <i data-lucide="house-plus"></i><span>一户一档登记</span>
+      </button>
       <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开目录" aria-expanded="false">
         <i data-lucide="menu"></i>
       </button>
@@ -270,8 +270,8 @@
         <div class="section-inner">
           <div class="section-heading">
             <p class="section-kicker">05 / PARTICIPATION FORECAST</p>
-            <h2>登记进度与参会预测</h2>
-            <p>根据腾讯文档登记结果和经核对的业主清册定期汇总，用于判断知晓覆盖、参会服务需求和参与门槛缺口。这里显示的是登记预测，不是投票、有效委托或者正式计票结果。</p>
+            <h2>一户一档登记进度</h2>
+            <p>只展示管理员解密、核验并去标识化后的登记汇总。公开数据不包含姓名、房号、逐户面积或者任何个人登记码。</p>
           </div>
 
           <div class="dashboard-status" id="dashboardStatus">
@@ -292,71 +292,28 @@
 
           <div id="dashboardContent" hidden>
             <div class="dashboard-kpis">
-              <article>
-                <span class="kpi-label"><i data-lucide="user-round-check"></i>已核验登记</span>
-                <div class="kpi-value"><strong id="dashVerified">—</strong><small>人</small></div>
-                <div class="kpi-track"><span id="dashVerifiedBar"></span></div>
-                <p><b id="dashCoverage">—</b> 占应联系业主代表 <span id="dashEligible">—</span> 人</p>
-              </article>
-              <article>
-                <span class="kpi-label"><i data-lucide="book-open-check"></i>会议有效知晓</span>
-                <div class="kpi-value"><strong id="dashAwareness">—</strong><small>人</small></div>
-                <div class="kpi-track"><span id="dashAwarenessBar"></span></div>
-                <p>有效知晓率 <b id="dashAwarenessRate">—</b></p>
-              </article>
-              <article>
-                <span class="kpi-label"><i data-lucide="id-card"></i>候选人名单知晓</span>
-                <div class="kpi-value"><strong id="dashCandidateList">—</strong><small>人</small></div>
-                <div class="kpi-track amber-track"><span id="dashCandidateListBar"></span></div>
-                <p>看到完整正式名单及公示 <b id="dashCandidateListRate">—</b></p>
-              </article>
-              <article>
-                <span class="kpi-label"><i data-lucide="file-search-2"></i>审核核查公示知晓</span>
-                <div class="kpi-value"><strong id="dashCandidateReview">—</strong><small>人</small></div>
-                <div class="kpi-track amber-track"><span id="dashCandidateReviewBar"></span></div>
-                <p>看到资格审核、背景核查公示说明 <b id="dashCandidateReviewRate">—</b></p>
-              </article>
+              <article><span class="kpi-label"><i data-lucide="user-round-check"></i>已核验登记</span><div class="kpi-value"><strong id="dashVerified">—</strong><small>户</small></div><div class="kpi-track"><span id="dashVerifiedBar"></span></div><p><b id="dashCoverage">—</b> 占应登记业主代表 <span id="dashEligible">—</span> 户</p></article>
+              <article><span class="kpi-label"><i data-lucide="inbox"></i>已导入登记码</span><div class="kpi-value"><strong id="dashSubmitted">—</strong><small>户</small></div><p>其中待核验 <b id="dashPending">—</b> 户</p></article>
+              <article><span class="kpi-label"><i data-lucide="building-2"></i>已覆盖楼栋</span><div class="kpi-value"><strong id="dashBuildings">—</strong><small>栋</small></div><p>已出现登记的期数：<b id="dashPhases">—</b></p></article>
+              <article><span class="kpi-label"><i data-lucide="ruler"></i>已填房产证面积</span><div class="kpi-value"><strong id="dashAreaCount">—</strong><small>户</small></div><p>其中已核验 <b id="dashAreaVerified">—</b> 户</p></article>
             </div>
 
             <div class="forecast-grid">
               <article class="quorum-panel">
-                <div class="panel-heading">
-                  <div><span>参与门槛参考</span><h3>当前登记意向距离三分之二还差多少</h3></div>
-                  <span class="reference-pill">非正式计票</span>
-                </div>
-                <div class="quorum-row">
-                  <div class="quorum-copy"><span>人数参与门槛</span><strong><b id="forecastPeopleLow">—</b>—<b id="forecastPeopleHigh">—</b> 人</strong><small>法定参考门槛 <span id="requiredPeople">—</span> 人</small></div>
-                  <div class="quorum-meter"><span class="quorum-required" id="requiredPeopleMark"></span><span class="quorum-range" id="forecastPeopleBar"></span></div>
-                  <p id="peopleGap">等待登记汇总</p>
-                </div>
-                <div class="quorum-row">
-                  <div class="quorum-copy"><span>面积参与门槛</span><strong><b id="forecastAreaLow">—</b>—<b id="forecastAreaHigh">—</b> ㎡</strong><small>正式参考门槛 <span id="requiredArea">—</span> ㎡</small></div>
-                  <div class="quorum-meter"><span class="quorum-required" id="requiredAreaMark"></span><span class="quorum-range" id="forecastAreaBar"></span></div>
-                  <p id="areaGap">等待登记汇总</p>
-                </div>
-                <p class="forecast-method"><i data-lucide="info"></i><span id="forecastMethod">预测区间由汇总脚本按下限和动员目标情景生成；实际到场、有效委托和正式面积以法定记录为准。</span></p>
+                <div class="panel-heading"><div><span>分期登记情况</span><h3>各期提交与核验数量</h3></div><span class="reference-pill">仅汇总</span></div>
+                <div class="attendance-list" id="phaseBreakdown"></div>
+                <p class="forecast-method"><i data-lucide="shield-check"></i><span>页面只接收管理员核验后的汇总数字。未核验登记不会计为有效登记。</span></p>
               </article>
-
               <article class="attendance-panel">
-                <div class="panel-heading"><div><span>参会与服务需求</span><h3>当前登记意向分布</h3></div></div>
-                <div class="attendance-list">
-                  <div><span><i data-lucide="footprints"></i>准备亲自到场</span><strong id="dashInPerson">—</strong></div>
-                  <div><span><i data-lucide="file-pen-line"></i>拟办理书面委托</span><strong id="dashProxyIntent">—</strong></div>
-                  <div><span><i data-lucide="file-check-2"></i>已核验书面委托</span><strong id="dashProxyVerified">—</strong></div>
-                  <div><span><i data-lucide="hand-heart"></i>明确需要协助</span><strong id="dashHelpNeeded">—</strong></div>
-                  <div><span><i data-lucide="circle-help"></i>尚未决定</span><strong id="dashUndecided">—</strong></div>
-                </div>
-                <div class="assistance-breakdown">
-                  <span>协助需求分类</span>
-                  <div id="dashAssistance"></div>
-                </div>
+                <div class="panel-heading"><div><span>参与人身份</span><h3>已核验登记的身份分布</h3></div></div>
+                <div class="attendance-list" id="capacityBreakdown"></div>
               </article>
             </div>
 
             <div class="dashboard-footnotes">
-              <div><i data-lucide="database"></i><p><strong>数据口径</strong><span id="dashAreaNote">已提交房产证面积与正式清册匹配情况将在此显示。</span></p></div>
-              <div><i data-lucide="shield-check"></i><p><strong>隐私边界</strong><span>公开页面只读取汇总 JSON，不读取腾讯文档原始表，也不包含姓名、房号、电话和逐户面积。</span></p></div>
-              <div><i data-lucide="scale"></i><p><strong>效力边界</strong><span>登记预测可用来安排通知、委托和现场协助，不能替代签到、有效选票或者正式电子投票记录。</span></p></div>
+              <div><i data-lucide="database"></i><p><strong>数据口径</strong><span id="dashAreaNote">自报房产证面积只作家庭登记和核验，不公开逐户面积，也不直接作为法定表决面积。</span></p></div>
+              <div><i data-lucide="shield-check"></i><p><strong>隐私边界</strong><span>公开页面只读取汇总 JSON，不读取管理员私钥、个人登记码、姓名、房号或者逐户面积。</span></p></div>
+              <div><i data-lucide="scale"></i><p><strong>效力边界</strong><span>登记数量用于参会组织与服务，不能替代签到、有效选票或者正式电子投票记录。</span></p></div>
             </div>
           </div>
         </div>
@@ -555,7 +512,7 @@
           </div>
           <div class="closing">
             <p>还有疑问，或者愿意提供参会需求？</p>
-            <a class="button button-primary button-large" href="survey.html" data-survey-link>填写调查问卷 <i data-lucide="arrow-right"></i></a>
+            <button class="button button-primary button-large" id="openRegistrationBottom" type="button">填写一户一档登记 <i data-lucide="arrow-right"></i></button>
           </div>
         </div>
       </section>
@@ -567,7 +524,50 @@
     <span>审阅基准日 2026-12-20 · 非官方文件</span>
   </footer>
 
+  <dialog class="registration-dialog" id="registrationDialog" aria-labelledby="registrationTitle">
+    <div class="registration-shell">
+      <div class="registration-head">
+        <div><span>一户一档 · 加密登记</span><h2 id="registrationTitle">参会业主代表登记</h2></div>
+        <button class="icon-button" id="closeRegistration" type="button" aria-label="关闭登记窗口"><i data-lucide="x"></i></button>
+      </div>
+      <div class="registration-body">
+        <div class="registration-intro">
+          <i data-lucide="shield-check"></i>
+          <p><strong>资料只在您的浏览器内加密。</strong>本页不会上传或显示给其他业主。提交后生成一段登记码，请按说明私下发给管理员核验；管理员也只能看到汇总看板。</p>
+        </div>
+        <form id="householdRegistrationForm" novalidate>
+          <div class="registration-grid">
+            <label class="registration-field"><span>所在期数</span><select id="regPhase" required><option value="">请选择</option></select></label>
+            <label class="registration-field"><span>栋数</span><select id="regBuilding" required><option value="">请选择楼栋</option></select></label>
+            <label class="registration-field"><span>楼层</span><select id="regFloor" required><option value="">请选择楼层</option></select></label>
+            <label class="registration-field"><span>房号尾号</span><select id="regSuffix" required><option value="">请选择房号</option></select></label>
+          </div>
+          <div class="registration-room-line">
+            <span>标准化房号</span><strong id="regRoomPreview">请先选择栋数、楼层和房号</strong>
+            <input id="regRoomNumber" type="hidden"><input id="regRoomDisplay" type="hidden">
+          </div>
+          <div class="registration-grid registration-grid-two">
+            <label class="registration-field"><span>不动产权证或房产证载明面积</span><div class="registration-unit"><input id="regArea" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="例如：98.65" required><em>㎡</em></div><small>只填写证书“建筑面积”栏，不上传证件。</small></label>
+            <label class="registration-field"><span>参与本次选举的业主代表姓名</span><input id="regParticipantName" type="text" maxlength="30" autocomplete="name" placeholder="请填写真实姓名" required><small>须为业主本人、共有权人推选代表、单位授权代表或依法受托人。</small></label>
+          </div>
+          <label class="registration-field registration-capacity"><span>参与人身份</span><select id="regCapacity" required><option value="">请选择身份</option><option value="业主本人">业主本人</option><option value="共有权人推选代表">共有权人推选代表</option><option value="单位业主授权代表">单位业主授权代表</option><option value="业主书面委托代理人">业主书面委托代理人</option></select></label>
+          <label class="registration-consent"><input id="regConsent" type="checkbox" required><span>我确认以上信息真实，同意将其加密为登记码，交由管理员用于本次业主大会参会登记与核验。</span></label>
+          <p class="registration-error" id="registrationError" role="alert" hidden></p>
+          <div class="registration-actions"><button class="button button-primary button-large" id="generateRegistrationCode" type="submit"><i data-lucide="lock-keyhole"></i>加密并生成登记码</button></div>
+        </form>
+        <div class="registration-result" id="registrationResult" hidden>
+          <div class="registration-success"><i data-lucide="circle-check-big"></i><div><strong>登记码已生成</strong><p>请复制下面整段文字，通过私聊发给楼栋登记员或管理员。不要发到公开群，也不要修改其中内容。</p></div></div>
+          <textarea id="registrationCodeOutput" readonly rows="6" aria-label="加密登记码"></textarea>
+          <div class="registration-result-actions"><button class="button button-primary" id="copyRegistrationCode" type="button"><i data-lucide="copy"></i>复制登记码</button><button class="button button-quiet" id="editRegistration" type="button"><i data-lucide="pencil"></i>修改资料</button><button class="button button-quiet" id="generateAnotherRegistration" type="button"><i data-lucide="plus"></i>登记下一户</button></div>
+          <p class="registration-code-note"><i data-lucide="info"></i>登记码是加密文本，只有持有管理员私钥的设备可以还原内容。管理员核验前，本次登记尚未完成。</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script src="assets/lucide.min.js"></script>
+  <script src="registration-public-key.js"></script>
+  <script src="registration.js"></script>
   <script src="dashboard-config.js"></script>
   <script src="dashboard.js"></script>
   <script src="guide.js"></script>

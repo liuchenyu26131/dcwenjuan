@@ -108,8 +108,8 @@
 
   function requireStructure(data) {
     if (!data || typeof data !== "object") throw new Error("数据不是有效对象");
-    if (number(data.schemaVersion) !== 1) throw new Error("不支持的数据结构版本");
-    if (!data.registration || !data.awareness || !data.candidateAwareness || !data.attendance || !data.forecast) {
+    if (number(data.schemaVersion) !== 2) throw new Error("不支持的数据结构版本");
+    if (!data.registration || !Array.isArray(data.byPhase) || !Array.isArray(data.byBuilding)) {
       throw new Error("汇总文件缺少必要模块");
     }
     if (!data.updatedAt || Number.isNaN(new Date(data.updatedAt).getTime())) {
@@ -121,9 +121,7 @@
     if (optionalNumber(data.registration.eligibleTotal) === 0) {
       throw new Error("应联系业主代表基数不能为零");
     }
-    if (!data.forecast.people || !data.forecast.area) {
-      throw new Error("预测区间结构不完整");
-    }
+    if (optionalNumber(data.registration.submitted) === null) throw new Error("已提交登记数缺失");
   }
 
   function renderForecast(forecast) {
@@ -203,41 +201,47 @@
 
   function renderDashboard(data) {
     const registration = data.registration;
-    const awareness = data.awareness;
-    const candidate = data.candidateAwareness;
-    const attendance = data.attendance;
     const coverageRate = computeRate(registration.verified, registration.eligibleTotal, registration.coverageRate);
-    const awarenessRate = computeRate(awareness.effectiveCount, registration.eligibleTotal, awareness.effectiveRate);
-    const candidateListRate = computeRate(candidate.listKnown, registration.eligibleTotal, candidate.listRate);
-    const candidateReviewRate = computeRate(candidate.reviewKnown, registration.eligibleTotal, candidate.reviewRate);
-
     setText("dashVerified", integer(registration.verified));
+    setText("dashSubmitted", integer(registration.submitted));
+    setText("dashPending", integer(Math.max(0, number(registration.submitted) - number(registration.verified))));
     setText("dashEligible", integer(registration.eligibleTotal));
     setText("dashCoverage", percentage(coverageRate));
     setBar("dashVerifiedBar", coverageRate);
-
-    setText("dashAwareness", integer(awareness.effectiveCount));
-    setText("dashAwarenessRate", percentage(awarenessRate));
-    setBar("dashAwarenessBar", awarenessRate);
-
-    setText("dashCandidateList", integer(candidate.listKnown));
-    setText("dashCandidateListRate", percentage(candidateListRate));
-    setBar("dashCandidateListBar", candidateListRate);
-
-    setText("dashCandidateReview", integer(candidate.reviewKnown));
-    setText("dashCandidateReviewRate", percentage(candidateReviewRate));
-    setBar("dashCandidateReviewBar", candidateReviewRate);
-
-    setText("dashInPerson", integer(attendance.inPerson) + " 人");
-    setText("dashProxyIntent", integer(attendance.proxyIntent) + " 人");
-    setText("dashProxyVerified", integer(attendance.proxyVerified) + " 人");
-    setText("dashHelpNeeded", integer(attendance.helpNeeded) + " 人");
-    setText("dashUndecided", integer(attendance.undecided) + " 人");
-    renderAssistance(data.assistance);
-    renderForecast(data.forecast);
+    setText("dashBuildings", integer(data.byBuilding.length));
+    setText("dashPhases", data.byPhase.length ? data.byPhase.map((item) => item.phase).join("、") : "暂无");
+    setText("dashAreaCount", integer(data.area && data.area.reportedCount));
+    setText("dashAreaVerified", integer(data.area && data.area.verifiedCount));
+    const phaseBox = byId("phaseBreakdown");
+    const capacityBox = byId("capacityBreakdown");
+    phaseBox.replaceChildren();
+    capacityBox.replaceChildren();
+    data.byPhase.forEach((item) => {
+      const row = document.createElement("div");
+      const label = document.createElement("span");
+      const value = document.createElement("strong");
+      label.textContent = item.phase;
+      value.textContent = "已核验 " + integer(item.verified) + " / 提交 " + integer(item.submitted);
+      row.append(label, value);
+      phaseBox.appendChild(row);
+    });
+    if (!data.byPhase.length) {
+      const empty = document.createElement("div");
+      empty.textContent = "暂无登记汇总";
+      phaseBox.appendChild(empty);
+    }
+    (data.participantTypes || []).forEach((item) => {
+      const row = document.createElement("div");
+      const label = document.createElement("span");
+      const value = document.createElement("strong");
+      label.textContent = item.capacity;
+      value.textContent = integer(item.count) + " 户";
+      row.append(label, value);
+      capacityBox.appendChild(row);
+    });
     setText("dashAreaNote", data.area && data.area.note
       ? data.area.note
-      : "已提交自报面积与正式清册的匹配情况，以受控环境汇总结果为准。");
+      : "自报面积只作登记和核验，不公开逐户面积，也不直接作为法定表决面积。");
   }
 
   function updateMode(data) {
