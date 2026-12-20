@@ -1,0 +1,5592 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="和喜御南台一二期首次业主大会业主版参与指南">
+  <title>首次业主大会参与指南｜和喜御南台一二期</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23146f63'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f4c36e'/%3E%3C/svg%3E">
+  <style>
+:root {
+  --ink: #17312d;
+  --ink-soft: #435955;
+  --paper: #f6f4ed;
+  --paper-strong: #fffdf7;
+  --line: #d9d8cb;
+  --green: #146f63;
+  --green-deep: #0c5048;
+  --green-pale: #dcebe4;
+  --amber: #bd7a16;
+  --amber-pale: #f7ead0;
+  --red: #a94f3d;
+  --red-pale: #f8e4dc;
+  --navy: #183b3a;
+  --white: #fff;
+  --shadow: 0 16px 50px rgba(24, 59, 58, 0.09);
+  --radius: 8px;
+  --sidebar: 244px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 82px;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: 1.9;
+}
+
+::selection {
+  background: var(--amber-pale);
+  color: var(--ink);
+}
+
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 100;
+  background: transparent;
+}
+
+.reading-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--amber);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  color: var(--ink);
+  background: rgba(255, 253, 247, 0.94);
+  border-bottom: 1px solid rgba(23, 49, 45, 0.1);
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  background: var(--green);
+  border-radius: 8px;
+  font-family: "STSong", "SimSun", serif;
+  font-size: 21px;
+}
+
+.brand-text {
+  display: grid;
+  line-height: 1.25;
+}
+
+.brand-text strong {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.brand-text small {
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button-primary {
+  color: var(--white);
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.button-primary:hover {
+  background: var(--green-deep);
+}
+
+.button-quiet {
+  color: var(--ink);
+  background: transparent;
+  border-color: var(--line);
+}
+
+.button-quiet:hover {
+  background: var(--white);
+  border-color: #b5b8ab;
+}
+
+.button-large {
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: rgba(20, 111, 99, 0.08);
+}
+
+.menu-button,
+.toc-close {
+  display: none;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+}
+
+.toc {
+  position: sticky;
+  top: 72px;
+  height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  padding: 30px 18px 22px;
+  background: #eeece3;
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+
+.toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 13px;
+  color: #6e7b76;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.toc nav {
+  display: grid;
+  gap: 4px;
+}
+
+.toc-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 39px;
+  padding: 0 12px;
+  color: #445b56;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.toc-link span {
+  width: 20px;
+  color: #8a9893;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.toc-link:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.toc-link.active {
+  color: var(--white);
+  background: var(--green);
+}
+
+.toc-link.active span {
+  color: #c4e1d7;
+}
+
+.toc-note {
+  display: flex;
+  gap: 9px;
+  margin: auto 6px 0;
+  padding: 14px 10px 0;
+  color: #526660;
+  border-top: 1px solid #d2d4c8;
+}
+
+.toc-note > svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--green);
+  font-size: 17px;
+}
+
+.toc-note strong {
+  display: block;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.toc-note p {
+  margin: 4px 0 0;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+main {
+  min-width: 0;
+  background: var(--paper-strong);
+}
+
+.section {
+  padding: 94px 6vw;
+  background: var(--paper-strong);
+}
+
+.section-tinted {
+  background: #eef1e9;
+}
+
+.section-dark {
+  color: #f4f7f2;
+  background: var(--navy);
+}
+
+.section-inner {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.section-inner.narrow {
+  max-width: 900px;
+}
+
+.section-inner.compact {
+  width: min(1120px, 100%);
+}
+
+.section-heading {
+  max-width: 760px;
+  margin-bottom: 44px;
+}
+
+.section-kicker {
+  margin: 0 0 12px;
+  color: var(--amber);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.18em;
+}
+
+.section-heading h2,
+.section-heading h1 {
+  margin: 0;
+  font-family: "STSong", "Songti SC", "SimSun", serif;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 4vw, 46px);
+}
+
+.section-heading > p:last-child {
+  max-width: 680px;
+  margin: 18px 0 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+.section-heading.inverse h2 {
+  color: var(--white);
+}
+
+.section-heading.inverse > p:last-child {
+  color: #bdcfca;
+}
+
+.hero {
+  min-height: calc(100vh - 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+  align-items: center;
+  gap: clamp(38px, 6vw, 86px);
+  padding: 84px 6vw 72px;
+  background: var(--paper-strong);
+}
+
+.eyebrow {
+  margin: 0 0 21px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.hero h1 {
+  max-width: 670px;
+  margin: 0;
+  font-family: "STSong", "Songti SC", "SimSun", serif;
+  font-size: clamp(47px, 6.2vw, 83px);
+  font-weight: 700;
+  line-height: 1.11;
+  letter-spacing: 0;
+}
+
+.hero-lead {
+  max-width: 610px;
+  margin: 27px 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(17px, 1.55vw, 20px);
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 32px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green-deep);
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.hero-brief {
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.brief-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 20px;
+  color: var(--white);
+  background: var(--green-deep);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.status-pill {
+  padding: 4px 8px;
+  color: #f9e5b8;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+.hero-brief dl {
+  margin: 0;
+  padding: 6px 20px;
+}
+
+.hero-brief dl > div {
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  gap: 16px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-brief dl > div:last-child {
+  border-bottom: 0;
+}
+
+.hero-brief dt {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #60716c;
+  font-size: 12px;
+}
+
+.hero-brief dt svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--amber);
+  font-size: 15px;
+}
+
+.hero-brief dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.hero-brief dd strong {
+  color: var(--green-deep);
+}
+
+.brief-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 13px 20px;
+  color: #5d6965;
+  background: #ece9de;
+  font-size: 11px;
+}
+
+.band {
+  padding: 32px 6vw;
+}
+
+.band-alert {
+  color: #382919;
+  background: var(--amber-pale);
+  border-top: 1px solid #e9d8b4;
+  border-bottom: 1px solid #e9d8b4;
+}
+
+.alert-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.alert-title > svg {
+  flex: none;
+  color: var(--amber);
+  font-size: 29px;
+}
+
+.alert-title span {
+  color: #9a6010;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.alert-title h2 {
+  margin: 2px 0 0;
+  font-size: clamp(17px, 2vw, 22px);
+  line-height: 1.4;
+}
+
+.check-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.check-strip > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255, 253, 247, 0.55);
+  border: 1px solid rgba(151, 103, 31, 0.2);
+  border-radius: 7px;
+}
+
+.check-strip b {
+  color: #a66c1d;
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+
+.check-strip span {
+  display: grid;
+  color: #725a3e;
+  font-size: 11px;
+}
+
+.check-strip strong {
+  color: #382919;
+  font-size: 13px;
+}
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.fact-panel {
+  padding: 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
+  border-radius: var(--radius);
+}
+
+.fact-open {
+  border-top-color: var(--amber);
+}
+
+.panel-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 17px;
+  color: var(--green-deep);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.fact-open .panel-label {
+  color: #8b5a12;
+}
+
+.panel-label svg {
+  font-size: 18px;
+}
+
+.tick-list,
+.cross-list,
+.question-list {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tick-list li,
+.cross-list li,
+.question-list li {
+  position: relative;
+  padding-left: 25px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.tick-list li::before,
+.cross-list li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 900;
+}
+
+.tick-list li::before {
+  content: "✓";
+  color: var(--green);
+}
+
+.cross-list li::before {
+  content: "×";
+  color: var(--red);
+}
+
+.question-list li::before {
+  content: "?";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  color: var(--amber);
+  font-weight: 900;
+}
+
+.evidence-callout {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 20px;
+  margin-top: 22px;
+  padding: 27px 30px;
+  background: var(--red-pale);
+  border-left: 4px solid var(--red);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.callout-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  color: var(--red);
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+.evidence-callout h3,
+.document-strip h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.evidence-callout p {
+  margin: 0;
+  color: #644940;
+  font-size: 14px;
+}
+
+.evidence-callout .callout-note {
+  margin-top: 8px;
+  color: #7c3729;
+  font-weight: 700;
+}
+
+.document-strip {
+  margin-top: 34px;
+}
+
+.doc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.doc-chips span {
+  padding: 7px 12px;
+  color: #4e5e59;
+  background: #f0eee5;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.rights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  background: #cfd6cd;
+  border: 1px solid #cfd6cd;
+  border-radius: var(--radius);
+}
+
+.right-item {
+  position: relative;
+  min-height: 220px;
+  padding: 28px 25px;
+  background: #f9faf4;
+}
+
+.right-item > svg {
+  display: block;
+  margin-bottom: 25px;
+  color: var(--green);
+  font-size: 27px;
+}
+
+.right-num {
+  position: absolute;
+  top: 22px;
+  right: 23px;
+  color: #a6b2ac;
+  font-family: Georgia, serif;
+  font-size: 12px;
+}
+
+.right-item h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.right-item p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.principle-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.principle-row > div {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 9px;
+}
+
+.principle-row svg {
+  grid-row: span 2;
+  margin-top: 2px;
+  color: var(--amber);
+  font-size: 20px;
+}
+
+.principle-row strong {
+  font-size: 13px;
+}
+
+.principle-row span {
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.stage {
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 20px;
+  color: var(--white);
+  background: var(--green);
+}
+
+.stage:nth-child(2) .stage-head {
+  background: #285d59;
+}
+
+.stage:nth-child(3) .stage-head {
+  background: #8a5d1f;
+}
+
+.stage-head span {
+  font-family: "STSong", "SimSun", serif;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.stage-head svg {
+  font-size: 22px;
+  opacity: 0.85;
+}
+
+.timeline {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 11px 20px 18px 22px;
+  counter-reset: steps;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 13px 0 13px 34px;
+  border-bottom: 1px solid #e0ded3;
+  counter-increment: steps;
+}
+
+.timeline li:last-child {
+  border-bottom: 0;
+}
+
+.timeline li::before {
+  content: counter(steps, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 14px;
+  color: var(--amber);
+  font: 700 11px Georgia, serif;
+}
+
+.timeline b {
+  font-size: 13px;
+}
+
+.timeline span {
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.threshold-graphic {
+  display: grid;
+  grid-template-columns: 1fr 54px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.threshold-card {
+  padding: 27px 29px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius);
+}
+
+.threshold-label {
+  color: #e7bd70;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.threshold-value {
+  margin: 4px 0 15px;
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(45px, 6vw, 72px);
+  line-height: 1.1;
+}
+
+.threshold-card p {
+  margin: 4px 0;
+  color: #c8d7d2;
+  font-size: 13px;
+}
+
+.threshold-card p b {
+  color: var(--white);
+}
+
+.threshold-arrow {
+  display: grid;
+  place-items: center;
+  color: #e7bd70;
+  font-size: 30px;
+}
+
+.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.rule-grid article {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+}
+
+.rule-grid svg {
+  color: #e7bd70;
+  font-size: 21px;
+}
+
+.rule-grid h3 {
+  margin: 12px 0 5px;
+  color: var(--white);
+  font-size: 14px;
+}
+
+.rule-grid p {
+  margin: 0;
+  color: #b9cbc6;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.calculator {
+  margin-top: 34px;
+  padding: 30px;
+  color: var(--ink);
+  background: #f7f2e6;
+  border: 1px solid #dfd2b7;
+  border-radius: var(--radius);
+}
+
+.calc-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.panel-label-dark {
+  color: #9a651a;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.calc-head h3 {
+  margin: 1px 0 0;
+  font-size: 22px;
+}
+
+.calc-head p {
+  max-width: 380px;
+  margin: 0;
+  color: #65726c;
+  font-size: 11px;
+  text-align: right;
+}
+
+.calc-fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.calc-group {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid #ded7c7;
+  border-radius: 7px;
+}
+
+.calc-group > span:first-child {
+  color: var(--green-deep);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  align-items: center;
+  gap: 8px;
+}
+
+.input-row em {
+  color: #5e6d67;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.input-row input {
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #cfcec1;
+  border-radius: 5px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.input-row input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(20, 111, 99, 0.12);
+}
+
+.calc-results {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.calc-result {
+  padding: 10px 8px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #ded7c7;
+  border-radius: 6px;
+}
+
+.calc-result span {
+  display: block;
+  color: #68746f;
+  font-size: 9px;
+}
+
+.calc-result strong {
+  display: block;
+  margin: 2px 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-result small {
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.calc-result.pass {
+  background: #e2f0e8;
+  border-color: #b9d8c8;
+}
+
+.calc-result.pass small {
+  color: var(--green);
+}
+
+.calc-result.fail {
+  background: var(--red-pale);
+  border-color: #e6bdb0;
+}
+
+.calc-result.fail small {
+  color: var(--red);
+}
+
+.calc-summary {
+  margin-top: 13px;
+  padding: 12px 15px;
+  color: #fff;
+  background: var(--green-deep);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.calc-summary.fail {
+  background: #8e4435;
+}
+
+.calc-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 12px 0 0;
+  color: #755e38;
+  font-size: 10px;
+}
+
+.calc-warning svg {
+  flex: none;
+  margin-top: 2px;
+  color: #a76b14;
+}
+
+.dark-detail {
+  margin-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dark-detail summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 2px 0;
+  color: #f2f5f0;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dark-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.dark-detail[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.detail-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding-top: 20px;
+}
+
+.detail-body > div {
+  padding: 17px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 7px;
+}
+
+.detail-body h4 {
+  margin: 0 0 5px;
+  color: #e7bd70;
+  font-size: 13px;
+}
+
+.detail-body p {
+  margin: 0;
+  color: #bdcec9;
+  font-size: 11px;
+}
+
+.election-layout {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.stat-panel {
+  display: grid;
+  gap: 1px;
+  align-content: stretch;
+  overflow: hidden;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.big-stat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 8px;
+  padding: 22px;
+  background: var(--paper);
+}
+
+.big-stat strong {
+  color: var(--green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.big-stat > span {
+  color: #6d7a75;
+  font-size: 11px;
+}
+
+.big-stat p {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.qualification {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  overflow: hidden;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.qual-column {
+  padding: 25px;
+  background: #f5f8f2;
+}
+
+.qual-column.no {
+  background: #faf3ee;
+}
+
+.qual-column h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  font-size: 15px;
+}
+
+.qual-column.yes h3 {
+  color: var(--green-deep);
+}
+
+.qual-column.no h3 {
+  color: #8d4635;
+}
+
+.qual-column li {
+  font-size: 12px;
+}
+
+.privacy-boundary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin-top: 24px;
+  overflow: hidden;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.privacy-boundary > div {
+  padding: 23px 25px;
+  background: #f3f7f4;
+}
+
+.privacy-boundary > div:last-child {
+  background: #fbf3ef;
+}
+
+.privacy-boundary h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 7px;
+  font-size: 14px;
+}
+
+.privacy-boundary > div:first-child h3 {
+  color: var(--green);
+}
+
+.privacy-boundary > div:last-child h3 {
+  color: var(--red);
+}
+
+.privacy-boundary p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.fine-print {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 18px 0 0;
+  color: #596a65;
+  font-size: 11px;
+}
+
+.fine-print svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--amber);
+}
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.interest-grid article {
+  padding: 24px 21px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #d4dcd1;
+  border-radius: var(--radius);
+}
+
+.interest-grid svg {
+  color: var(--green);
+  font-size: 24px;
+}
+
+.interest-grid h3 {
+  margin: 17px 0 7px;
+  font-size: 15px;
+}
+
+.interest-grid p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.compare-prompt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 19px 22px;
+  background: var(--amber-pale);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 7px 7px 0;
+}
+
+.compare-prompt > span {
+  font-size: 24px;
+  color: var(--amber);
+}
+
+.compare-prompt strong {
+  display: block;
+  font-size: 14px;
+}
+
+.compare-prompt p {
+  margin: 3px 0 0;
+  color: #6c5632;
+  font-size: 11px;
+}
+
+.remedy-path {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.remedy-path article {
+  position: relative;
+  padding: 27px 24px 23px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.remedy-path article > span {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 3px 8px;
+  color: var(--white);
+  background: var(--green);
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.remedy-path article:nth-child(2) > span {
+  background: var(--amber);
+}
+
+.remedy-path article:nth-child(3) > span {
+  background: var(--red);
+}
+
+.remedy-path h3 {
+  margin: 0 0 7px;
+  font-size: 18px;
+}
+
+.remedy-path p {
+  min-height: 65px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.remedy-path strong {
+  display: block;
+  margin-top: 15px;
+  padding-top: 13px;
+  color: var(--green-deep);
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+}
+
+.address-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.contact-card {
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr);
+  gap: 12px;
+  padding: 19px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.contact-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  color: var(--green-deep) !important;
+  background: var(--green-pale);
+  border-radius: 7px;
+}
+
+.contact-icon svg {
+  margin: 0;
+  color: inherit;
+  font-size: 19px;
+}
+
+.contact-body {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+}
+
+.contact-body strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.contact-body > span {
+  min-height: 49px;
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.phone-link {
+  width: fit-content;
+  margin-top: 11px;
+  color: var(--green-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(12, 80, 72, 0.3);
+}
+
+.phone-link:hover {
+  color: var(--red);
+  border-bottom-color: rgba(169, 79, 61, 0.45);
+}
+
+.contact-body small {
+  margin-top: 5px;
+  color: #73817c;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.contact-extra {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.contact-extra > div {
+  display: grid;
+  grid-template-columns: 27px 1fr;
+  gap: 9px;
+  padding: 15px 17px;
+  background: #edf1e9;
+  border-radius: 7px;
+}
+
+.contact-extra > div > svg {
+  margin-top: 2px;
+  color: var(--amber);
+  font-size: 19px;
+}
+
+.contact-extra p {
+  display: grid;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.contact-extra strong {
+  font-size: 11px;
+}
+
+.contact-extra a {
+  width: fit-content;
+  margin: 2px 0;
+  color: var(--green-deep);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.contact-extra span {
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.split-heading {
+  max-width: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.check-progress {
+  min-width: 105px;
+  padding: 11px 15px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #ccd7cc;
+  border-radius: 7px;
+}
+
+.check-progress strong,
+.check-progress span {
+  display: block;
+}
+
+.check-progress strong {
+  color: var(--green-deep);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.check-progress span {
+  color: #697b75;
+  font-size: 10px;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.action-column {
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid #d2dcd2;
+  border-radius: var(--radius);
+}
+
+.action-column h3 {
+  margin: 0;
+  padding: 14px 18px;
+  color: var(--white);
+  background: var(--green);
+  font-size: 14px;
+}
+
+.action-column:last-child h3 {
+  background: #765420;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 17px;
+  border-bottom: 1px solid #e1e4da;
+  cursor: pointer;
+}
+
+.check-item:last-child {
+  border-bottom: 0;
+}
+
+.check-item:hover {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.check-item input {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 3px 0 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.check-item > span {
+  display: grid;
+}
+
+.check-item b {
+  font-size: 12px;
+}
+
+.check-item small {
+  margin-top: 2px;
+  color: #65756f;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.check-item input:checked + span b {
+  color: #78857f;
+  text-decoration: line-through;
+}
+
+.check-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.check-foot p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: #64746e;
+  font-size: 10px;
+}
+
+.check-foot p svg {
+  color: var(--amber);
+  font-size: 15px;
+}
+
+.source-list {
+  display: grid;
+  gap: 0;
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.source-list article {
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.source-list article > span {
+  align-self: start;
+  margin-top: 3px;
+  color: #8b5d1d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.source-list h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.source-list p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.source-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  color: var(--green-deep);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.disclaimer {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 15px;
+  margin-top: 30px;
+  padding: 22px;
+  background: #f9eee5;
+  border: 1px solid #ead3c3;
+  border-radius: var(--radius);
+}
+
+.disclaimer > svg {
+  color: var(--red);
+  font-size: 27px;
+}
+
+.disclaimer h3 {
+  margin: 0 0 5px;
+  color: #7d3f31;
+  font-size: 14px;
+}
+
+.disclaimer p {
+  margin: 0;
+  color: #725248;
+  font-size: 12px;
+}
+
+.closing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 44px;
+  padding-top: 35px;
+  border-top: 1px solid var(--line);
+}
+
+.closing p {
+  margin: 0;
+  font-family: "STSong", "Songti SC", "SimSun", serif;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 6vw;
+  color: #75817d;
+  background: #e9e7de;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+}
+
+.mobile-overlay {
+  display: none;
+}
+
+.section-dashboard {
+  background: #eef1e9;
+}
+
+.dashboard-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 14px;
+  padding: 15px 17px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #d0dace;
+  border-radius: 8px;
+}
+
+.dashboard-status-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dashboard-status-main > div {
+  display: grid;
+  line-height: 1.4;
+}
+
+.dashboard-status-main strong {
+  font-size: 13px;
+}
+
+.dashboard-status-main span:not(.dashboard-badge) {
+  margin-top: 2px;
+  color: #677872;
+  font-size: 10px;
+}
+
+.dashboard-badge {
+  flex: none;
+  padding: 5px 9px;
+  color: #fff;
+  background: var(--green);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.dashboard-badge.sample {
+  color: #4f3915;
+  background: #edc87f;
+}
+
+.dashboard-badge.error {
+  background: var(--red);
+}
+
+.dashboard-refresh {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  color: var(--green-deep);
+  background: transparent;
+  border: 1px solid #c7d2c8;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.dashboard-refresh:hover {
+  background: var(--white);
+}
+
+.dashboard-refresh:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.dashboard-refresh.refreshing svg {
+  animation: dashboard-spin 900ms linear infinite;
+}
+
+@keyframes dashboard-spin {
+  to { transform: rotate(360deg); }
+}
+
+.dashboard-message {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 14px;
+  padding: 15px 17px;
+  color: #6f3d32;
+  background: #fae7df;
+  border: 1px solid #e8c7bb;
+  border-radius: 8px;
+}
+
+.dashboard-message svg {
+  flex: none;
+  color: var(--red);
+  font-size: 24px;
+}
+
+.dashboard-message div {
+  display: grid;
+}
+
+.dashboard-message strong {
+  font-size: 12px;
+}
+
+.dashboard-message p {
+  margin: 2px 0 0;
+  font-size: 10px;
+}
+
+.dashboard-loading {
+  color: #3d5e56;
+  background: #e3eee8;
+  border-color: #c7dacf;
+}
+
+.dashboard-loading svg {
+  color: var(--green);
+  animation: dashboard-spin 1.1s linear infinite;
+}
+
+.dashboard-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.dashboard-kpis article {
+  min-width: 0;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #cfd9cf;
+  border-radius: 8px;
+}
+
+.kpi-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #4f665f;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.kpi-label svg {
+  color: var(--green);
+  font-size: 15px;
+}
+
+.kpi-value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.kpi-value strong {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-value small {
+  color: #6e7e79;
+  font-size: 10px;
+}
+
+.kpi-track {
+  height: 5px;
+  margin-top: 12px;
+  overflow: hidden;
+  background: #dfe6dd;
+  border-radius: 999px;
+}
+
+.kpi-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--green);
+  border-radius: inherit;
+  transition: width 420ms ease;
+}
+
+.amber-track span {
+  background: var(--amber);
+}
+
+.dashboard-kpis p {
+  margin: 8px 0 0;
+  color: #697a74;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.dashboard-kpis p b {
+  color: var(--ink);
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.quorum-panel,
+.attendance-panel {
+  min-width: 0;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid #cfd9cf;
+  border-radius: 8px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.panel-heading > div {
+  display: grid;
+}
+
+.panel-heading span:first-child {
+  color: var(--amber);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.11em;
+}
+
+.panel-heading h3 {
+  margin: 3px 0 0;
+  font-size: 16px;
+}
+
+.reference-pill {
+  flex: none;
+  padding: 4px 8px;
+  color: #7b4d15;
+  background: var(--amber-pale);
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.quorum-row {
+  padding: 16px 0 14px;
+  border-top: 1px solid #e1e4da;
+}
+
+.quorum-copy {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 15px;
+}
+
+.quorum-copy > span {
+  color: #536a63;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.quorum-copy strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.quorum-copy strong b {
+  color: var(--green-deep);
+  font-size: 17px;
+}
+
+.quorum-copy small {
+  grid-column: 1 / -1;
+  color: #7b8984;
+  font-size: 9px;
+}
+
+.quorum-meter {
+  position: relative;
+  height: 13px;
+  margin: 14px 4px 0 0;
+  background: #e7e9e0;
+  border-radius: 3px;
+}
+
+.quorum-range {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--range-end, 0%);
+  background: linear-gradient(
+    to right,
+    var(--green) 0,
+    var(--green) var(--range-start, 0%),
+    var(--amber) var(--range-start, 0%),
+    var(--amber) var(--range-end, 0%),
+    transparent var(--range-end, 0%)
+  );
+  border-radius: 3px;
+  transition: width 420ms ease;
+}
+
+.quorum-required {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  background: var(--red);
+  transform: translateX(-1px);
+}
+
+.quorum-required::after {
+  content: "门槛";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  color: var(--red);
+  font-size: 8px;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.quorum-row > p {
+  margin: 13px 0 0;
+  color: #76502a;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.forecast-method {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 8px 0 0;
+  padding: 11px 12px;
+  color: #62736d;
+  background: #f1f3ed;
+  border-radius: 6px;
+  font-size: 9px;
+}
+
+.forecast-method svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--amber);
+  font-size: 13px;
+}
+
+.attendance-list {
+  display: grid;
+}
+
+.attendance-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e4e6dd;
+}
+
+.attendance-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #50665f;
+  font-size: 11px;
+}
+
+.attendance-list svg {
+  color: var(--green);
+  font-size: 16px;
+}
+
+.attendance-list strong {
+  font: 700 13px Georgia, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.assistance-breakdown {
+  margin-top: 17px;
+}
+
+.assistance-breakdown > span {
+  color: #778680;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.assistance-breakdown > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.assistance-breakdown div span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  color: #466059;
+  background: #edf2ec;
+  border-radius: 5px;
+  font-size: 9px;
+}
+
+.assistance-breakdown b {
+  font-weight: 650;
+}
+
+.assistance-breakdown strong {
+  color: var(--green-deep);
+}
+
+.assistance-breakdown em {
+  color: #7b8883;
+  font-size: 10px;
+  font-style: normal;
+}
+
+.dashboard-footnotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dashboard-footnotes > div {
+  display: grid;
+  grid-template-columns: 23px 1fr;
+  gap: 8px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid #d1dbd1;
+  border-radius: 7px;
+}
+
+.dashboard-footnotes svg {
+  margin-top: 2px;
+  color: var(--amber);
+  font-size: 17px;
+}
+
+.dashboard-footnotes p {
+  display: grid;
+  margin: 0;
+}
+
+.dashboard-footnotes strong {
+  font-size: 10px;
+}
+
+.dashboard-footnotes span {
+  margin-top: 2px;
+  color: #677872;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.registration-dialog {
+  width: min(820px, calc(100% - 24px));
+  max-height: calc(100vh - 24px);
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper-strong);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 28px 90px rgba(10, 38, 34, 0.35);
+}
+
+.registration-dialog::backdrop {
+  background: rgba(12, 35, 31, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.registration-shell {
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.registration-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  color: #fff;
+  background: var(--green-deep);
+}
+
+.registration-head > div {
+  display: grid;
+}
+
+.registration-head span {
+  color: #b9d9cf;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.registration-head h2 {
+  margin: 2px 0 0;
+  font-family: "STSong", "Songti SC", "SimSun", serif;
+  font-size: 25px;
+}
+
+.registration-head .icon-button {
+  flex: none;
+  color: #fff;
+}
+
+.registration-head .icon-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.registration-body {
+  padding: 22px 24px 27px;
+  overflow-y: auto;
+}
+
+.registration-intro {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  margin-bottom: 21px;
+  padding: 13px 15px;
+  background: var(--green-pale);
+  border-left: 4px solid var(--green);
+  border-radius: 0 7px 7px 0;
+}
+
+.registration-intro svg {
+  margin-top: 2px;
+  color: var(--green-deep);
+  font-size: 20px;
+}
+
+.registration-intro p {
+  margin: 0;
+  color: #45625a;
+  font-size: 11px;
+}
+
+.registration-intro strong {
+  display: block;
+  color: var(--green-deep);
+  font-size: 12px;
+}
+
+.registration-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+
+.registration-grid-two {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 13px;
+}
+
+.registration-field {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.registration-field input,
+.registration-field select,
+#registrationCodeOutput {
+  width: 100%;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #cdd3c8;
+  border-radius: 6px;
+  outline: none;
+}
+
+.registration-field input,
+.registration-field select {
+  height: 43px;
+  padding: 0 10px;
+}
+
+.registration-field input:focus,
+.registration-field select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(20, 111, 99, 0.12);
+}
+
+.registration-field small {
+  color: #74817d;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.registration-unit {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+}
+
+.registration-unit input {
+  border-radius: 6px 0 0 6px;
+}
+
+.registration-unit em {
+  display: grid;
+  place-items: center;
+  color: #486159;
+  background: #edf1e9;
+  border: 1px solid #cdd3c8;
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.registration-room-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 12px;
+  padding: 10px 13px;
+  background: #f0f2eb;
+  border: 1px dashed #bec9bd;
+  border-radius: 6px;
+}
+
+.registration-room-line span {
+  color: #71807b;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.registration-room-line strong {
+  color: var(--green-deep);
+  font-size: 13px;
+}
+
+.registration-capacity {
+  margin-top: 13px;
+}
+
+.registration-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 17px;
+  color: #536760;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.registration-consent input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 1px 0 0;
+  accent-color: var(--green);
+}
+
+.registration-error {
+  margin: 12px 0 0;
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.registration-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.registration-result {
+  margin-top: 5px;
+}
+
+.registration-success {
+  display: grid;
+  grid-template-columns: 31px 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.registration-success svg {
+  color: var(--green);
+  font-size: 27px;
+}
+
+.registration-success strong {
+  font-size: 15px;
+}
+
+.registration-success p {
+  margin: 3px 0 0;
+  color: #5d706a;
+  font-size: 11px;
+}
+
+#registrationCodeOutput {
+  margin: 0;
+  padding: 12px;
+  resize: vertical;
+  font: 10px/1.55 Consolas, monospace;
+  word-break: break-all;
+}
+
+.registration-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.registration-code-note {
+  display: flex;
+  gap: 7px;
+  margin: 15px 0 0;
+  color: #6b603f;
+  font-size: 10px;
+}
+
+.registration-code-note svg {
+  flex: none;
+  color: var(--amber);
+}
+
+@media (max-width: 1120px) {
+  :root {
+    --sidebar: 220px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 42px;
+    padding-top: 64px;
+  }
+
+  .hero-copy {
+    max-width: 800px;
+  }
+
+  .hero-brief {
+    max-width: 680px;
+  }
+
+  .rule-grid,
+  .interest-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .calc-results {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .election-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-panel {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .address-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .forecast-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .topbar {
+    padding: 0 18px;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .menu-button,
+  .toc-close {
+    display: grid;
+  }
+
+  .top-actions .button-quiet {
+    display: none;
+  }
+
+  .top-actions .button-primary span {
+    display: none;
+  }
+
+  .top-actions .button-primary {
+    width: 40px;
+    padding: 0;
+  }
+
+  .toc {
+    position: fixed;
+    z-index: 90;
+    top: 0;
+    left: 0;
+    width: min(320px, 86vw);
+    height: 100vh;
+    padding-top: 18px;
+    background: #f1efe7;
+    transform: translateX(-105%);
+    transition: transform 220ms ease;
+    box-shadow: 16px 0 40px rgba(23, 49, 45, 0.18);
+  }
+
+  .toc.open {
+    transform: translateX(0);
+  }
+
+  .toc-head {
+    padding-bottom: 15px;
+  }
+
+  .mobile-overlay {
+    position: fixed;
+    z-index: 85;
+    inset: 0;
+    background: rgba(13, 34, 31, 0.5);
+  }
+
+  .mobile-overlay.open {
+    display: block;
+  }
+
+  .section {
+    padding: 74px 5vw;
+  }
+
+  .fact-grid,
+  .stage-grid,
+  .remedy-path {
+    grid-template-columns: 1fr;
+  }
+
+  .rights-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .principle-row,
+  .address-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    max-width: 620px;
+  }
+
+  .remedy-path p {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  .topbar {
+    height: 64px;
+    padding: 0 13px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+
+  .hero {
+    min-height: calc(100svh - 64px);
+    padding: 48px 20px 44px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 13vw, 58px);
+  }
+
+  .hero-lead {
+    font-size: 16px;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .hero-brief dl > div {
+    grid-template-columns: 91px 1fr;
+  }
+
+  .band {
+    padding: 27px 20px;
+  }
+
+  .check-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 62px 20px;
+  }
+
+  .section-heading {
+    margin-bottom: 32px;
+  }
+
+  .section-heading h2 {
+    font-size: 32px;
+  }
+
+  .fact-panel {
+    padding: 22px 20px;
+  }
+
+  .evidence-callout {
+    grid-template-columns: 1fr;
+    padding: 22px 20px;
+  }
+
+  .rights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .right-item {
+    min-height: 0;
+  }
+
+  .threshold-graphic {
+    grid-template-columns: 1fr;
+  }
+
+  .threshold-arrow {
+    transform: rotate(90deg);
+  }
+
+  .rule-grid,
+  .interest-grid,
+  .privacy-boundary,
+  .qualification,
+  .action-grid,
+  .detail-body {
+    grid-template-columns: 1fr;
+  }
+
+  .calculator {
+    padding: 22px 16px;
+  }
+
+  .calc-head {
+    display: block;
+  }
+
+  .calc-head p {
+    margin-top: 7px;
+    text-align: left;
+  }
+
+  .calc-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .calc-results {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .big-stat {
+    padding: 16px;
+  }
+
+  .stat-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .split-heading,
+  .closing,
+  .check-foot {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .contact-extra {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-status,
+  .dashboard-status-main {
+    align-items: flex-start;
+  }
+
+  .dashboard-status {
+    flex-direction: column;
+  }
+
+  .dashboard-kpis,
+  .dashboard-footnotes {
+    grid-template-columns: 1fr;
+  }
+
+  .quorum-panel,
+  .attendance-panel {
+    padding: 20px 17px;
+  }
+
+  .quorum-copy {
+    grid-template-columns: 1fr;
+  }
+
+  .quorum-copy strong {
+    margin-top: 3px;
+  }
+
+  .dashboard-message {
+    align-items: flex-start;
+  }
+
+  .registration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  .check-progress {
+    align-self: flex-start;
+  }
+
+  .source-list article {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+}
+
+@media print {
+  .reading-progress,
+  .topbar,
+  .toc,
+  .mobile-overlay,
+  .hero-actions,
+  .calculator,
+  .check-foot .button,
+  .closing .button {
+    display: none !important;
+  }
+
+  body {
+    color: #111;
+    background: #fff;
+    font-size: 10.5pt;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 30px 0;
+  }
+
+  .hero h1 {
+    font-size: 36pt;
+  }
+
+  .hero-brief {
+    box-shadow: none;
+  }
+
+  .section,
+  .band {
+    padding: 34px 0;
+    break-inside: avoid;
+  }
+
+  .section-dark {
+    color: var(--ink);
+    background: #fff;
+  }
+
+  .section-dark .section-heading h2,
+  .section-dark .section-heading > p:last-child,
+  .threshold-value,
+  .threshold-card p,
+  .rule-grid h3,
+  .rule-grid p,
+  .dark-detail summary {
+    color: var(--ink);
+  }
+
+  .section-heading h2 {
+    font-size: 25pt;
+  }
+
+  .section-tinted {
+    background: #f3f3f0;
+  }
+
+  .footer {
+    background: #fff;
+  }
+
+  details > *:not(summary) {
+    display: block;
+  }
+}
+
+.quorum-reference {
+  margin-top: 12px;
+  padding: 22px 23px 18px;
+  color: #f7f3ee;
+  background: #1a1a1a;
+  border: 1px solid #33302c;
+  border-radius: 8px;
+}
+
+.quorum-reference-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 17px;
+}
+
+.quorum-reference-head > div {
+  display: grid;
+}
+
+.quorum-reference-head span {
+  color: #ff8126;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+}
+
+.quorum-reference-head h3 {
+  margin: 3px 0 0;
+  color: #fff;
+  font-size: 18px;
+}
+
+.quorum-reference-head p {
+  max-width: 520px;
+  margin: 0;
+  color: #bcb6af;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.quorum-reference-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.quorum-reference-grid > div {
+  min-width: 0;
+  padding: 14px;
+  background: #262422;
+  border: 1px solid #393631;
+  border-radius: 6px;
+}
+
+.quorum-reference-grid span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #d4cec6;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.quorum-reference-grid svg {
+  color: #ff7a18;
+  font-size: 15px;
+}
+
+.quorum-reference-grid strong {
+  display: block;
+  margin-top: 8px;
+  color: #ff8f35;
+  font: 700 24px/1.2 Georgia, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.quorum-reference-grid small {
+  display: block;
+  margin-top: 4px;
+  color: #8f8982;
+  font-size: 9px;
+}
+
+.quorum-reference-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 13px 0 0;
+  color: #c7c1ba;
+  font-size: 10px;
+}
+
+.quorum-reference-note svg {
+  flex: none;
+  margin-top: 1px;
+  color: #ff8126;
+  font-size: 14px;
+}
+
+.quorum-reference .quorum-reference-note {
+  color: #c7c1ba;
+}
+
+.inventory-panel {
+  margin-top: 12px;
+  padding: 22px 23px 18px;
+  background: #fffaf4;
+  border: 1px solid var(--line);
+  border-top: 4px solid #f25c05;
+  border-radius: 8px;
+}
+
+.inventory-panel .quorum-reference-head span {
+  color: #b74606;
+}
+
+.inventory-panel .quorum-reference-head h3 {
+  color: #181818;
+}
+
+.inventory-panel .quorum-reference-head p {
+  color: #625d56;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.inventory-grid > div {
+  min-width: 0;
+  padding: 13px;
+  background: #fff;
+  border: 1px solid #eadfd3;
+  border-radius: 6px;
+}
+
+.inventory-grid span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #5b554f;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.inventory-grid svg {
+  color: #ef610a;
+  font-size: 15px;
+}
+
+.inventory-grid strong {
+  display: block;
+  margin-top: 7px;
+  color: #1b1b1b;
+  font: 700 23px/1.2 Georgia, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.inventory-grid small {
+  color: #817a72;
+  font-size: 9px;
+}
+
+.inventory-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.inventory-checks span {
+  padding: 6px 10px;
+  color: #706a64;
+  background: #f1ece5;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.inventory-checks span.ok {
+  color: #754000;
+  background: #ffe1bd;
+}
+
+.inventory-checks span.fail {
+  color: #9d2d20;
+  background: #ffe1d8;
+}
+
+.candidate-audit {
+  margin-top: 34px;
+  padding-top: 6px;
+}
+
+.compact-heading {
+  max-width: 820px;
+  margin-bottom: 24px;
+}
+
+.candidate-audit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.candidate-audit-grid article {
+  position: relative;
+  min-height: 210px;
+  padding: 20px 18px;
+  background: #f6f1eb;
+  border: 1px solid var(--line);
+  border-top: 3px solid #f25c05;
+  border-radius: 7px;
+}
+
+.candidate-audit-grid article > span {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+  color: #b5aca3;
+  font: 700 10px Georgia, serif;
+}
+
+.candidate-audit-grid svg {
+  color: #e95705;
+  font-size: 23px;
+}
+
+.candidate-audit-grid h3 {
+  margin: 15px 0 6px;
+  font-size: 14px;
+}
+
+.candidate-audit-grid p {
+  margin: 0;
+  color: #5e5852;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.candidate-request {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 11px;
+  margin-top: 12px;
+  padding: 16px 18px;
+  color: #f5f1ec;
+  background: #1b1b1b;
+  border-radius: 7px;
+}
+
+.candidate-request > svg {
+  margin-top: 2px;
+  color: #ff8126;
+  font-size: 21px;
+}
+
+.candidate-request strong {
+  display: block;
+  color: #ff9a4a;
+  font-size: 12px;
+}
+
+.candidate-request p {
+  margin: 4px 0 0;
+  color: #d0cac3;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.election-doc-kit {
+  margin-top: 24px;
+  padding: 24px 22px 22px;
+  background: #f6f1eb;
+  border: 1px solid var(--line);
+  border-top: 3px solid #f25c05;
+  border-radius: 7px;
+}
+
+.election-doc-kit-head {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.election-doc-kit-head > span {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #c84a00;
+  background: #fff0e3;
+  border: 1px solid #ffd0ad;
+  border-radius: 7px;
+  font-size: 21px;
+}
+
+.election-doc-kit-head .section-kicker {
+  margin: 0 0 4px;
+  color: #b44908;
+}
+
+.election-doc-kit-head h3 {
+  margin: 0;
+  color: #1d1d1d;
+  font-size: 20px;
+}
+
+.election-doc-kit-head p:not(.section-kicker) {
+  max-width: 760px;
+  margin: 6px 0 0;
+  color: #625b54;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.doc-kit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 9px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #e2d9ce;
+  border-radius: 6px;
+}
+
+.doc-kit-legend small {
+  margin-right: 10px;
+  color: #716961;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.doc-kit-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.doc-kit-tag.legal {
+  color: #9a3d00;
+  background: #ffe9d3;
+  border-color: #ffc995;
+}
+
+.doc-kit-tag.verify {
+  color: #315c54;
+  background: #e5f0ec;
+  border-color: #c7ddd5;
+}
+
+.doc-kit-tag.private {
+  color: #6d4a79;
+  background: #f0e7f4;
+  border-color: #ddc9e6;
+}
+
+.doc-kit-group {
+  margin-top: 22px;
+}
+
+.doc-kit-group > h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 9px;
+  color: #222;
+  font-size: 14px;
+}
+
+.doc-kit-group > h4 span {
+  color: #ef5a07;
+  font: 700 11px Georgia, serif;
+}
+
+.doc-kit-rows {
+  border-top: 1px solid #d8cec3;
+}
+
+.doc-kit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.78fr);
+  gap: 18px;
+  padding: 16px 2px;
+  border-bottom: 1px solid #ded5cb;
+}
+
+.doc-kit-row > div {
+  min-width: 0;
+}
+
+.doc-kit-main .doc-kit-tag {
+  margin-bottom: 6px;
+}
+
+.doc-kit-main strong,
+.doc-kit-source span,
+.doc-kit-check span {
+  display: block;
+}
+
+.doc-kit-main strong {
+  color: #292724;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.doc-kit-main p,
+.doc-kit-source p,
+.doc-kit-check p {
+  margin: 5px 0 0;
+  color: #655e57;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.doc-kit-source,
+.doc-kit-check {
+  padding-left: 15px;
+  border-left: 1px solid #ded5cb;
+}
+
+.doc-kit-source span,
+.doc-kit-check span {
+  color: #b54808;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.doc-kit-check span {
+  color: #315c54;
+}
+
+.doc-kit-warning {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 9px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  color: #5c4b37;
+  background: #fff2dc;
+  border-left: 3px solid #e48216;
+  border-radius: 0 6px 6px 0;
+}
+
+.doc-kit-warning svg {
+  margin-top: 2px;
+  color: #c46807;
+  font-size: 18px;
+}
+
+.doc-kit-warning p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+@media (max-width: 760px) {
+  .quorum-reference {
+    padding: 19px 16px 16px;
+  }
+
+  .inventory-panel {
+    padding: 19px 16px 16px;
+  }
+
+  .quorum-reference-head {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .quorum-reference-head p {
+    text-align: left;
+  }
+
+  .quorum-reference-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .inventory-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .candidate-audit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .candidate-audit-grid article {
+    min-height: 0;
+  }
+
+  .election-doc-kit {
+    padding: 19px 15px 17px;
+  }
+
+  .election-doc-kit-head {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .election-doc-kit-head > span {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .election-doc-kit-head h3 {
+    font-size: 17px;
+  }
+
+  .doc-kit-legend {
+    display: block;
+    padding: 11px 12px;
+  }
+
+  .doc-kit-legend .doc-kit-tag {
+    margin: 5px 6px 3px 0;
+  }
+
+  .doc-kit-legend small {
+    display: inline;
+    margin: 0;
+  }
+
+  .doc-kit-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px 0 16px;
+  }
+
+  .doc-kit-source,
+  .doc-kit-check {
+    padding: 10px 0 0;
+    border-top: 1px solid #ded5cb;
+    border-left: 0;
+  }
+
+  .doc-kit-main strong {
+    font-size: 12px;
+  }
+
+  .quorum-reference-grid > div {
+    padding: 12px;
+  }
+
+  .quorum-reference-grid strong {
+    font-size: 20px;
+  }
+
+  .inventory-grid strong {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* 活力橙 × 黑：移动端优先视觉层 */
+:root {
+  --ink: #181818;
+  --ink-soft: #56514b;
+  --paper: #f6f2ec;
+  --paper-strong: #fffaf4;
+  --line: #e4d9cd;
+  --green: #f25c05;
+  --green-deep: #b83c00;
+  --green-pale: #fff0e3;
+  --amber: #ff8a00;
+  --amber-pale: #fff1d7;
+  --navy: #171717;
+  --red: #c43f2c;
+  --red-pale: #fff0eb;
+  --shadow: 0 18px 55px rgba(20, 16, 12, 0.13);
+}
+
+body {
+  background: #f1ede7;
+}
+
+.topbar {
+  color: #fff;
+  background: rgba(20, 20, 20, 0.96);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.brand-mark {
+  color: #161616;
+  background: #ff6a00;
+}
+
+.brand-text small {
+  color: #c9c3bb;
+}
+
+.topbar .button-quiet,
+.topbar .icon-button {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.topbar .button-quiet:hover,
+.topbar .icon-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.toc {
+  background: #1d1c1b;
+  border-right-color: #33302c;
+}
+
+.toc-head,
+.toc-link {
+  color: #c8c2ba;
+}
+
+.toc-link span {
+  color: #837c74;
+}
+
+.toc-link:hover {
+  color: #fff;
+  background: #2a2825;
+}
+
+.toc-link.active {
+  color: #171717;
+  background: #ff6a00;
+  font-weight: 800;
+}
+
+.toc-link.active span {
+  color: #5a2300;
+}
+
+.toc-note {
+  color: #a9a39c;
+  border-top-color: #37332f;
+}
+
+.toc-note strong,
+.toc-note > svg {
+  color: #ff8126;
+}
+
+.button {
+  border-radius: 6px;
+  letter-spacing: 0.01em;
+}
+
+.button-primary {
+  color: #171717;
+  background: #ff6a00;
+  border-color: #ff6a00;
+  box-shadow: 0 7px 18px rgba(242, 92, 5, 0.2);
+}
+
+.button-primary:hover {
+  color: #fff;
+  background: #cc4500;
+  border-color: #cc4500;
+}
+
+.hero {
+  color: #fff;
+  background: #151515;
+}
+
+.eyebrow,
+.section-kicker {
+  color: #f25c05;
+}
+
+.hero-lead {
+  color: #d4cfc8;
+}
+
+.hero-brief {
+  color: var(--ink);
+  background: #fff8ef;
+  border-color: #3b3834;
+}
+
+.brief-head {
+  color: #171717;
+  background: #ff6a00;
+}
+
+.status-pill {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.16);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.hero-brief dt svg {
+  color: #e85a04;
+}
+
+.hero-brief dd strong {
+  color: #b43d00;
+}
+
+.brief-foot {
+  color: #655b52;
+  background: #f0e7dd;
+}
+
+.band-alert {
+  background: #fff1df;
+  border-color: #f3d0aa;
+}
+
+.section {
+  background: #fffaf4;
+}
+
+.section-tinted,
+.section-dashboard {
+  background: #f3ede5;
+}
+
+.section-dark {
+  color: #f7f3ee;
+  background: #181818;
+}
+
+.fact-panel,
+.stage,
+.remedy-path article,
+.contact-card,
+.dashboard-kpis article,
+.quorum-panel,
+.attendance-panel {
+  background: #fffaf4;
+  border-color: var(--line);
+}
+
+.fact-panel,
+.evidence-callout,
+.callout-icon,
+.right-item > svg,
+.principle-row svg,
+.interest-grid svg,
+.stage-head,
+.contact-icon,
+.kpi-label svg,
+.attendance-list svg,
+.phone-link {
+  --green: #f25c05;
+  --green-deep: #bd4300;
+}
+
+.evidence-callout {
+  background: #fff0e9;
+  border-left-color: #e95822;
+}
+
+.callout-icon,
+.evidence-callout .callout-note {
+  color: #b33a15;
+}
+
+.right-item {
+  background: #fffaf4;
+}
+
+.right-item > svg,
+.interest-grid svg,
+.contact-icon,
+.attendance-list svg,
+.kpi-label svg {
+  color: #e95705;
+}
+
+.stage-head,
+.action-column h3 {
+  color: #171717;
+  background: #ff6a00;
+}
+
+.stage:nth-child(2) .stage-head {
+  color: #fff;
+  background: #2a2927;
+}
+
+.stage:nth-child(3) .stage-head,
+.action-column:last-child h3 {
+  color: #171717;
+  background: #ff9a25;
+}
+
+.remedy-path article > span,
+.remedy-path article:nth-child(2) > span {
+  color: #171717;
+  background: #ff7a18;
+}
+
+.remedy-path article:nth-child(3) > span {
+  background: #e34c2f;
+}
+
+.source-list article > span,
+.panel-heading span:first-child,
+.kpi-label,
+.attendance-list span {
+  color: #b84809;
+}
+
+.compare-prompt {
+  background: #fff0d7;
+  border-left-color: #ff7900;
+}
+
+.doc-chips span {
+  background: #f3ebe1;
+  border-color: #e1d4c5;
+}
+
+.dashboard-badge.live {
+  color: #171717;
+  background: #ff8126;
+}
+
+.dashboard-badge.sample {
+  color: #fff;
+  background: #4a4641;
+}
+
+.kpi-value strong {
+  color: #1b1b1b;
+}
+
+.registration-head {
+  color: #fff;
+  background: #1b1b1b;
+}
+
+.registration-head span {
+  color: #ff9b4d;
+}
+
+.registration-intro {
+  background: #fff0e2;
+  border-left-color: #f25c05;
+}
+
+.registration-intro svg,
+.registration-intro strong,
+.registration-room-line strong {
+  color: #b64000;
+}
+
+.registration-actions .button-primary {
+  color: #171717;
+}
+
+.footer {
+  color: #b8b1a9;
+  background: #1b1b1b;
+  border-top-color: #333;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    height: 60px;
+    padding: 0 14px;
+  }
+
+  .hero {
+    min-height: calc(100svh - 60px);
+    padding: 38px 19px 36px;
+    gap: 30px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 11.5vw, 48px);
+    line-height: 1.16;
+  }
+
+  .hero-lead {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+  }
+
+  .hero-brief dl {
+    padding: 4px 15px;
+  }
+
+  .hero-brief dl > div {
+    padding: 13px 0;
+  }
+
+  .brief-head,
+  .brief-foot {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .section {
+    padding: 54px 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+    line-height: 1.24;
+  }
+
+  .section-heading > p:last-child {
+    margin-top: 13px;
+    font-size: 14px;
+  }
+
+  .fact-panel,
+  .right-item,
+  .stage,
+  .remedy-path article,
+  .contact-card,
+  .dashboard-kpis article,
+  .quorum-panel,
+  .attendance-panel {
+    padding: 19px 17px;
+  }
+
+  .evidence-callout {
+    padding: 19px 17px;
+  }
+
+  .registration-dialog {
+    width: calc(100% - 12px);
+    max-height: calc(100svh - 12px);
+    border-radius: 8px;
+  }
+
+  .registration-head {
+    padding: 15px 17px;
+  }
+
+  .registration-head h2 {
+    font-size: 22px;
+  }
+
+  .registration-body {
+    padding: 16px 16px 21px;
+  }
+
+  .registration-intro {
+    margin-bottom: 16px;
+    padding: 11px 12px;
+  }
+
+  .registration-field input,
+  .registration-field select {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .registration-room-line {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .registration-actions .button {
+    width: 100%;
+  }
+
+  .dashboard-kpis {
+    gap: 8px;
+  }
+
+  .kpi-value strong {
+    font-size: 31px;
+  }
+
+  .quorum-copy strong b {
+    font-size: 18px;
+  }
+
+  .button,
+  .phone-link,
+  .check-item,
+  .registration-consent {
+    min-height: 44px;
+  }
+}
+
+@media print {
+  .hero {
+    color: #111;
+    background: #fff;
+  }
+
+  .hero-lead {
+    color: #333;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="返回指南顶部">
+      <span class="brand-mark">和</span>
+      <span class="brand-text"><strong>业主大会参与指南</strong><small>和喜御南台一二期</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="button button-quiet" id="printButton" type="button">
+        <i data-lucide="printer"></i><span>打印 / 存为 PDF</span>
+      </button>
+      <button class="button button-primary" id="openRegistrationTop" type="button">
+        <i data-lucide="house-plus"></i><span>一户一档登记</span>
+      </button>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="打开目录" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <div class="layout">
+    <aside class="toc" id="toc" aria-label="指南目录">
+      <div class="toc-head">
+        <span>阅读目录</span>
+        <button class="icon-button toc-close" id="tocClose" type="button" aria-label="关闭目录"><i data-lucide="x"></i></button>
+      </div>
+      <nav>
+        <a class="toc-link active" href="#top"><span>01</span>开始了解</a>
+        <a class="toc-link" href="#facts"><span>02</span>先核对事实</a>
+        <a class="toc-link" href="#rights"><span>03</span>业主权利</a>
+        <a class="toc-link" href="#process"><span>04</span>完整流程</a>
+        <a class="toc-link" href="#voting"><span>05</span>表决与计票</a>
+        <a class="toc-link" href="#progress"><span>06</span>登记进度预测</a>
+        <a class="toc-link" href="#election"><span>07</span>业委会选举</a>
+        <a class="toc-link" href="#interests"><span>08</span>共同利益</a>
+        <a class="toc-link" href="#remedy"><span>09</span>异议与救济</a>
+        <a class="toc-link" href="#checklist"><span>10</span>参会核对清单</a>
+        <a class="toc-link" href="#sources"><span>11</span>依据与说明</a>
+      </nav>
+      <div class="toc-note">
+        <i data-lucide="shield-check"></i>
+        <div><strong>先核实，再判断</strong><p>本页是业主整理的参考指南，不是筹备组或政府机关官方文件。</p></div>
+      </div>
+    </aside>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">业主版 · 四川现行规则 · 更新于 2026-12-20</p>
+          <h1>看清程序，<br>再作自己的决定。</h1>
+          <p class="hero-lead">从第11号公告出发，把“我有什么权利、会议怎样进行、票怎样计算、发现问题向谁反映”放在同一份指南里。</p>
+          <div class="hero-actions">
+            <a class="button button-primary button-large" href="#facts">开始核对 <i data-lucide="arrow-down"></i></a>
+            <a class="text-link" href="#voting">直接查看计票门槛 <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="hero-brief" aria-label="会议信息摘要">
+          <div class="brief-head"><span>第11号公告摘要</span><span class="status-pill">以原件为准</span></div>
+          <dl>
+            <div><dt><i data-lucide="calendar-days"></i>会议时间</dt><dd>2027年1月10日<br><strong>08:00—11:00</strong></dd></div>
+            <div><dt><i data-lucide="map-pin"></i>投票与唱票</dt><dd>小区内现场书面投票<br><strong>12:00 唱票</strong></dd></div>
+            <div><dt><i data-lucide="list-checks"></i>三项议题</dt><dd>管理规约草案<br>业主大会议事规则草案<br><strong>选举业主委员会成员</strong></dd></div>
+          </dl>
+          <p class="brief-foot"><i data-lucide="info"></i>公告联系人：李黠轲　13890555228</p>
+        </div>
+      </section>
+
+      <section class="band band-alert" aria-label="优先核对事项">
+        <div class="section-inner compact">
+          <div class="alert-title"><i data-lucide="scan-search"></i><div><span>先做三件事</span><h2>不要只看群里怎么说，先看正式文件怎么写。</h2></div></div>
+          <div class="check-strip">
+            <div><b>01</b><span><strong>核对公告原件</strong>看组长身份依据与公告印章</span></div>
+            <div><b>02</b><span><strong>取得公示全文</strong>记录地点、日期、版本与异议回复</span></div>
+            <div><b>03</b><span><strong>确认正式规则</strong>群聊答复不能代替筹备组公告</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="facts">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="section-kicker">01 / FACT CHECK</p>
+            <h2>第11号公告：哪些已写明，哪些还要核实</h2>
+            <p>把公告事实、法律标准和待核实问题分开，才能避免把合理疑问写成已经确定的事实。</p>
+          </div>
+
+          <div class="fact-grid">
+            <article class="fact-panel fact-known">
+              <div class="panel-label"><i data-lucide="file-check-2"></i>现有转录稿已载明</div>
+              <ul class="tick-list">
+                <li>公告落款日期为 <strong>2026年12月11日</strong>，编号为第11号。</li>
+                <li>李黠轲以筹备组组长身份签字，现有转录稿记载落款盖章为长山社区居民委员会。</li>
+                <li>会议采现场发票、书面投票方式；公告称表决票由筹备组现场分发。</li>
+                <li>公告列明六类公示文件及表决票、委托书两份附件。</li>
+              </ul>
+            </article>
+            <article class="fact-panel fact-open">
+              <div class="panel-label"><i data-lucide="search-check"></i>不能只凭转录稿下结论</div>
+              <ul class="question-list">
+                <li>公告原件是否另有水南镇人民政府印章？</li>
+                <li>李黠轲是否为居民委员会依法派出的代表，组长指定程序是否完整？</li>
+                <li>“一二期”与“1.2期”是否确指同一备案物业服务区域？</li>
+                <li>每份文件实际何时、何地公示，最终表决版本是什么？</li>
+                <li>群聊中的延期、分批、线上表决意见，是否已成为正式规则？</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="evidence-callout">
+            <div class="callout-icon"><i data-lucide="stamp"></i></div>
+            <div>
+              <h3>为什么先看签章和组长身份</h3>
+              <p>《四川省物业管理条例》第二十六条规定，筹备组组长由街道办事处、乡镇人民政府或者居民委员会代表担任；筹备组发布的通知或公告，应当加盖街道办事处或者乡镇人民政府印章。</p>
+              <p class="callout-note">如果公告原件确无乡镇人民政府印章，应尽快请求说明、补正并重新公示。这是应在投票前处理的形式风险，不宜等到投票后才首次提出。</p>
+            </div>
+          </div>
+
+          <div class="document-strip">
+            <h3>应向筹备组核对的核心材料</h3>
+            <div class="doc-chips">
+              <span>筹备组成立公告</span><span>第1—10号公告</span><span>业主人数与专有面积</span><span>管理规约草案</span><span>议事规则草案</span><span>选举办法</span><span>表决规则</span><span>候选人名单</span><span>表决票与委托书</span><span>会议记录与公示凭证</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tinted" id="rights">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="section-kicker">02 / OWNER RIGHTS</p>
+            <h2>业主不是旁观者：这六项权利要会用</h2>
+            <p>权利既有实体事项，也有程序保障。提出问题时，说清依据、事实和希望采取的措施。</p>
+          </div>
+          <div class="rights-grid">
+            <article class="right-item"><span class="right-num">01</span><i data-lucide="book-open-check"></i><h3>知情与查阅</h3><p>查阅公告、两规草案、选举办法、表决规则、候选人资料和本户票权核定口径。</p></article>
+            <article class="right-item"><span class="right-num">02</span><i data-lucide="message-square-text"></i><h3>讨论与书面异议</h3><p>对会前公示内容提出意见。筹备组应复核，并把复核结果书面告知提出异议的业主。</p></article>
+            <article class="right-item"><span class="right-num">03</span><i data-lucide="vote"></i><h3>依法参与表决</h3><p>对三项议题分别作出同意、不同意或者弃权的真实意思表示，不受强迫、冒名或者代投。</p></article>
+            <article class="right-item"><span class="right-num">04</span><i data-lucide="user-check"></i><h3>委托与接受委托</h3><p>无法到场可依法书面委托。委托应写明事项、权限和期限，不签空白委托书。</p></article>
+            <article class="right-item"><span class="right-num">05</span><i data-lucide="users-round"></i><h3>选举与被选举</h3><p>符合法定和公示条件的业主，可被推荐、参选，也可对候选人资格和利益冲突提出异议。</p></article>
+            <article class="right-item"><span class="right-num">06</span><i data-lucide="scale"></i><h3>监督与救济</h3><p>监督发票、票箱、计票、公告与备案；发现违法决定或程序问题，依法投诉或寻求司法救济。</p></article>
+          </div>
+          <div class="principle-row">
+            <div><i data-lucide="key-round"></i><strong>投票权来自业主身份</strong><span>未装修、未入住、未加入微信群，本身不导致失权。</span></div>
+            <div><i data-lucide="file-lock-2"></i><strong>监督也要保护信息</strong><span>不公开传播身份证、详细征信、健康资料和已填选票。</span></div>
+            <div><i data-lucide="pen-line"></i><strong>先留痕，再争辩</strong><span>用书面函、收件凭证、现场记录说明事实和诉求。</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="process">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="section-kicker">03 / PROCESS</p>
+            <h2>从筹备组成立到业委会备案</h2>
+            <p>首次业主大会不是只有投票那一天。会前成立与公示、会中表决与监督、会后公告与备案缺一不可。</p>
+          </div>
+
+          <div class="stage-grid">
+            <article class="stage">
+              <div class="stage-head"><span>会前</span><i data-lucide="clipboard-check"></i></div>
+              <ol class="timeline">
+                <li><b>确认启动条件</b><span>符合交付面积、套数或者前期物业合同条件时，应召开首次业主大会。</span></li>
+                <li><b>成立筹备组</b><span>乡镇指导成立；成员为单数，业主代表不少于二分之一；名单公告不少于7日。</span></li>
+                <li><b>履行筹备职责</b><span>确定会议安排，拟定两规、确认面积人数、拟定选举与表决规则、审核候选人。</span></li>
+                <li><b>会前公示并处理异议</b><span>法定筹备事项应在会前15日于显著位置公示；异议应复核并书面回复。</span></li>
+              </ol>
+            </article>
+            <article class="stage">
+              <div class="stage-head"><span>会中</span><i data-lucide="box"></i></div>
+              <ol class="timeline">
+                <li><b>核验与发票</b><span>查看登记、编号、签收与委托核验；不得对未公示议题临时表决。</span></li>
+                <li><b>规范投票</b><span>书面票列明同意、不同意、弃权；同一业主、同一议题、同一期限只行使一次。</span></li>
+                <li><b>封箱与交接</b><span>记录封条编号、交接人员、票箱位置、保管人和影像留存安排。</span></li>
+                <li><b>开箱、统票与监督</b><span>开箱统票时，居民委员会应委派不少于两名代表现场监督。</span></li>
+              </ol>
+            </article>
+            <article class="stage">
+              <div class="stage-head"><span>会后</span><i data-lucide="landmark"></i></div>
+              <ol class="timeline">
+                <li><b>3日内公告结果</b><span>在物业服务区域显著位置公告，公告期不少于30日。</span></li>
+                <li><b>依法备案</b><span>业委会自选举产生之日起30日内向乡镇提交规定材料。</span></li>
+                <li><b>备案后办理手续</b><span>刻制印章；办理社会信用代码，开设业主共有资金账户。</span></li>
+                <li><b>筹备组公示并移交</b><span>业委会依法成立10日内公示筹备经费使用，移交资料后解散。</span></li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="voting">
+        <div class="section-inner">
+          <div class="section-heading inverse">
+            <p class="section-kicker">04 / VOTE &amp; COUNT</p>
+            <h2>双三分之二参与，参与者双过半同意</h2>
+            <p>本次两项规则草案和业主委员会成员选举，适用一般业主共同决定门槛。面积和人数两项必须同时达到。</p>
+          </div>
+
+          <div class="threshold-graphic">
+            <div class="threshold-card">
+              <span class="threshold-label">第一道：参与门槛</span>
+              <div class="threshold-value">≥ 2/3</div>
+              <p><b>参与面积</b>不低于总专有面积的2/3</p>
+              <p><b>参与人数</b>不低于总业主代表的2/3</p>
+            </div>
+            <div class="threshold-arrow"><i data-lucide="arrow-right"></i></div>
+            <div class="threshold-card">
+              <span class="threshold-label">第二道：通过门槛</span>
+              <div class="threshold-value">&gt; 1/2</div>
+              <p><b>同意面积</b>超过参与表决面积的一半</p>
+              <p><b>同意人数</b>超过参与表决人数的一半</p>
+            </div>
+          </div>
+
+          <div class="rule-grid">
+            <article><i data-lucide="file-signature"></i><h3>签收或登录</h3><p>签收书面票，或在正式系统投票期间登录，视为参与表决。</p></article>
+            <article><i data-lucide="circle-minus"></i><h3>签收但未选择</h3><p>未作出意思表示，视为弃权；不得计为同意或不同意。</p></article>
+            <article><i data-lucide="calculator"></i><h3>分别核算</h3><p>三项议题分别计算；只对部分议题投票，只在所投议题中计算。</p></article>
+            <article><i data-lucide="monitor-check"></i><h3>电子与书面</h3><p>可用省级电子投票系统或书面方式；普通群接龙、问卷不等于正式电子票。</p></article>
+          </div>
+
+          <div class="calculator" aria-labelledby="calcTitle">
+            <div class="calc-head">
+              <div><span class="panel-label-dark">互动工具</span><h3 id="calcTitle">法定门槛计算器</h3></div>
+              <p>仅验算法定门槛，不用于采集真实业主信息，也不能代替正式计票。</p>
+            </div>
+            <div class="calc-fields">
+              <label class="calc-group"><span>本议题总基数</span>
+                <span class="input-row"><em>业主总人数</em><input id="totalPeople" type="number" inputmode="numeric" min="0" value="1000"></span>
+                <span class="input-row"><em>专有总面积㎡</em><input id="totalArea" type="number" inputmode="decimal" min="0" value="100000"></span>
+              </label>
+              <label class="calc-group"><span>参与表决</span>
+                <span class="input-row"><em>参与人数</em><input id="joinPeople" type="number" inputmode="numeric" min="0" value="667"></span>
+                <span class="input-row"><em>参与面积㎡</em><input id="joinArea" type="number" inputmode="decimal" min="0" value="66667"></span>
+              </label>
+              <label class="calc-group"><span>同意该议题</span>
+                <span class="input-row"><em>同意人数</em><input id="yesPeople" type="number" inputmode="numeric" min="0" value="334"></span>
+                <span class="input-row"><em>同意面积㎡</em><input id="yesArea" type="number" inputmode="decimal" min="0" value="33334"></span>
+              </label>
+            </div>
+            <div class="calc-results" id="calcResults" aria-live="polite"></div>
+            <p class="calc-warning"><i data-lucide="triangle-alert"></i>默认数字是原指南中的教学示例，不是本小区数据。实际计算应以依法核定并经业主核对的业主清册为准。</p>
+          </div>
+
+          <details class="dark-detail" open>
+            <summary><span>人数和面积到底怎么算？展开核对口径</span><i data-lucide="chevron-down"></i></summary>
+            <div class="detail-body">
+              <div><h4>专有部分面积</h4><p>有登记按不动产登记簿；尚未登记暂按实测面积；尚未实测暂按买卖合同记载。道路、绿地、公共设施等共有部分不计入。</p></div>
+              <div><h4>原则上一专有部分一人</h4><p>同一买受人拥有多个专有部分按一人；建设单位未售部分与已售未交付部分合并按一人。</p></div>
+              <div><h4>共有与特殊业主</h4><p>一个专有部分有多个所有权人的，人数计一人，应推选一人投票；无、限制民事行为能力人由法定监护人或者代理人行使。</p></div>
+              <div><h4>车位、储藏室并非一刀切</h4><p>符合构造独立、利用独立、可登记等条件的车位、摊位等特定空间可能属于专有部分，应依据规划、登记、测绘与合同逐项核对。</p></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section section-dashboard" id="progress">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="section-kicker">05 / PARTICIPATION FORECAST</p>
+            <h2>一户一档登记进度</h2>
+            <p>只展示管理员解密、核验并去标识化后的登记汇总。公开数据不包含姓名、房号、逐户面积或者任何个人登记码。</p>
+          </div>
+
+          <div class="dashboard-status" id="dashboardStatus">
+            <div class="dashboard-status-main">
+              <span class="dashboard-badge" id="dashboardMode">正在读取</span>
+              <div><strong id="dashboardUpdated">正在获取最新汇总数据…</strong><span id="dashboardSource">数据来自公开的脱敏汇总文件</span></div>
+            </div>
+            <button class="dashboard-refresh" id="refreshDashboard" type="button"><i data-lucide="refresh-cw"></i><span>刷新数据</span></button>
+          </div>
+
+          <div class="dashboard-message" id="dashboardError" hidden>
+            <i data-lucide="cloud-off"></i>
+            <div><strong>暂时无法读取看板数据</strong><p id="dashboardErrorText">请稍后刷新。页面不会用示例数字或者旧数据冒充最新登记结果。</p></div>
+          </div>
+          <div class="dashboard-message dashboard-loading" id="dashboardLoading">
+            <i data-lucide="loader-circle"></i><div><strong>正在同步登记汇总</strong><p>读取过程不需要填写者登录，也不会接触姓名、房号、电话等原始个人信息。</p></div>
+          </div>
+
+          <div id="dashboardContent" hidden>
+            <div class="dashboard-kpis">
+              <article><span class="kpi-label"><i data-lucide="user-round-check"></i>已核验登记</span><div class="kpi-value"><strong id="dashVerified">—</strong><small>户</small></div><div class="kpi-track"><span id="dashVerifiedBar"></span></div><p><b id="dashCoverage">—</b> 占应登记业主代表 <span id="dashEligible">—</span> 户</p></article>
+              <article><span class="kpi-label"><i data-lucide="inbox"></i>已导入登记码</span><div class="kpi-value"><strong id="dashSubmitted">—</strong><small>户</small></div><p>其中待核验 <b id="dashPending">—</b> 户</p></article>
+              <article><span class="kpi-label"><i data-lucide="building-2"></i>已覆盖楼栋</span><div class="kpi-value"><strong id="dashBuildings">—</strong><small>栋</small></div><p>已出现登记的期数：<b id="dashPhases">—</b></p></article>
+              <article><span class="kpi-label"><i data-lucide="ruler"></i>已填房产证面积</span><div class="kpi-value"><strong id="dashAreaCount">—</strong><small>户</small></div><p>其中已核验 <b id="dashAreaVerified">—</b> 户</p></article>
+            </div>
+
+            <div class="forecast-grid">
+              <article class="quorum-panel">
+                <div class="panel-heading"><div><span>分期登记情况</span><h3>各期提交与核验数量</h3></div><span class="reference-pill">仅汇总</span></div>
+                <div class="attendance-list" id="phaseBreakdown"></div>
+                <p class="forecast-method"><i data-lucide="shield-check"></i><span>页面只接收管理员核验后的汇总数字。未核验登记不会计为有效登记。</span></p>
+              </article>
+              <article class="attendance-panel">
+                <div class="panel-heading"><div><span>参与人身份</span><h3>已核验登记的身份分布</h3></div></div>
+                <div class="attendance-list" id="capacityBreakdown"></div>
+              </article>
+            </div>
+
+            <div class="quorum-reference">
+              <div class="quorum-reference-head">
+                <div><span>正式清册基数</span><h3>本次表决参与门槛参考</h3></div>
+                <p>由管理员依据正式业主清册录入。以下分母和三分之二门槛应在表决前向业主公开，不能使用登记人数或自报面积代替。</p>
+              </div>
+              <div class="quorum-reference-grid">
+                <div><span><i data-lucide="users-round"></i>总业主代表数</span><strong id="refTotalPeople">—</strong><small>户 / 人</small></div>
+                <div><span><i data-lucide="ruler"></i>专有部分总面积</span><strong id="refTotalArea">—</strong><small>㎡</small></div>
+                <div><span><i data-lucide="user-check"></i>参与人数最低要求</span><strong id="refRequiredPeople">—</strong><small>不少于总数的 2/3</small></div>
+                <div><span><i data-lucide="calculator"></i>参与面积最低要求</span><strong id="refRequiredArea">—</strong><small>不少于总面积的 2/3</small></div>
+              </div>
+              <p class="quorum-reference-note"><i data-lucide="info"></i><span id="quorumReferenceNote">管理员尚未录入正式清册基数。</span></p>
+            </div>
+
+            <div class="inventory-panel">
+              <div class="quorum-reference-head">
+                <div><span>建设单位提供 · 筹备组核对</span><h3>小区基础数据核验</h3></div>
+                <p>物业公司应配合核对交付和经营数据，但楼栋、户数、已售未售及面积应以建设单位资料、规划测绘、网签交付记录和筹备组确认的正式清册为依据。</p>
+              </div>
+              <div class="inventory-grid">
+                <div><span><i data-lucide="building-2"></i>总楼栋数</span><strong id="invBuildings">—</strong><small>栋</small></div>
+                <div><span><i data-lucide="users-round"></i>总户数</span><strong id="invHouseholds">—</strong><small>户</small></div>
+                <div><span><i data-lucide="badge-check"></i>已售户数</span><strong id="invSoldHouseholds">—</strong><small>户</small></div>
+                <div><span><i data-lucide="inbox"></i>未售户数</span><strong id="invUnsoldHouseholds">—</strong><small>户</small></div>
+                <div><span><i data-lucide="ruler"></i>总专有面积</span><strong id="invTotalArea">—</strong><small>㎡</small></div>
+                <div><span><i data-lucide="badge-check"></i>已售对应面积</span><strong id="invSoldArea">—</strong><small>㎡</small></div>
+                <div><span><i data-lucide="inbox"></i>未售对应面积</span><strong id="invUnsoldArea">—</strong><small>㎡</small></div>
+              </div>
+              <div class="inventory-checks">
+                <span id="householdsCheck"><i data-lucide="circle-minus"></i>户数闭合校验：待录入</span>
+                <span id="areaCheck"><i data-lucide="circle-minus"></i>面积闭合校验：待录入</span>
+              </div>
+              <p class="quorum-reference-note"><i data-lucide="info"></i><span id="inventoryNote">正式资料尚未完整录入。已售、未售应为互斥且穷尽的分类；如含安置房、自持房等其他类别，应先按正式分类说明口径，不能强行凑数。</span></p>
+            </div>
+
+            <div class="dashboard-footnotes">
+              <div><i data-lucide="database"></i><p><strong>数据口径</strong><span id="dashAreaNote">自报房产证面积只作家庭登记和核验，不公开逐户面积，也不直接作为法定表决面积。</span></p></div>
+              <div><i data-lucide="shield-check"></i><p><strong>隐私边界</strong><span>公开页面只读取汇总 JSON，不读取管理员私钥、个人登记码、姓名、房号或者逐户面积。</span></p></div>
+              <div><i data-lucide="scale"></i><p><strong>效力边界</strong><span>登记数量用于参会组织与服务，不能替代签到、有效选票或者正式电子投票记录。</span></p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="election">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="section-kicker">06 / ELECTION</p>
+            <h2>选业主委员会：看资格，也看规则</h2>
+            <p>候选人是否“顺眼”只是个人判断。公开、法定的信息，应让业主能够核对。</p>
+          </div>
+          <div class="election-layout">
+            <div class="stat-panel">
+              <div class="big-stat"><strong>5—15</strong><span>人</span><p>业主委员会由五人至十五人的单数组成</p></div>
+              <div class="big-stat"><strong>≤5</strong><span>年 / 届</span><p>每届任期不超过五年，具体由业主大会决定</p></div>
+              <div class="big-stat"><strong>30</strong><span>日</span><p>自选举产生之日起三十日内向乡镇备案</p></div>
+            </div>
+            <div class="qualification">
+              <div class="qual-column yes">
+                <h3><i data-lucide="badge-check"></i>法定积极条件</h3>
+                <ul class="tick-list">
+                  <li>本物业服务区域自然人业主，或者单位业主授权的代表</li>
+                  <li>具有完全民事行为能力</li>
+                  <li>遵纪守法、公正廉洁、热心公益、责任心强，并书面承诺</li>
+                  <li>具备履职的健康条件和相应时间</li>
+                </ul>
+              </div>
+              <div class="qual-column no">
+                <h3><i data-lucide="badge-x"></i>法定不得任职情形</h3>
+                <ul class="cross-list">
+                  <li>被人民法院纳入失信被执行人名单</li>
+                  <li>在物业管理活动中违法受到行政处罚或者被追究刑事责任</li>
+                  <li>本人、配偶以及双方近亲属在本小区物业服务人任职</li>
+                  <li>法律法规或者依法约定的其他不宜任职情形</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="privacy-boundary">
+            <div>
+              <h3><i data-lucide="clipboard-pen-line"></i>适合公开，帮助业主判断</h3>
+              <p>姓名与基本履历、推荐或者自荐来源、书面承诺、法定资格审核结论、是否存在法定不得任职情形、利益冲突申报。</p>
+            </div>
+            <div>
+              <h3><i data-lucide="shield-ban"></i>谨慎收集，不应群内传播</h3>
+              <p>身份证号、完整征信报告、犯罪记录证明原件、银行流水、具体收入、详细健康资料、家庭成员政治身份和已填选票。</p>
+            </div>
+          </div>
+
+          <div class="candidate-audit">
+            <div class="section-heading compact-heading">
+              <p class="section-kicker">候选人知情与核验</p>
+              <h2>名单、资格审核及公示，业主应在投票前看清</h2>
+              <p>“背景调查”不是让业主传播私人征信或病历。筹备组应依法审核候选人资格，业主有权核对名单、审核标准、结论、利益冲突和异议处理。</p>
+            </div>
+            <div class="candidate-audit-grid">
+              <article><span>01</span><i data-lucide="file-search-2"></i><h3>至少提前十五日公示</h3><p>候选人建议名单、选举办法、表决规则等应在首次会议召开十五日前，在物业服务区域显著位置公示。名单变更后应重新公布完整最终版本和变更原因。</p></article>
+              <article><span>02</span><i data-lucide="users-round"></i><h3>候选人怎样产生</h3><p>可由十名以上业主联名推荐，也可由社区（村）党组织、居（村）民委员会根据自荐和推荐产生。应公开推荐期限、方式、产生记录及资格审查结论。</p></article>
+              <article><span>03</span><i data-lucide="badge-check"></i><h3>法定积极条件</h3><p>应为区域内自然人业主或单位业主授权代表；具有完全民事行为能力；遵纪守法、公正廉洁、热心公益、责任心强并书面承诺；具备履职健康条件和相应时间。</p></article>
+              <article><span>04</span><i data-lucide="shield-ban"></i><h3>不得任职情形</h3><p>被纳入失信被执行人名单；在物业管理活动中违法受行政处罚或被追究刑事责任；本人、配偶及双方近亲属在本小区物业服务人任职；法律法规或议事规则约定的其他情形。</p></article>
+              <article><span>05</span><i data-lucide="key-round"></i><h3>利益冲突要说清</h3><p>重点核对候选人与物业服务人、建设单位是否存在可能影响公正履职的任职或利益关系。具体收入、银行流水、家庭财产和成员政治身份一般不属于必须公开的信息。</p></article>
+              <article><span>06</span><i data-lucide="clipboard-pen-line"></i><h3>公开审核结论，不公开原始隐私</h3><p>业主可核对审查标准、材料由谁审核、结论及异议复核。完整征信、犯罪记录证明、病历、证件号码等原始材料只由筹备组依法保存，不进入公开网页或业主群。</p></article>
+              <article><span>07</span><i data-lucide="message-square-text"></i><h3>缴费与任后监督要分开</h3><p>四川条例未把已交全额物业费作为普遍法定准入门槛；但当选成员支付物业费、交存维修资金等情况，业委会应每半年至少公示一次，公示不少于三十日。</p></article>
+              <article><span>08</span><i data-lucide="pen-line"></i><h3>有异议如何提出</h3><p>在公示期内书面向筹备组说明具体候选人、法定情形、已知事实和请求核验事项，要求复核并书面回复；对程序有疑问可向水南镇、社区或住建部门反映，并保留送达证据。</p></article>
+            </div>
+            <div class="candidate-request">
+              <i data-lucide="clipboard-check"></i>
+              <div><strong>业主投票前应取得的正式材料</strong><p>完整最终候选人名单及公示日期、候选人产生方式和推荐记录、资格审核标准与逐项结论、书面履职承诺、利益冲突申报或声明、异议提出与复核记录、最终名单与选票是否一致。</p></div>
+            </div>
+          </div>
+
+          <div class="election-doc-kit">
+            <div class="election-doc-kit-head">
+              <span><i data-lucide="file-search-2"></i></span>
+              <div>
+                <p class="section-kicker">投票前必查清单</p>
+                <h3>谁形成、谁提供、业主查什么</h3>
+                <p>先索取或现场查阅正式原件，再核对日期、印章、版本和公示证据。群内转发的图片、个人口头答复，不能替代筹备组正式文件。</p>
+              </div>
+            </div>
+            <div class="doc-kit-legend" aria-label="清单标记说明">
+              <span class="doc-kit-tag legal">法定公示</span><small>四川条例第二十七条要求在会前十五日于物业服务区域显著位置公示</small>
+              <span class="doc-kit-tag verify">配套核对</span><small>核对真实性、完整性和是否与最终表决文本一致</small>
+              <span class="doc-kit-tag private">仅限授权查阅</span><small>原始个人资料不进入公开网页或业主群</small>
+            </div>
+
+            <section class="doc-kit-group">
+              <h4><span>01</span>组织与会议程序</h4>
+              <div class="doc-kit-rows">
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">配套核对</span><strong>物业服务区域备案和分期、楼栋范围</strong><p>确认“一二期”是否为同一备案服务区域，投票清册是否覆盖全部应参会业主。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>建设单位提供规划、分期和区域基础资料；筹备组核对；街镇、住建部门备案信息用于印证。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>备案名称、四至、分期、楼栋清单是否前后一致。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">公示不少于7日</span><strong>筹备组成立公告、成员名单、分工及组长产生依据</strong><p>筹备组自公告之日起成立，应在六个月内组织召开首次业主大会。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>街道办事处或乡镇人民政府指导成立并公布；社区、建设单位、公安派出所等按职责参加。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>公告日期、成员构成、业主代表比例、分工、组长身份及公告期。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">配套核对</span><strong>第1至第10号公告目录、文本及公示凭证</strong><p>不能只凭公告编号猜测内容，应核对历次文件之间是否衔接、是否有版本变更。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组制作并保存会议决议、公告文本、张贴照片、起止日期和地点记录。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>有无漏号、缺页、事后补造，修改后是否重新公示完整版本。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>首次业主大会会议公告</strong><p>载明会议时间、地点、议题、形式、投票和唱票安排，不得临时增加未公示议题。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组拟制，按条例发布的通知、公告应加盖街道办事处或者乡镇人民政府印章。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>会前是否满十五日、印章是否为街镇印章、现场安排与最终规则是否一致。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="doc-kit-group">
+              <h4><span>02</span>规则与表决文本</h4>
+              <div class="doc-kit-rows">
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>管理规约草案、表决稿及示范文本对照说明</strong><p>决定小区共同事务的基本规则，不能只看标题或最后表决稿。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组起草并公示；住房城乡建设主管部门公布示范文本。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>与示范文本不一致或增减的内容，是否在表决前醒目说明。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>业主大会议事规则草案、表决稿及对照说明</strong><p>涉及业主大会如何开会、表决、授权、罢免和日常监督。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组起草并公示；住房城乡建设主管部门提供示范文本。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>会议门槛、委托规则、信息公开、财务监督和违反规则的处理。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>业主委员会选举办法</strong><p>包括应选人数、候选人数、产生方式、每票限选、当选及出缺递补规则。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组拟定并公示；与上位规定不一致时，应书面说明依据。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>差额或等额依据、同票处理、当选人数不足和候补委员安排。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>首次业主大会会议表决规则</strong><p>说明书面或省级电子投票、身份核验、委托、签收、票箱、计票、延期和争议票处理。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组依法确定并公示；采用省级电子系统的，还应公布系统名称和操作规则。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>是否使用正式电子系统、委托是否书面、延期由谁决定以及票箱如何封存交接。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">配套核对</span><strong>表决票样票、委托书、签到发票及计票表样</strong><p>票面应明确同意、不同意、弃权三项；现场使用文本应与已公示规则一致。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组制作票样和登记表并登记印制数量；居民委员会依指导规则派员监督开箱、统票。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>票样、票箱、封条、发票签收、计票记录和结果公告表是否齐全。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="doc-kit-group">
+              <h4><span>03</span>人数、面积和房屋底数</h4>
+              <div class="doc-kit-rows">
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag private">仅限授权查阅</span><strong>业主清册与分户核定底册</strong><p>包括业主身份、专有部分、面积来源、共有权人、未售和已售未交付等逐户依据。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>建设单位提供业主名册、销售交付、未售未交付及面积基础资料；物业服务人配合交付和实际使用资料；筹备组会同街镇、社区核对确认。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>本人姓名、房号、面积和身份是否准确；公开页面只能展示汇总，不能公开完整清册。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>业主投票权人数、专有部分面积汇总及楼栋数据</strong><p>包括总业主代表数、总专有面积，以及总楼栋、总户数、已售、未售和对应面积。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>建设单位提供基础数据；物业服务人配合核对交付和经营资料；筹备组会同街镇、社区确认后公示汇总口径。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>已售加未售是否等于总数、分栋合计是否闭合、面积按登记、实测还是合同口径。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="doc-kit-group">
+              <h4><span>04</span>候选人产生与资格审核</h4>
+              <div class="doc-kit-rows">
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag legal">法定公示</span><strong>候选人建议名单、产生记录和资格审核结论</strong><p>公开推荐或自荐方式、审核标准、每名候选人的审核结论及拟定名单。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>候选人向筹备组提供审核所需材料；推荐主体提供联名或推荐记录；筹备组审核并提出名单，街镇、社区依法指导监督。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>是否达到法定条件、是否存在法定不得任职情形、审核时间和审核人是否可追溯。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">配套核对</span><strong>候选人书面履职承诺和利益冲突申报</strong><p>重点核对本人、配偶及双方近亲属与物业服务人、建设单位之间可能影响公正履职的关系。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>候选人本人书面提交给筹备组；涉及原始隐私的证明材料由筹备组授权保存，公开页只展示必要的申报结论。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>承诺是否亲笔签署、日期是否真实、公开摘要与原件核对是否一致。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">配套核对</span><strong>最终候选人名单、变更原因及异议复核回复</strong><p>名单、选票和现场公告必须使用同一最终版本，不能投票时临时替换。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组确认最终名单；对业主书面异议组织复核并书面答复；申请人保留送达和回复凭证。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>最终版公示时间是否足够、变更是否重新公布、异议是否逐项回应。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="doc-kit-group">
+              <h4><span>05</span>计票、结果和移交</h4>
+              <div class="doc-kit-rows">
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">投票前核对</span><strong>封箱、监票、计票、结果记录和公告表样</strong><p>明确票箱保管交接、争议票处理、唱票顺序、签字人员和数据保存方式。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组制定票务和计票表样，居民委员会委派不少于两名代表监督开箱、统票；结果由筹备组依法公告。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>参与及同意的人数、面积是否按议题分别计算，反对、弃权、无效票是否单列。</p></div>
+                </div>
+                <div class="doc-kit-row">
+                  <div class="doc-kit-main"><span class="doc-kit-tag verify">投票后核对</span><strong>选举结果公告、备案材料和筹备组移交清单</strong><p>结果应在作出后三日内公告，公告期不少于三十日；业委会自选举产生之日起三十日内备案。</p></div>
+                  <div class="doc-kit-source"><span>形成 / 提供</span><p>筹备组公告结果并公示经费、移交筹备资料后解散；新业委会负责办理备案、印章和资金账户等后续事项。</p></div>
+                  <div class="doc-kit-check"><span>业主核对</span><p>公告是否载明完整票数面积、备案回执、资料和印章是否形成交接记录。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <div class="doc-kit-warning">
+              <i data-lucide="triangle-alert"></i>
+              <p><strong>没有形成或提供怎么办：</strong>先书面向筹备组列明缺项，请其说明并补齐；涉及街镇指导、备案或建设单位基础数据的，可同时向水南镇人民政府、社区和资中县住房城乡建设主管部门反映。不要把建议核对项直接说成法律规定的公示义务，也不要在没有原件时替任何一方下结论。</p>
+            </div>
+          </div>
+
+          <p class="fine-print"><i data-lucide="info"></i>“全额交物业费”不是四川条例第三十三条列明的普遍法定准入条件；但当选成员交纳物业费、交存维修资金等情况，业主委员会应按规定每半年至少公示一次，公示期不少于三十日。</p>
+        </div>
+      </section>
+
+      <section class="section section-tinted" id="interests">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="section-kicker">07 / COMMON INTERESTS</p>
+            <h2>两份草案，写的是未来怎样共同花钱、选物业、作决定</h2>
+            <p>不要只看名称。把条款翻译成与每户有关的问题，再决定是否赞成。</p>
+          </div>
+          <div class="interest-grid">
+            <article><i data-lucide="building-2"></i><h3>物业选聘与履约</h3><p>谁有权提出解聘、续聘、选聘方案？合同、服务标准、收费和交接由谁监督？</p></article>
+            <article><i data-lucide="wallet-cards"></i><h3>钱从哪里来、到哪里去</h3><p>公共收益是否单独列账？共有资金账户、维修资金、工作经费和补贴怎样审批与公开？</p></article>
+            <article><i data-lucide="car-front"></i><h3>停车、装修与共有部分</h3><p>停车收费、公共空间经营、装饰装修和违约责任，是否超越法律法规、是否程序清楚？</p></article>
+            <article><i data-lucide="file-search-2"></i><h3>业委会权限与监督</h3><p>任期、会议、财务、印章、信息公开、利益冲突、罢免、辞职、候补和离任审计是否可操作？</p></article>
+          </div>
+          <div class="compare-prompt">
+            <span><i data-lucide="git-compare-arrows"></i></span>
+            <div><strong>一定要看“与示范文本的对照说明”</strong><p>四川2024年指导规则第十八条要求：草案与主管部门示范文本不一致或者有增减内容的，应在表决前醒目公示并说明。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="remedy">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="section-kicker">08 / REMEDY</p>
+            <h2>发现问题，按时间和对象选择渠道</h2>
+            <p>不同阶段有不同救济方式。先书面提出、固定证据，再根据处理结果决定是否进一步投诉或者诉讼。</p>
+          </div>
+          <div class="remedy-path">
+            <article><span>会前</span><h3>公示异议</h3><p>对筹备组公示的时间地点、草案、票权口径、选举与表决规则、候选人名单提出书面异议。</p><strong>筹备组应复核并书面答复</strong></article>
+            <article><span>会中</span><h3>要求记录并报告</h3><p>遇到冒名、重复发票、票箱失管、强迫委托、篡改选票等重大异常，要求写入记录并当场报告监督人员。</p><strong>不冲突，不抢票，先留证</strong></article>
+            <article><span>会后</span><h3>投诉或者司法救济</h3><p>向水南镇人民政府、县级住建部门书面投诉；认为决定侵害合法权益，可依法请求法院撤销。</p><strong>撤销权一般为知道之日起一年</strong></article>
+          </div>
+          <div class="address-row" aria-label="相关单位联系电话">
+            <article class="contact-card">
+              <span class="contact-icon"><i data-lucide="landmark"></i></span>
+              <div class="contact-body">
+                <strong>水南镇人民政府</strong>
+                <span>筹备指导、异议协调、备案和投诉处理；也可请其协助联系长山社区居民委员会。</span>
+                <a class="phone-link" href="tel:08325603110">0832-5603110</a>
+                <small>资中县人民政府公开信息所列联系电话</small>
+              </div>
+            </article>
+            <article class="contact-card">
+              <span class="contact-icon"><i data-lucide="building"></i></span>
+              <div class="contact-body">
+                <strong>资中县住房和城乡建设局</strong>
+                <span>物业管理指导监督、投诉处理。可请办公室转住房保障与房地产监管股。</span>
+                <a class="phone-link" href="tel:08325522365">0832-5522365</a>
+                <small>办公室　法定工作日 8:30—12:00、14:30—18:00</small>
+              </div>
+            </article>
+            <article class="contact-card">
+              <span class="contact-icon"><i data-lucide="phone-call"></i></span>
+              <div class="contact-body">
+                <strong>资中县住房和城乡建设局值班电话</strong>
+                <span>非工作时间或者办公室暂未接通时，可先说明事项并询问值班转办方式。</span>
+                <a class="phone-link" href="tel:08325525169">0832-5525169</a>
+                <small>资中县人民政府 2026-02-11 机构信息页</small>
+              </div>
+            </article>
+            <article class="contact-card">
+              <span class="contact-icon"><i data-lucide="headset"></i></span>
+              <div class="contact-body">
+                <strong>政务服务便民热线</strong>
+                <span>咨询、投诉或者不知道应找哪个部门时使用。反映时说明小区、事项和已联系部门，并记录工单号。</span>
+                <a class="phone-link" href="tel:12345">12345</a>
+                <small>政务服务综合渠道，不代替书面证据和法定程序</small>
+              </div>
+            </article>
+            <article class="contact-card">
+              <span class="contact-icon"><i data-lucide="messages-square"></i></span>
+              <div class="contact-body">
+                <strong>公共法律服务热线</strong>
+                <span>需要咨询异议、委托、证据保存或者诉讼途径时，可先问清法律依据和办理流程。</span>
+                <a class="phone-link" href="tel:12348">12348</a>
+                <small>法律咨询渠道，不是业主大会投诉受理平台</small>
+              </div>
+            </article>
+            <article class="contact-card">
+              <span class="contact-icon"><i data-lucide="gavel"></i></span>
+              <div class="contact-body">
+                <strong>人民法院诉讼服务热线</strong>
+                <span>咨询有管辖权法院、起诉材料和期限。认为决定侵害权益的，撤销权一般为知道之日起一年。</span>
+                <a class="phone-link" href="tel:12368">12368</a>
+                <small>诉讼服务渠道，提前整理公告、决定、送达和损失证据</small>
+              </div>
+            </article>
+          </div>
+          <div class="contact-extra">
+            <div><i data-lucide="contact-round"></i><p><strong>公告所列会议联系人</strong><a href="tel:13890555228">李黠轲　13890555228</a><span>用于公告事项联系。提出正式异议或者要求复核时，仍应提交书面材料并保留送达凭证。</span></p></div>
+            <div><i data-lucide="info"></i><p><strong>号码使用提示</strong><span>以上号码核对至2026年12月20日。未检索到长山社区居民委员会经官网公开核实的独立电话，故不列未经核实的号码。机关号码可能调整，拨打前可通过12345再次确认。</span></p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tinted" id="checklist">
+        <div class="section-inner">
+          <div class="section-heading split-heading">
+            <div><p class="section-kicker">09 / ACTION LIST</p><h2>我的参会核对清单</h2><p>勾选状态只保存在当前浏览器，不会上传。</p></div>
+            <div class="check-progress" aria-live="polite"><strong id="checkCount">0 / 12</strong><span>已完成</span></div>
+          </div>
+          <div class="action-grid">
+            <div class="action-column">
+              <h3><span>投票前</span></h3>
+              <label class="check-item"><input type="checkbox" data-check="notice"><span><b>保存公告原件与现场公示照片</b><small>记录张贴地点、日期、版本及文件是否完整。</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check="seal"><span><b>核对筹备组成立、组长身份与印章</b><small>发现缺漏，尽早书面请求说明补正。</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check="roll"><span><b>核对本户面积、人数及共有投票代表</b><small>未入住不当然失权；共有权人应推举代表。</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check="docs"><span><b>阅读两规、选举办法和表决规则</b><small>重点核对法定门槛、授权、财务、公开和罢免。</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check="candidates"><span><b>核对候选人产生和资格信息</b><small>只传播经核实且与履职必要相关的信息。</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check="proxy"><span><b>需要委托的，准备正式书面委托</b><small>写明权限期限，不签空白委托并保留副本。</small></span></label>
+            </div>
+            <div class="action-column">
+              <h3><span>投票日与会后</span></h3>
+              <label class="check-item"><input type="checkbox" data-check="attend"><span><b>按正式公告携带证件到场</b><small>先核对公告是否另发布延期、地点或者方式变更。</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check="ballot"><span><b>核对票面、议题和签收记录</b><small>按本人真实意愿填写，不公开传播已填选票。</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check="box"><span><b>关注票箱封存、交接与开箱统票</b><small>法定开箱统票应有不少于两名居委代表监督。</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check="result"><span><b>保存结果公告并复算各项门槛</b><small>核对参与、同意、不同意、弃权、无效票及当选名单。</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check="filing"><span><b>关注业委会备案和筹备资料移交</b><small>备案后办理印章、信用代码和共有资金账户。</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check="evidence"><span><b>有异议时保存证据并书面反映</b><small>注明事实、依据、诉求、答复期限并保留送达凭证。</small></span></label>
+            </div>
+          </div>
+          <div class="check-foot"><button class="button button-quiet" id="resetChecks" type="button"><i data-lucide="rotate-ccw"></i>清空本机勾选</button><p><i data-lucide="lightbulb"></i>清单是辅助阅读工具，不构成对本次筹备程序已经合法的确认。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="sources">
+        <div class="section-inner narrow">
+          <div class="section-heading">
+            <p class="section-kicker">10 / SOURCES</p>
+            <h2>依据、效力状态与使用边界</h2>
+          </div>
+          <div class="source-list">
+            <article><span>法律</span><div><h3>《中华人民共和国民法典》</h3><p>第二百七十七条至第二百八十条。重点：业主共同决定的范围、参与和通过门槛、撤销权。</p></div></article>
+            <article><span>地方性法规</span><div><h3>《四川省物业管理条例》</h3><p>2021年9月29日修订，2022年5月1日施行，现行有效。重点：第七条，第二十四至三十五条，第三十七至四十七条。</p></div></article>
+            <article><span>规范性文件</span><div><h3>《四川省业主大会和业主委员会指导规则》</h3><p>川建行规〔2024〕5号，2024年6月1日施行，有效期五年，现行有效。</p><a href="https://jst.sc.gov.cn/scjst/gfxwj/2024/5/28/68a6783d849d4e1ebd1d41501a86d3e2.shtml" target="_blank" rel="noreferrer">四川省住房和城乡建设厅原文 <i data-lucide="external-link"></i></a></div></article>
+            <article><span>司法解释</span><div><h3>最高人民法院建筑物区分所有权纠纷司法解释</h3><p>2020年12月29日修正，2021年1月1日施行，现行有效。重点：业主、专有部分、面积人数计算与撤销期限。</p><a href="https://flk.npc.gov.cn/detail?bbbs=ff808181799df6140179b092ef2d2af9" target="_blank" rel="noreferrer">国家法律法规数据库 <i data-lucide="external-link"></i></a></div></article>
+            <article><span>联系电话来源</span><div><h3>资中县人民政府公开信息</h3><p>县住建局机构信息页于2026年2月11日更新，列明办公室电话、值班电话和办公时间；水南镇人民政府电话号码由县政府公开的年度报告及政务搜索索引核对。机关号码可能调整。</p><a href="https://www.zizhong.gov.cn/zzx/xjbm/202302/b6aaba01146a499a820b47cef2b44af9.shtml" target="_blank" rel="noreferrer">资中县住房和城乡建设局机构信息 <i data-lucide="external-link"></i></a><a href="https://www.zizhong.gov.cn/zzx/xzjd1/202101/80c19f1ca7ae4052829279709cb95b31.shtml" target="_blank" rel="noreferrer">水南镇人民政府公开信息 <i data-lucide="external-link"></i></a></div></article>
+          </div>
+          <div class="disclaimer">
+            <i data-lucide="shield-alert"></i>
+            <div><h3>请保留这条边界</h3><p>本页由业主根据现有转录材料整理，不是筹备组、社区居民委员会、水南镇人民政府或者住房城乡建设主管部门的官方文件。取得盖章公告、完整公示材料和正式表决规则后，应以原件和有权机关答复为准。</p></div>
+          </div>
+          <div class="closing">
+            <p>还有疑问，或者愿意提供参会需求？</p>
+            <button class="button button-primary button-large" id="openRegistrationBottom" type="button">填写一户一档登记 <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>和喜御南台一二期 · 业主大会参与指南</span>
+    <span>审阅基准日 2026-12-20 · 非官方文件</span>
+  </footer>
+
+  <dialog class="registration-dialog" id="registrationDialog" aria-labelledby="registrationTitle">
+    <div class="registration-shell">
+      <div class="registration-head">
+        <div><span>一户一档 · 加密登记</span><h2 id="registrationTitle">参会业主代表登记</h2></div>
+        <button class="icon-button" id="closeRegistration" type="button" aria-label="关闭登记窗口"><i data-lucide="x"></i></button>
+      </div>
+      <div class="registration-body">
+        <div class="registration-intro">
+          <i data-lucide="shield-check"></i>
+          <p><strong>资料将直接提交到本社区自托管的登记服务。</strong>只有指定管理员登录后才能核验，其他业主看不到您的姓名、房号、面积或登记回执。</p>
+        </div>
+        <form id="householdRegistrationForm" novalidate>
+          <div class="registration-grid">
+            <label class="registration-field"><span>所在期数</span><select id="regPhase" required><option value="">请选择</option></select></label>
+            <label class="registration-field"><span>栋数</span><select id="regBuilding" required><option value="">请选择楼栋</option></select></label>
+            <label class="registration-field"><span>楼层</span><select id="regFloor" required><option value="">请选择楼层</option></select></label>
+            <label class="registration-field"><span>房号尾号</span><select id="regSuffix" required><option value="">请选择房号</option></select></label>
+          </div>
+          <div class="registration-room-line">
+            <span>标准化房号</span><strong id="regRoomPreview">请先选择栋数、楼层和房号</strong>
+            <input id="regRoomNumber" type="hidden"><input id="regRoomDisplay" type="hidden">
+          </div>
+          <div class="registration-grid registration-grid-two">
+            <label class="registration-field"><span>不动产权证或房产证载明面积</span><div class="registration-unit"><input id="regArea" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="例如：98.65" required><em>㎡</em></div><small>只填写证书“建筑面积”栏，不上传证件。</small></label>
+            <label class="registration-field"><span>参与本次选举的业主代表姓名</span><input id="regParticipantName" type="text" maxlength="30" autocomplete="name" placeholder="请填写真实姓名" required><small>须为业主本人、共有权人推选代表、单位授权代表或依法受托人。</small></label>
+          </div>
+          <label class="registration-field registration-capacity"><span>参与人身份</span><select id="regCapacity" required><option value="">请选择身份</option><option value="业主本人">业主本人</option><option value="共有权人推选代表">共有权人推选代表</option><option value="单位业主授权代表">单位业主授权代表</option><option value="业主书面委托代理人">业主书面委托代理人</option></select></label>
+          <label class="registration-consent"><input id="regConsent" type="checkbox" required><span>我确认以上信息真实，同意提交给管理员用于本次业主大会参会登记与核验；同一户首次成功提交后不能重复登记。</span></label>
+          <p class="registration-error" id="registrationError" role="alert" hidden></p>
+          <div class="registration-actions"><button class="button button-primary button-large" id="generateRegistrationCode" type="submit"><i data-lucide="send"></i>确认提交登记</button></div>
+        </form>
+        <div class="registration-result" id="registrationResult" hidden>
+          <div class="registration-success"><i data-lucide="circle-check-big"></i><div><strong>登记已提交，等待管理员核验</strong><p>同一户已经锁定，不能再次提交。如需更正，请联系管理员删除原记录后重新登记。</p></div></div>
+          <label class="registration-field"><span>登记回执编号</span><textarea id="registrationCodeOutput" readonly rows="2"></textarea></label>
+          <div class="registration-result-actions"><button class="button button-primary" id="copyRegistrationCode" type="button"><i data-lucide="copy"></i>复制回执编号</button><button class="button button-quiet" id="generateAnotherRegistration" type="button"><i data-lucide="plus"></i>登记下一户</button></div>
+          <p class="registration-code-note"><i data-lucide="info"></i>回执编号仅用于管理员核对，不代表已经通过核验，也不能用于查询其他登记。</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+(function(){"use strict";const icons={"ArrowDown":[["path",{"d":"M12 5v14"}],["path",{"d":"m19 12-7 7-7-7"}]],"ArrowRight":[["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]],"BadgeCheck":[["path",{"d":"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"}],["path",{"d":"m9 12 2 2 4-4"}]],"BadgeX":[["path",{"d":"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"}],["line",{"x1":"15","x2":"9","y1":"9","y2":"15"}],["line",{"x1":"9","x2":"15","y1":"9","y2":"15"}]],"BookOpenCheck":[["path",{"d":"M12 21V7"}],["path",{"d":"m16 12 2 2 4-4"}],["path",{"d":"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"}]],"Box":[["path",{"d":"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"}],["path",{"d":"m3.3 7 8.7 5 8.7-5"}],["path",{"d":"M12 22V12"}]],"Building":[["rect",{"width":"16","height":"20","x":"4","y":"2","rx":"2","ry":"2"}],["path",{"d":"M9 22v-4h6v4"}],["path",{"d":"M8 6h.01"}],["path",{"d":"M16 6h.01"}],["path",{"d":"M12 6h.01"}],["path",{"d":"M12 10h.01"}],["path",{"d":"M12 14h.01"}],["path",{"d":"M16 10h.01"}],["path",{"d":"M16 14h.01"}],["path",{"d":"M8 10h.01"}],["path",{"d":"M8 14h.01"}]],"Building2":[["path",{"d":"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"}],["path",{"d":"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"}],["path",{"d":"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"}],["path",{"d":"M10 6h4"}],["path",{"d":"M10 10h4"}],["path",{"d":"M10 14h4"}],["path",{"d":"M10 18h4"}]],"Calculator":[["rect",{"width":"16","height":"20","x":"4","y":"2","rx":"2"}],["line",{"x1":"8","x2":"16","y1":"6","y2":"6"}],["line",{"x1":"16","x2":"16","y1":"14","y2":"18"}],["path",{"d":"M16 10h.01"}],["path",{"d":"M12 10h.01"}],["path",{"d":"M8 10h.01"}],["path",{"d":"M12 14h.01"}],["path",{"d":"M8 14h.01"}],["path",{"d":"M12 18h.01"}],["path",{"d":"M8 18h.01"}]],"CalendarDays":[["path",{"d":"M8 2v4"}],["path",{"d":"M16 2v4"}],["rect",{"width":"18","height":"18","x":"3","y":"4","rx":"2"}],["path",{"d":"M3 10h18"}],["path",{"d":"M8 14h.01"}],["path",{"d":"M12 14h.01"}],["path",{"d":"M16 14h.01"}],["path",{"d":"M8 18h.01"}],["path",{"d":"M12 18h.01"}],["path",{"d":"M16 18h.01"}]],"CarFront":[["path",{"d":"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"}],["path",{"d":"M7 14h.01"}],["path",{"d":"M17 14h.01"}],["rect",{"width":"18","height":"8","x":"3","y":"10","rx":"2"}],["path",{"d":"M5 18v2"}],["path",{"d":"M19 18v2"}]],"ChevronDown":[["path",{"d":"m6 9 6 6 6-6"}]],"CircleCheckBig":[["path",{"d":"M21.801 10A10 10 0 1 1 17 3.335"}],["path",{"d":"m9 11 3 3L22 4"}]],"CircleMinus":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M8 12h8"}]],"ClipboardCheck":[["rect",{"width":"8","height":"4","x":"8","y":"2","rx":"1","ry":"1"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"}],["path",{"d":"m9 14 2 2 4-4"}]],"ClipboardPenLine":[["rect",{"width":"8","height":"4","x":"8","y":"2","rx":"1"}],["path",{"d":"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.5"}],["path",{"d":"M16 4h2a2 2 0 0 1 1.73 1"}],["path",{"d":"M8 18h1"}],["path",{"d":"M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"}]],"CloudOff":[["path",{"d":"m2 2 20 20"}],["path",{"d":"M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"}],["path",{"d":"M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"}]],"ContactRound":[["path",{"d":"M16 2v2"}],["path",{"d":"M17.915 22a6 6 0 0 0-12 0"}],["path",{"d":"M8 2v2"}],["circle",{"cx":"12","cy":"12","r":"4"}],["rect",{"x":"3","y":"4","width":"18","height":"18","rx":"2"}]],"Copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"Database":[["ellipse",{"cx":"12","cy":"5","rx":"9","ry":"3"}],["path",{"d":"M3 5V19A9 3 0 0 0 21 19V5"}],["path",{"d":"M3 12A9 3 0 0 0 21 12"}]],"ExternalLink":[["path",{"d":"M15 3h6v6"}],["path",{"d":"M10 14 21 3"}],["path",{"d":"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"}]],"FileCheck2":[["path",{"d":"M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"}],["path",{"d":"M14 2v4a2 2 0 0 0 2 2h4"}],["path",{"d":"m3 15 2 2 4-4"}]],"FileLock2":[["path",{"d":"M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v1"}],["path",{"d":"M14 2v4a2 2 0 0 0 2 2h4"}],["rect",{"width":"8","height":"5","x":"2","y":"13","rx":"1"}],["path",{"d":"M8 13v-2a2 2 0 1 0-4 0v2"}]],"FileSearch2":[["path",{"d":"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"}],["path",{"d":"M14 2v4a2 2 0 0 0 2 2h4"}],["circle",{"cx":"11.5","cy":"14.5","r":"2.5"}],["path",{"d":"M13.3 16.3 15 18"}]],"FileSignature":[["path",{"d":"m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"}],["path",{"d":"M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"}],["path",{"d":"M8 18h1"}]],"Gavel":[["path",{"d":"m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"}],["path",{"d":"m16 16 6-6"}],["path",{"d":"m8 8 6-6"}],["path",{"d":"m9 7 8 8"}],["path",{"d":"m21 11-8-8"}]],"GitCompareArrows":[["circle",{"cx":"5","cy":"6","r":"3"}],["path",{"d":"M12 6h5a2 2 0 0 1 2 2v7"}],["path",{"d":"m15 9-3-3 3-3"}],["circle",{"cx":"19","cy":"18","r":"3"}],["path",{"d":"M12 18H7a2 2 0 0 1-2-2V9"}],["path",{"d":"m9 15 3 3-3 3"}]],"Headset":[["path",{"d":"M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"}],["path",{"d":"M21 16v2a4 4 0 0 1-4 4h-5"}]],"HousePlus":[["path",{"d":"M13.22 2.416a2 2 0 0 0-2.511.057l-7 5.999A2 2 0 0 0 3 10v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7.354"}],["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M15 6h6"}],["path",{"d":"M18 3v6"}]],"Inbox":[["polyline",{"points":"22 12 16 12 14 15 10 15 8 12 2 12"}],["path",{"d":"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"}]],"Info":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M12 16v-4"}],["path",{"d":"M12 8h.01"}]],"KeyRound":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"Landmark":[["line",{"x1":"3","x2":"21","y1":"22","y2":"22"}],["line",{"x1":"6","x2":"6","y1":"18","y2":"11"}],["line",{"x1":"10","x2":"10","y1":"18","y2":"11"}],["line",{"x1":"14","x2":"14","y1":"18","y2":"11"}],["line",{"x1":"18","x2":"18","y1":"18","y2":"11"}],["polygon",{"points":"12 2 20 7 4 7"}]],"Lightbulb":[["path",{"d":"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"}],["path",{"d":"M9 18h6"}],["path",{"d":"M10 22h4"}]],"ListChecks":[["path",{"d":"m3 17 2 2 4-4"}],["path",{"d":"m3 7 2 2 4-4"}],["path",{"d":"M13 6h8"}],["path",{"d":"M13 12h8"}],["path",{"d":"M13 18h8"}]],"LoaderCircle":[["path",{"d":"M21 12a9 9 0 1 1-6.219-8.56"}]],"MapPin":[["path",{"d":"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"}],["circle",{"cx":"12","cy":"10","r":"3"}]],"Menu":[["line",{"x1":"4","x2":"20","y1":"12","y2":"12"}],["line",{"x1":"4","x2":"20","y1":"6","y2":"6"}],["line",{"x1":"4","x2":"20","y1":"18","y2":"18"}]],"MessageSquareText":[["path",{"d":"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"}],["path",{"d":"M13 8H7"}],["path",{"d":"M17 12H7"}]],"MessagesSquare":[["path",{"d":"M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"}],["path",{"d":"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"}]],"MonitorCheck":[["path",{"d":"m9 10 2 2 4-4"}],["rect",{"width":"20","height":"14","x":"2","y":"3","rx":"2"}],["path",{"d":"M12 17v4"}],["path",{"d":"M8 21h8"}]],"PenLine":[["path",{"d":"M12 20h9"}],["path",{"d":"M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"}]],"PhoneCall":[["path",{"d":"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"}],["path",{"d":"M14.05 2a9 9 0 0 1 8 7.94"}],["path",{"d":"M14.05 6A5 5 0 0 1 18 10"}]],"Plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"Printer":[["path",{"d":"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"}],["path",{"d":"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"}],["rect",{"x":"6","y":"14","width":"12","height":"8","rx":"1"}]],"RefreshCw":[["path",{"d":"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}],["path",{"d":"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"}],["path",{"d":"M8 16H3v5"}]],"RotateCcw":[["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{"d":"M3 3v5h5"}]],"Ruler":[["path",{"d":"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"}],["path",{"d":"m14.5 12.5 2-2"}],["path",{"d":"m11.5 9.5 2-2"}],["path",{"d":"m8.5 6.5 2-2"}],["path",{"d":"m17.5 15.5 2-2"}]],"Scale":[["path",{"d":"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"}],["path",{"d":"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"}],["path",{"d":"M7 21h10"}],["path",{"d":"M12 3v18"}],["path",{"d":"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"}]],"ScanSearch":[["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}],["circle",{"cx":"12","cy":"12","r":"3"}],["path",{"d":"m16 16-1.9-1.9"}]],"SearchCheck":[["path",{"d":"m8 11 2 2 4-4"}],["circle",{"cx":"11","cy":"11","r":"8"}],["path",{"d":"m21 21-4.3-4.3"}]],"Send":[["path",{"d":"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"}],["path",{"d":"m21.854 2.147-10.94 10.939"}]],"ShieldAlert":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"M12 8v4"}],["path",{"d":"M12 16h.01"}]],"ShieldBan":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m4.243 5.21 14.39 12.472"}]],"ShieldCheck":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m9 12 2 2 4-4"}]],"Stamp":[["path",{"d":"M5 22h14"}],["path",{"d":"M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"}],["path",{"d":"M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13"}]],"TriangleAlert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"UserCheck":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["polyline",{"points":"16 11 18 13 22 9"}]],"UserRoundCheck":[["path",{"d":"M2 21a8 8 0 0 1 13.292-6"}],["circle",{"cx":"10","cy":"8","r":"5"}],["path",{"d":"m16 19 2 2 4-4"}]],"UsersRound":[["path",{"d":"M18 21a8 8 0 0 0-16 0"}],["circle",{"cx":"10","cy":"8","r":"5"}],["path",{"d":"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"}]],"Vote":[["path",{"d":"m9 12 2 2 4-4"}],["path",{"d":"M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"}],["path",{"d":"M22 19H2"}]],"WalletCards":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2"}],["path",{"d":"M3 11h3c.8 0 1.6.3 2.1.9l1.1.9c1.6 1.6 4.1 1.6 5.7 0l1.1-.9c.5-.5 1.3-.9 2.1-.9H21"}]],"X":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]};const ns="http://www.w3.org/2000/svg";function el(n){const node=document.createElementNS(ns,n[0]);Object.entries(n[1]||{}).forEach(([k,v])=>node.setAttribute(k,String(v)));(n[2]||[]).forEach(c=>node.appendChild(el(c)));return node}function pascal(s){return s.split("-").map(x=>x?x[0].toUpperCase()+x.slice(1):"").join("")}function createIcons(options){const chosen=(options&&options.icons)||icons;document.querySelectorAll("i[data-lucide]").forEach(old=>{const name=old.getAttribute("data-lucide");const nodeData=chosen[pascal(name)]||icons[pascal(name)];if(!nodeData)return;const svg=el(["svg",{"xmlns":ns,"width":24,"height":24,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":1.9,"stroke-linecap":"round","stroke-linejoin":"round"},nodeData]);const classes=["lucide","lucide-"+name,...(old.getAttribute("class")||"").split(/\s+/).filter(Boolean)];svg.setAttribute("class",classes.join(" "));[...old.attributes].forEach(a=>{if(a.name!=="data-lucide"&&a.name!=="class")svg.setAttribute(a.name,a.value)});old.replaceWith(svg)})}window.lucide={icons,createIcons}})();
+
+;
+(function () {
+  "use strict";
+  const dialog = document.getElementById("registrationDialog");
+  if (!dialog) return;
+  const $ = (id) => document.getElementById(id);
+  const form = $("householdRegistrationForm");
+  const result = $("registrationResult");
+  const errorBox = $("registrationError");
+  const phase = $("regPhase");
+  const building = $("regBuilding");
+  const floor = $("regFloor");
+  const suffix = $("regSuffix");
+  const roomPreview = $("regRoomPreview");
+  const roomNumber = $("regRoomNumber");
+  const roomDisplay = $("regRoomDisplay");
+  const digits = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+
+  function chineseNumber(value) {
+    if (value <= 9) return digits[value];
+    if (value === 10) return "十";
+    if (value < 20) return "十" + digits[value - 10];
+    const tens = Math.floor(value / 10);
+    const ones = value % 10;
+    return (tens === 1 ? "" : digits[tens]) + "十" + (ones ? digits[ones] : "");
+  }
+
+  function addOptions(select, items, label) {
+    items.forEach((item) => {
+      const option = document.createElement("option");
+      option.value = String(item.value);
+      option.textContent = label(item);
+      select.appendChild(option);
+    });
+  }
+
+  addOptions(phase, [{ value: "一期", label: "一期" }, { value: "二期", label: "二期" }], (item) => item.label);
+  addOptions(building, Array.from({ length: 50 }, (_, i) => ({ value: i + 1 })), (item) => chineseNumber(item.value) + "栋");
+  addOptions(floor, Array.from({ length: 20 }, (_, i) => ({ value: i + 1 })), (item) => item.value + "层");
+  addOptions(suffix, Array.from({ length: 8 }, (_, i) => ({ value: String(i + 1).padStart(2, "0") })), (item) => item.value + "室");
+
+  function updateRoom() {
+    if (!building.value || !floor.value || !suffix.value) {
+      roomNumber.value = "";
+      roomDisplay.value = "";
+      roomPreview.textContent = "请先选择栋数、楼层和房号";
+      return;
+    }
+    roomNumber.value = floor.value + suffix.value;
+    roomDisplay.value = roomNumber.value + "室";
+    roomPreview.textContent = building.options[building.selectedIndex].textContent + " · " + roomDisplay.value;
+  }
+  [building, floor, suffix].forEach((select) => select.addEventListener("change", updateRoom));
+
+  function openDialog() {
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    document.body.style.overflow = "hidden";
+  }
+  function closeDialog() {
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+    document.body.style.overflow = "";
+  }
+  $("openRegistrationTop").addEventListener("click", openDialog);
+  $("openRegistrationBottom").addEventListener("click", openDialog);
+  $("closeRegistration").addEventListener("click", closeDialog);
+  dialog.addEventListener("cancel", () => { document.body.style.overflow = ""; });
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) closeDialog(); });
+
+  function showError(message) {
+    errorBox.textContent = message;
+    errorBox.hidden = !message;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    showError("");
+    const controls = Array.from(form.querySelectorAll("input, select"));
+    const invalid = controls.find((control) => !control.checkValidity());
+    if (invalid) {
+      invalid.reportValidity();
+      return;
+    }
+    const button = $("generateRegistrationCode");
+    button.disabled = true;
+    try {
+      const payload = {
+        phase: phase.value,
+        building: Number(building.value),
+        floor: Number(floor.value),
+        roomSuffix: suffix.value,
+        certificateArea: Number($("regArea").value),
+        participantName: $("regParticipantName").value.trim(),
+        participantCapacity: $("regCapacity").value,
+      };
+      const apiBaseUrl = window.OWNER_DASHBOARD_CONFIG && window.OWNER_DASHBOARD_CONFIG.apiBaseUrl || "";
+      const response = await fetch(apiBaseUrl + "/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        credentials: "omit",
+        cache: "no-store",
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (response.status === 409) throw new Error("该户已经登记，不能重复提交。如需更正，请联系管理员。");
+        throw new Error(data.message || "登记暂时无法提交，请稍后重试");
+      }
+      $("registrationCodeOutput").value = data.receipt || "";
+      form.hidden = true;
+      result.hidden = false;
+    } catch (error) {
+      showError("提交失败：" + error.message);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("copyRegistrationCode").addEventListener("click", async () => {
+    const output = $("registrationCodeOutput");
+    try {
+      await navigator.clipboard.writeText(output.value);
+    } catch (_) {
+      output.focus();
+      output.select();
+      document.execCommand("copy");
+    }
+  });
+
+  $("generateAnotherRegistration").addEventListener("click", () => {
+    form.reset();
+    updateRoom();
+    showError("");
+    result.hidden = true;
+    form.hidden = false;
+  });
+})();
+
+;
+(function () {
+  "use strict";
+
+  /*
+   * 公开看板设置。
+   *
+   * 当前已连接公开仓库 liuchenyu26131/dcwenjuan 的脱敏汇总 JSON。
+   * 仓库文件目前为 sample；正式同步后把 dataMode 改为 live 并更新统计数字。
+   *
+   * 读取策略参考 H5 小店索引站：
+   * 1) GitHub Contents API 实时主源；失败重试 2 次；
+   * 2) API 不可用时才切换 jsDelivr 多节点和 gh-proxy 镜像；
+   * 3) 页面用 localStorage 保存上次成功数据，并以 updatedAt 阻止旧镜像覆盖新数据。
+   *
+   * 这里只能填写公开数据地址。不要把腾讯文档令牌、GitHub PAT、
+   * 原始实名表地址或者带访问口令的链接写入本文件。
+   */
+  window.OWNER_DASHBOARD_CONFIG = Object.freeze({
+    apiBaseUrl: "https://hexi.ominivita.ltd:8443",
+    directProgressUrl: "https://hexi.ominivita.ltd:8443/api/progress",
+    // 正式看板只读取自托管 SQLite，禁止回退到旧的 GitHub 示例数据。
+    dataApi: "",
+    dataMirrorUrls: [],
+    apiRetries: 3,
+    retryDelayMs: 700,
+    refreshSeconds: 1800,
+    requestTimeoutMs: 8000,
+
+    // 正式发布腾讯文档收集表后替换。留空时使用发布包内的交互预览。
+    surveyUrl: "./survey.html",
+  });
+})();
+
+;
+(function () {
+  "use strict";
+
+  const config = window.OWNER_DASHBOARD_CONFIG || {};
+  const byId = (id) => document.getElementById(id);
+  const content = byId("dashboardContent");
+  const loading = byId("dashboardLoading");
+  const errorBox = byId("dashboardError");
+  const errorText = byId("dashboardErrorText");
+  const refreshButton = byId("refreshDashboard");
+  const modeBadge = byId("dashboardMode");
+  const updatedText = byId("dashboardUpdated");
+  const sourceText = byId("dashboardSource");
+
+  document.querySelectorAll("[data-survey-link]").forEach((link) => {
+    if (config.surveyUrl) link.href = config.surveyUrl;
+  });
+
+  let lastGoodData = null;
+  let lastFetchAt = 0;
+  let refreshTimer = null;
+  let requestSequence = 0;
+  const cacheKey = "owner_dashboard_progress_v1";
+
+  function readCachedData() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+      if (!cached) return null;
+      requireStructure(cached);
+      return cached;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function cacheData(data) {
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify(data));
+    } catch (_) {
+      // Private browsing may deny localStorage; the in-memory snapshot still works.
+    }
+  }
+
+  function number(value, fallback = 0) {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+  }
+
+  function optionalNumber(value) {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+  }
+
+  function integer(value, fallback = "—") {
+    const parsed = optionalNumber(value);
+    return parsed === null ? fallback : Math.round(parsed).toLocaleString("zh-CN");
+  }
+
+  function decimal(value, digits = 2, fallback = "—") {
+    const parsed = optionalNumber(value);
+    return parsed === null
+      ? fallback
+      : parsed.toLocaleString("zh-CN", { minimumFractionDigits: 0, maximumFractionDigits: digits });
+  }
+
+  function percentage(rate, fallback = "—") {
+    const parsed = optionalNumber(rate);
+    return parsed === null ? fallback : (parsed * 100).toFixed(1).replace(/\.0$/, "") + "%";
+  }
+
+  function computeRate(numerator, denominator, supplied) {
+    const explicit = optionalNumber(supplied);
+    if (explicit !== null) return Math.min(1, explicit);
+    const top = optionalNumber(numerator);
+    const bottom = optionalNumber(denominator);
+    return top !== null && bottom ? Math.min(1, top / bottom) : null;
+  }
+
+  function clampPercent(value) {
+    if (!Number.isFinite(value)) return 0;
+    return Math.max(0, Math.min(100, value));
+  }
+
+  function setText(id, value) {
+    const element = byId(id);
+    if (element) element.textContent = value;
+  }
+
+  function setBar(id, rate) {
+    const element = byId(id);
+    if (!element) return;
+    element.style.width = clampPercent((optionalNumber(rate) || 0) * 100) + "%";
+  }
+
+  function formatTimestamp(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "更新时间未提供";
+    return new Intl.DateTimeFormat("zh-CN", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(date).replace(/\//g, "-");
+  }
+
+  function requireStructure(data) {
+    if (!data || typeof data !== "object") throw new Error("数据不是有效对象");
+    if (number(data.schemaVersion) !== 2) throw new Error("不支持的数据结构版本");
+    if (!data.registration || !Array.isArray(data.byPhase) || !Array.isArray(data.byBuilding)) {
+      throw new Error("汇总文件缺少必要模块");
+    }
+    if (!data.updatedAt || Number.isNaN(new Date(data.updatedAt).getTime())) {
+      throw new Error("汇总文件缺少有效更新时间");
+    }
+    if (optionalNumber(data.registration.verified) === null || optionalNumber(data.registration.eligibleTotal) === null) {
+      throw new Error("登记人数或应联系基数缺失");
+    }
+    if (optionalNumber(data.registration.submitted) === null) throw new Error("已提交登记数缺失");
+  }
+
+  function renderForecast(forecast) {
+    const people = forecast.people || {};
+    const area = forecast.area || {};
+    const peopleRequired = number(people.required);
+    const peopleLow = number(people.low);
+    const peopleHigh = number(people.high);
+    const areaRequired = number(area.required);
+    const areaLow = number(area.low);
+    const areaHigh = number(area.high);
+
+    setText("forecastPeopleLow", integer(peopleLow));
+    setText("forecastPeopleHigh", integer(peopleHigh));
+    setText("requiredPeople", integer(peopleRequired));
+    setText("forecastAreaLow", decimal(areaLow));
+    setText("forecastAreaHigh", decimal(areaHigh));
+    setText("requiredArea", decimal(areaRequired));
+
+    const peopleScale = Math.max(peopleRequired, peopleHigh, 1) * 1.1;
+    const peopleStart = clampPercent((peopleLow / peopleScale) * 100);
+    const peopleEnd = Math.max(peopleStart, clampPercent((peopleHigh / peopleScale) * 100));
+    const peopleBar = byId("forecastPeopleBar");
+    peopleBar.style.setProperty("--range-start", peopleStart + "%");
+    peopleBar.style.setProperty("--range-end", peopleEnd + "%");
+    byId("requiredPeopleMark").style.left = clampPercent((peopleRequired / peopleScale) * 100) + "%";
+
+    const areaScale = Math.max(areaRequired, areaHigh, 1) * 1.1;
+    const areaStart = clampPercent((areaLow / areaScale) * 100);
+    const areaEnd = Math.max(areaStart, clampPercent((areaHigh / areaScale) * 100));
+    const areaBar = byId("forecastAreaBar");
+    areaBar.style.setProperty("--range-start", areaStart + "%");
+    areaBar.style.setProperty("--range-end", areaEnd + "%");
+    byId("requiredAreaMark").style.left = clampPercent((areaRequired / areaScale) * 100) + "%";
+
+    const peopleGap = Math.max(0, Math.ceil(peopleRequired - peopleHigh));
+    const areaGap = Math.max(0, areaRequired - areaHigh);
+    byId("peopleGap").textContent = peopleRequired > 0
+      ? peopleGap > 0
+        ? `目标情景距人数参考门槛约差 ${integer(peopleGap)} 人。${people.note || ""}`
+        : `目标情景已达到人数门槛参考值，仍需以正式签到和选票确认。${people.note || ""}`
+      : "尚未提供人数门槛参考值。";
+    byId("areaGap").textContent = areaRequired > 0
+      ? areaGap > 0
+        ? `目标情景距面积参考门槛约差 ${decimal(areaGap)} ㎡。${area.note || ""}`
+        : `目标情景已达到面积门槛参考值，仍需以正式核定面积和有效选票确认。${area.note || ""}`
+      : "尚未提供面积门槛参考值。";
+    setText("forecastMethod", forecast.method || "预测口径由数据汇总脚本提供；实际结果以法定记录为准。");
+  }
+
+  function renderAssistance(assistance) {
+    const container = byId("dashAssistance");
+    const definitions = [
+      ["materials", "查阅材料"],
+      ["proxy", "委托办理"],
+      ["onsite", "现场引导"],
+      ["home", "入户帮助"],
+      ["phone", "电话解释"],
+    ];
+    const entries = definitions.filter(([key]) => optionalNumber(assistance && assistance[key]) !== null);
+    container.replaceChildren();
+    entries.forEach(([key, label]) => {
+      const chip = document.createElement("span");
+      const name = document.createElement("b");
+      const value = document.createElement("strong");
+      name.textContent = label;
+      value.textContent = integer(assistance[key]) + " 人";
+      chip.append(name, value);
+      container.appendChild(chip);
+    });
+    if (!entries.length) {
+      const empty = document.createElement("em");
+      empty.textContent = "暂无分类汇总";
+      container.appendChild(empty);
+    }
+  }
+
+  function renderDashboard(data) {
+    const registration = data.registration;
+    const coverageRate = computeRate(registration.verified, registration.eligibleTotal, registration.coverageRate);
+    setText("dashVerified", integer(registration.verified));
+    setText("dashSubmitted", integer(registration.submitted));
+    setText("dashPending", integer(Math.max(0, number(registration.submitted) - number(registration.verified))));
+    setText("dashEligible", number(registration.eligibleTotal) > 0 ? integer(registration.eligibleTotal) : "待设置");
+    setText("dashCoverage", number(registration.eligibleTotal) > 0 ? percentage(coverageRate) : "待设置");
+    setBar("dashVerifiedBar", coverageRate);
+    setText("dashBuildings", integer(data.byBuilding.length));
+    setText("dashPhases", data.byPhase.length ? data.byPhase.map((item) => item.phase).join("、") : "暂无");
+    setText("dashAreaCount", integer(data.area && data.area.reportedCount));
+    setText("dashAreaVerified", integer(data.area && data.area.verifiedCount));
+    const totalPeople = number(registration.eligibleTotal);
+    const totalArea = number(registration.totalArea);
+    const quorum = data.quorumReference || {};
+    setText("refTotalPeople", totalPeople > 0 ? integer(totalPeople) : "待设置");
+    setText("refTotalArea", totalArea > 0 ? decimal(totalArea) : "待设置");
+    setText("refRequiredPeople", totalPeople > 0 ? integer(quorum.requiredPeople) + " 人" : "待设置");
+    setText("refRequiredArea", totalPeople > 0 && totalArea > 0 ? decimal(quorum.requiredArea) + " ㎡" : "待设置");
+    setText("quorumReferenceNote", totalPeople > 0 && totalArea > 0
+      ? "按当前正式清册基数计算：参与人数不得少于 " + integer(quorum.requiredPeople) + " 人，且参与专有部分面积不得少于 " + decimal(quorum.requiredArea) + "㎡。这只是参与门槛，最终是否通过还须满足参与者同意比例。"
+      : "正式清册基数尚未填写完整，暂不能计算参与门槛。");
+    const inventory = data.inventory || {};
+    const invBuildings = number(inventory.totalBuildings);
+    const invHouseholds = number(inventory.totalHouseholds);
+    const invSoldHouseholds = number(inventory.soldHouseholds);
+    const invUnsoldHouseholds = number(inventory.unsoldHouseholds);
+    const invTotalArea = number(inventory.totalArea);
+    const invSoldArea = number(inventory.soldArea);
+    const invUnsoldArea = number(inventory.unsoldArea);
+    setText("invBuildings", invBuildings > 0 ? integer(invBuildings) : "待设置");
+    setText("invHouseholds", invHouseholds > 0 ? integer(invHouseholds) : "待设置");
+    setText("invSoldHouseholds", invHouseholds > 0 ? integer(invSoldHouseholds) : "待设置");
+    setText("invUnsoldHouseholds", invHouseholds > 0 ? integer(invUnsoldHouseholds) : "待设置");
+    setText("invTotalArea", invTotalArea > 0 ? decimal(invTotalArea) : "待设置");
+    setText("invSoldArea", invTotalArea > 0 ? decimal(invSoldArea) : "待设置");
+    setText("invUnsoldArea", invTotalArea > 0 ? decimal(invUnsoldArea) : "待设置");
+    const householdsCheck = byId("householdsCheck");
+    const areaCheck = byId("areaCheck");
+    if (invHouseholds > 0) {
+      const ok = Boolean(inventory.householdsReconciled);
+      householdsCheck.className = ok ? "ok" : "fail";
+      householdsCheck.textContent = ok ? "✓ 户数闭合：已售 " + integer(invSoldHouseholds) + " + 未售 " + integer(invUnsoldHouseholds) + " = " + integer(invHouseholds) + " 户" : "× 户数不闭合，请核对分类口径";
+    } else {
+      householdsCheck.className = "";
+      householdsCheck.textContent = "户数闭合校验：待录入";
+    }
+    if (invTotalArea > 0) {
+      const ok = Boolean(inventory.areaReconciled);
+      areaCheck.className = ok ? "ok" : "fail";
+      areaCheck.textContent = ok ? "✓ 面积闭合：已售 " + decimal(invSoldArea) + " + 未售 " + decimal(invUnsoldArea) + " = " + decimal(invTotalArea) + "㎡" : "× 面积不闭合，请核对面积口径";
+    } else {
+      areaCheck.className = "";
+      areaCheck.textContent = "面积闭合校验：待录入";
+    }
+    if (inventory.note) setText("inventoryNote", inventory.note + " 如含安置房、自持房等其他类别，应先按正式分类说明口径，不能强行凑数。");
+    const phaseBox = byId("phaseBreakdown");
+    const capacityBox = byId("capacityBreakdown");
+    phaseBox.replaceChildren();
+    capacityBox.replaceChildren();
+    data.byPhase.forEach((item) => {
+      const row = document.createElement("div");
+      const label = document.createElement("span");
+      const value = document.createElement("strong");
+      label.textContent = item.phase;
+      value.textContent = "已核验 " + integer(item.verified) + " / 提交 " + integer(item.submitted);
+      row.append(label, value);
+      phaseBox.appendChild(row);
+    });
+    if (!data.byPhase.length) {
+      const empty = document.createElement("div");
+      empty.textContent = "暂无登记汇总";
+      phaseBox.appendChild(empty);
+    }
+    (data.participantTypes || []).forEach((item) => {
+      const row = document.createElement("div");
+      const label = document.createElement("span");
+      const value = document.createElement("strong");
+      label.textContent = item.capacity;
+      value.textContent = integer(item.count) + " 户";
+      row.append(label, value);
+      capacityBox.appendChild(row);
+    });
+    setText("dashAreaNote", data.area && data.area.note
+      ? data.area.note
+      : "自报面积只作登记和核验，不公开逐户面积，也不直接作为法定表决面积。");
+  }
+
+  function updateMode(data) {
+    if (data.dataMode === "live") {
+      modeBadge.textContent = "公开汇总";
+      modeBadge.className = "dashboard-badge live";
+    } else {
+      modeBadge.textContent = "示例数据";
+      modeBadge.className = "dashboard-badge sample";
+    }
+  }
+
+  function setRefreshing(refreshing) {
+    refreshButton.disabled = refreshing;
+    refreshButton.classList.toggle("refreshing", refreshing);
+  }
+
+  async function fetchWithTimeout(url) {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), number(config.requestTimeoutMs, 8000));
+    try {
+      const separator = url.includes("?") ? "&" : "?";
+      const response = await fetch(url + separator + "_=" + Date.now(), {
+        method: "GET",
+        mode: "cors",
+        credentials: "omit",
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error("数据服务器返回 HTTP " + response.status);
+      const text = await response.text();
+      try {
+        return JSON.parse(text);
+      } catch (_) {
+        throw new Error("返回内容不是有效的 JSON，请检查仓库文件或分支地址");
+      }
+    } catch (error) {
+      if (error.name === "AbortError") throw new Error("读取数据超时");
+      throw error;
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  function decodeBase64Utf8(base64) {
+    const binary = atob(String(base64).replace(/\s/g, ""));
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  function wait(milliseconds) {
+    return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+  }
+
+  async function fetchFromGitHubApi() {
+    if (!config.dataApi) throw new Error("未配置 GitHub API 主源");
+    const attempts = Math.max(1, number(config.apiRetries, 3));
+    let lastError = null;
+    for (let attempt = 1; attempt <= attempts; attempt += 1) {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), number(config.requestTimeoutMs, 8000));
+      try {
+        const url = config.dataApi + (config.dataApi.includes("?") ? "&" : "?") + "_=" + Date.now();
+        const response = await fetch(url, {
+          method: "GET",
+          mode: "cors",
+          credentials: "omit",
+          cache: "no-store",
+          headers: {
+            Accept: "application/vnd.github+json",
+          },
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("GitHub API 返回 HTTP " + response.status);
+        const envelope = await response.json();
+        if (!envelope || typeof envelope.content !== "string") {
+          throw new Error("GitHub API 返回内容缺少文件数据");
+        }
+        return JSON.parse(decodeBase64Utf8(envelope.content));
+      } catch (error) {
+        lastError = error.name === "AbortError" ? new Error("读取超时") : error;
+        if (attempt < attempts) await wait(number(config.retryDelayMs, 700) * attempt);
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    }
+    throw lastError || new Error("GitHub API 读取失败");
+  }
+
+  function notOlderThanSaved(data) {
+    const remoteTime = Date.parse(data.updatedAt || "");
+    const localTime = lastGoodData ? Date.parse(lastGoodData.updatedAt || "") : 0;
+    if (Number.isFinite(remoteTime) && Number.isFinite(localTime) && localTime && remoteTime < localTime) {
+      throw new Error("镜像快照早于本机已保存数据，已丢弃");
+    }
+  }
+
+  async function fetchDashboardData() {
+    const failures = [];
+    if (config.directProgressUrl) {
+      try {
+        const data = await fetchWithTimeout(config.directProgressUrl);
+        requireStructure(data);
+        notOlderThanSaved(data);
+        return { data, source: "自托管 SQLite 实时读取" };
+      } catch (error) {
+        failures.push("自托管接口：" + error.message);
+      }
+    }
+    try {
+      const data = await fetchFromGitHubApi();
+      requireStructure(data);
+      notOlderThanSaved(data);
+      return { data, source: "GitHub API 实时读取" };
+    } catch (error) {
+      failures.push("GitHub API：" + error.message);
+    }
+
+    const mirrors = Array.isArray(config.dataMirrorUrls) ? config.dataMirrorUrls.filter(Boolean) : [];
+    for (const url of mirrors) {
+      try {
+        const data = await fetchWithTimeout(url);
+        requireStructure(data);
+        notOlderThanSaved(data);
+        return { data, source: "备用公开镜像" };
+      } catch (error) {
+        failures.push("备用镜像：" + error.message);
+      }
+    }
+    throw new Error(failures.join("；"));
+  }
+
+  async function refresh() {
+    const sequence = ++requestSequence;
+    const hasSource = Boolean(config.directProgressUrl) || Boolean(config.dataApi) ||
+      (Array.isArray(config.dataMirrorUrls) && config.dataMirrorUrls.some(Boolean));
+    if (!hasSource) {
+      loading.hidden = true;
+      content.hidden = true;
+      errorBox.hidden = false;
+      errorText.textContent = "尚未在 dashboard-config.js 中配置公开汇总 JSON 地址。";
+      return;
+    }
+    setRefreshing(true);
+    errorBox.hidden = true;
+    if (!lastGoodData) loading.hidden = false;
+    try {
+      const result = await fetchDashboardData();
+      const data = result.data;
+      requireStructure(data);
+      if (sequence !== requestSequence) return;
+      lastGoodData = data;
+      lastFetchAt = Date.now();
+      cacheData(data);
+      renderDashboard(data);
+      updateMode(data);
+      updatedText.textContent = "数据截至 " + formatTimestamp(data.updatedAt);
+      sourceText.textContent = (data.sourceLabel || "公开脱敏汇总数据，由授权管理员定期发布") + " · " + result.source;
+      loading.hidden = true;
+      errorBox.hidden = true;
+      content.hidden = false;
+    } catch (error) {
+      if (sequence !== requestSequence) return;
+      loading.hidden = true;
+      if (lastGoodData) {
+        errorBox.hidden = false;
+        errorText.textContent = "本次刷新失败，页面继续显示上次成功读取的数据，请留意上方更新时间。原因：" + error.message;
+      } else {
+        content.hidden = true;
+        errorBox.hidden = false;
+        errorText.textContent = "无法读取公开汇总文件。请确认 dashboard-config.js 地址、仓库分支、文件路径和跨域访问是否正常。技术信息：" + error.message;
+        updatedText.textContent = "尚未取得有效汇总数据";
+        sourceText.textContent = "页面不会用演示数字代替实际登记";
+        modeBadge.textContent = "读取失败";
+        modeBadge.className = "dashboard-badge error";
+      }
+    } finally {
+      if (sequence === requestSequence) setRefreshing(false);
+    }
+  }
+
+  lastGoodData = readCachedData();
+  if (lastGoodData) {
+    renderDashboard(lastGoodData);
+    updateMode(lastGoodData);
+    updatedText.textContent = "本机缓存 · 数据截至 " + formatTimestamp(lastGoodData.updatedAt);
+    sourceText.textContent = (lastGoodData.sourceLabel || "公开脱敏汇总数据") + " · 正在后台核对最新版本";
+    loading.hidden = true;
+    content.hidden = false;
+  }
+
+  refreshButton.addEventListener("click", refresh);
+  refresh();
+
+  const refreshSeconds = Math.max(60, number(config.refreshSeconds, 1800));
+  refreshTimer = window.setInterval(() => {
+    if (!document.hidden) refresh();
+  }, refreshSeconds * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && lastGoodData && Date.now() - lastFetchAt >= refreshSeconds * 1000) refresh();
+  });
+  window.addEventListener("beforeunload", () => window.clearInterval(refreshTimer));
+})();
+
+;
+(function () {
+  "use strict";
+
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+
+  const toc = document.getElementById("toc");
+  const menuButton = document.getElementById("menuButton");
+  const tocClose = document.getElementById("tocClose");
+  const mobileOverlay = document.getElementById("mobileOverlay");
+
+  function setMenu(open) {
+    toc.classList.toggle("open", open);
+    mobileOverlay.classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+
+  menuButton.addEventListener("click", () => setMenu(true));
+  tocClose.addEventListener("click", () => setMenu(false));
+  mobileOverlay.addEventListener("click", () => setMenu(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
+  });
+
+  document.querySelectorAll(".toc-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (window.innerWidth <= 860) setMenu(false);
+    });
+  });
+
+  const progressBar = document.getElementById("progressBar");
+  function updateReadingProgress() {
+    const doc = document.documentElement;
+    const scrollable = doc.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+    progressBar.style.width = progress + "%";
+  }
+  window.addEventListener("scroll", updateReadingProgress, { passive: true });
+  window.addEventListener("resize", updateReadingProgress);
+  updateReadingProgress();
+
+  const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+  const observed = tocLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (!visible.length) return;
+        const id = "#" + visible[0].target.id;
+        tocLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === id));
+      },
+      { rootMargin: "-18% 0px -70% 0px", threshold: 0 }
+    );
+    observed.forEach((section) => observer.observe(section));
+  }
+
+  document.getElementById("printButton").addEventListener("click", () => window.print());
+
+  const fields = {
+    totalPeople: document.getElementById("totalPeople"),
+    totalArea: document.getElementById("totalArea"),
+    joinPeople: document.getElementById("joinPeople"),
+    joinArea: document.getElementById("joinArea"),
+    yesPeople: document.getElementById("yesPeople"),
+    yesArea: document.getElementById("yesArea"),
+  };
+  const results = document.getElementById("calcResults");
+
+  function value(key) {
+    const number = Number(fields[key].value);
+    return Number.isFinite(number) && number >= 0 ? number : 0;
+  }
+
+  function ratio(numerator, denominator) {
+    return denominator > 0 ? numerator / denominator : 0;
+  }
+
+  function percent(number) {
+    return (number * 100).toFixed(2).replace(/\.?0+$/, "") + "%";
+  }
+
+  function metric(label, rate, passed, passText, failText) {
+    return `
+      <div class="calc-result ${passed ? "pass" : "fail"}">
+        <span>${label}</span>
+        <strong>${percent(rate)}</strong>
+        <small>${passed ? passText : failText}</small>
+      </div>`;
+  }
+
+  function calculate() {
+    const totalPeople = value("totalPeople");
+    const totalArea = value("totalArea");
+    const joinPeople = value("joinPeople");
+    const joinArea = value("joinArea");
+    const yesPeople = value("yesPeople");
+    const yesArea = value("yesArea");
+
+    const invalid =
+      joinPeople > totalPeople ||
+      joinArea > totalArea ||
+      yesPeople > joinPeople ||
+      yesArea > joinArea;
+
+    const joinPeopleRate = ratio(joinPeople, totalPeople);
+    const joinAreaRate = ratio(joinArea, totalArea);
+    const yesPeopleRate = ratio(yesPeople, joinPeople);
+    const yesAreaRate = ratio(yesArea, joinArea);
+
+    const joinPeoplePass = totalPeople > 0 && joinPeopleRate >= 2 / 3;
+    const joinAreaPass = totalArea > 0 && joinAreaRate >= 2 / 3;
+    const yesPeoplePass = joinPeople > 0 && yesPeopleRate > 0.5;
+    const yesAreaPass = joinArea > 0 && yesAreaRate > 0.5;
+    const passed = !invalid && joinPeoplePass && joinAreaPass && yesPeoplePass && yesAreaPass;
+
+    results.innerHTML =
+      metric("人数参与率", joinPeopleRate, joinPeoplePass, "达到 ≥2/3", "不足 2/3") +
+      metric("面积参与率", joinAreaRate, joinAreaPass, "达到 ≥2/3", "不足 2/3") +
+      metric("同意 / 参与人数", yesPeopleRate, yesPeoplePass, "超过 1/2", "未超过 1/2") +
+      metric("同意 / 参与面积", yesAreaRate, yesAreaPass, "超过 1/2", "未超过 1/2") +
+      metric("综合结果", passed ? 1 : 0, passed, "两项门槛均达到", "至少一项未达到");
+
+    const summary = document.createElement("div");
+    summary.className = "calc-summary" + (passed ? "" : " fail");
+    if (invalid) {
+      summary.textContent = "输入关系有误：参与数不能大于总数，同意数不能大于参与数。";
+    } else if (passed) {
+      summary.textContent = "按当前输入，该议题达到一般业主共同决定的参与门槛和通过门槛。";
+    } else {
+      summary.textContent = "按当前输入，该议题尚未同时达到法定门槛。请分别核对参与和同意的人数、面积。";
+    }
+    results.appendChild(summary);
+  }
+
+  Object.values(fields).forEach((input) => {
+    input.addEventListener("input", calculate);
+  });
+  calculate();
+
+  const storageKey = "hn-owner-guide-checks-v1";
+  const checks = Array.from(document.querySelectorAll("[data-check]"));
+  const checkCount = document.getElementById("checkCount");
+
+  function readSaved() {
+    try {
+      return JSON.parse(localStorage.getItem(storageKey) || "{}");
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveChecks() {
+    const state = {};
+    checks.forEach((checkbox) => {
+      state[checkbox.dataset.check] = checkbox.checked;
+    });
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    } catch (_) {
+      // Private browsing may deny localStorage; the checklist still works for this page view.
+    }
+    checkCount.textContent = checks.filter((checkbox) => checkbox.checked).length + " / " + checks.length;
+  }
+
+  const saved = readSaved();
+  checks.forEach((checkbox) => {
+    checkbox.checked = Boolean(saved[checkbox.dataset.check]);
+    checkbox.addEventListener("change", saveChecks);
+  });
+  saveChecks();
+
+  document.getElementById("resetChecks").addEventListener("click", () => {
+    checks.forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+    saveChecks();
+  });
+})();
+
+</script>
+</body>
+</html>

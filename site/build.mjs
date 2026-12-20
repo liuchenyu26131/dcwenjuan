@@ -28,6 +28,7 @@ guide = guide.replace(
   )
 );
 writeFileSync(join(distRoot, "i.html"), guide, "utf8");
+writeFileSync(join(repoRoot, "i.html"), guide, "utf8");
 
 let survey = read("survey", "index.html");
 survey = survey.replace(
@@ -57,6 +58,6 @@ admin = admin.replace(
 admin = admin.replaceAll('href="../i.html"', 'href="i.html"');
 writeFileSync(join(distRoot, "admin.html"), admin, "utf8");
 
-console.log(`Built dist/i.html (${Buffer.byteLength(guide)} bytes)`);
+console.log(`Built i.html and dist/i.html (${Buffer.byteLength(guide)} bytes)`);
 console.log(`Built dist/survey.html (${Buffer.byteLength(survey)} bytes)`);
 console.log(`Built dist/admin.html (${Buffer.byteLength(admin)} bytes)`);
