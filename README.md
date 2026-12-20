@@ -5,9 +5,9 @@
 ## 一、线上入口
 
 ```text
-业主指南与登记：https://hexi.ominivita.ltd/
-管理员台账：    https://hexi.ominivita.ltd/admin.html
-公开接口：      https://hexi.ominivita.ltd/api/progress
+业主指南与登记：https://hexi.ominivita.ltd:8443/
+管理员台账：    https://hexi.ominivita.ltd:8443/admin.html
+公开接口：      https://hexi.ominivita.ltd:8443/api/progress
 ```
 
 当前只提供 IPv6 AAAA。支持 IPv6 的电脑和手机可以直接访问；只有 IPv4 的网络不能直接打开新站点，原静态服务器可作为指南展示备份。
@@ -22,7 +22,7 @@
   └─ HTTPS POST /api/register
               │
               ▼
-OpenWrt Caddy :443
+OpenWrt Caddy :8443
   ├─ /、/admin.html 静态页面
   └─ /api/* → 127.0.0.1:8787
               │
@@ -51,7 +51,7 @@ SQLite /srv/hexi/data/registrations.sqlite3
 
 ## 四、业主登记
 
-业主打开 `https://hexi.ominivita.ltd/`，点击“一户一档登记”，填写：
+业主打开 `https://hexi.ominivita.ltd:8443/`，点击“一户一档登记”，填写：
 
 - 期数：一期、二期；
 - 栋数：一栋至五十栋；
@@ -65,7 +65,7 @@ SQLite /srv/hexi/data/registrations.sqlite3
 
 ## 五、管理员操作
 
-打开 `https://hexi.ominivita.ltd/admin.html`，输入管理员令牌文件中的内容：
+打开 `https://hexi.ominivita.ltd:8443/admin.html`，输入管理员令牌文件中的内容：
 
 ```text
 _管理员私密/cloudflare-admin-api-token.txt
@@ -102,7 +102,7 @@ _管理员私密/cloudflare-admin-api-token.txt
 /srv/hexi/data/registrations.sqlite3
 ```
 
-`ddns-go` 监听局域网 `192.168.100.1:9876`，用于在软路由界面查看 AAAA 更新状态；不对公网开放。Caddy 仅开放 IPv6 TCP 443。`hexi-api` 只监听 `127.0.0.1:8787`。
+`ddns-go` 监听局域网 `192.168.100.1:9876`，用于在软路由界面查看 AAAA 更新状态；不对公网开放。Caddy 仅开放 IPv6 TCP 8443。`hexi-api` 只监听 `127.0.0.1:8787`。实测宽带侧拦截标准443入站，因此保留8443专用端口。
 
 ## 七、IPv6 与 HTTPS
 
@@ -158,7 +158,7 @@ GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o hex
 
 ## 十、安全与使用边界
 
-- 只开放 IPv6 TCP 443；不开放 LuCI、SSH、ddns-go 管理页或 API 8787。
+- 只开放 IPv6 TCP 8443；不开放 LuCI、SSH、ddns-go 管理页或 API 8787。
 - 登记接口是公开写入端点，允许业主提交，但没有公开读取接口。
 - 管理员接口必须携带高熵 Bearer Token，令牌只保存在 OpenWrt root-only 文件和当前管理员页面内存。
 - 静态页面不能代替产权核验；管理员应使用正式业主清册核对，核验状态才计入公开汇总。
