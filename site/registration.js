@@ -93,7 +93,8 @@
         participantName: $("regParticipantName").value.trim(),
         participantCapacity: $("regCapacity").value,
       };
-      const response = await fetch("/api/register", {
+      const apiBaseUrl = window.OWNER_DASHBOARD_CONFIG && window.OWNER_DASHBOARD_CONFIG.apiBaseUrl || "";
+      const response = await fetch(apiBaseUrl + "/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         credentials: "omit",

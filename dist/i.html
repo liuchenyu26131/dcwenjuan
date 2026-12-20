@@ -3634,7 +3634,8 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         participantName: $("regParticipantName").value.trim(),
         participantCapacity: $("regCapacity").value,
       };
-      const response = await fetch("/api/register", {
+      const apiBaseUrl = window.OWNER_DASHBOARD_CONFIG && window.OWNER_DASHBOARD_CONFIG.apiBaseUrl || "";
+      const response = await fetch(apiBaseUrl + "/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         credentials: "omit",
@@ -3695,7 +3696,8 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
    * 原始实名表地址或者带访问口令的链接写入本文件。
    */
   window.OWNER_DASHBOARD_CONFIG = Object.freeze({
-    directProgressUrl: "/api/progress",
+    apiBaseUrl: "https://hexi.ominivita.ltd:8443",
+    directProgressUrl: "https://hexi.ominivita.ltd:8443/api/progress",
     dataApi: "https://api.github.com/repos/liuchenyu26131/dcwenjuan/contents/dashboard/progress.json?ref=main",
     dataMirrorUrls: [
       "https://fastly.jsdelivr.net/gh/liuchenyu26131/dcwenjuan@main/dashboard/progress.json",

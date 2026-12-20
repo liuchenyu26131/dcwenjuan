@@ -5,12 +5,14 @@
 ## 一、线上入口
 
 ```text
-业主指南与登记：https://hexi.ominivita.ltd:8443/
+推荐业主入口：  https://sps.yy-gp.com/hklmf/i.html （上传最新 dist/i.html）
 管理员台账：    https://hexi.ominivita.ltd:8443/admin.html
-公开接口：      https://hexi.ominivita.ltd:8443/api/progress
+后端接口：      https://hexi.ominivita.ltd:8443/api/progress
 ```
 
-当前只提供 IPv6 AAAA。支持 IPv6 的电脑和手机可以直接访问；只有 IPv4 的网络不能直接打开新站点，原静态服务器可作为指南展示备份。
+`ominivita.ltd` 未办理ICP备案，直接作为微信内顶级网页可能触发安全提醒。因此推荐把业主指南和登记表部署在已有的 `sps.yy-gp.com` 静态入口，页面在后台调用 `hexi.ominivita.ltd:8443/api/*`。后端域名只用于跨域接口，不直接发给业主在微信中打开。
+
+当前后端只提供 IPv6 AAAA。支持 IPv6 的设备可以提交登记；只有 IPv4 的网络无法连接后端。管理员页面也只在需要管理时打开，不向业主群发布。
 
 ## 二、系统结构
 
