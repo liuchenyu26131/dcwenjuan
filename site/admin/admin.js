@@ -112,9 +112,11 @@
 
   $("saveSettings").addEventListener("click", async () => {
     const eligibleTotal = Number($("eligibleTotal").value);
-    if (!Number.isInteger(eligibleTotal) || eligibleTotal <= 0) { toast("请输入有效的应登记总数"); return; }
+    const totalArea = Number($("totalArea").value);
+    if (!Number.isInteger(eligibleTotal) || eligibleTotal <= 0) { toast("请输入有效的总业主代表数"); return; }
+    if (!Number.isFinite(totalArea) || totalArea <= 0) { toast("请输入有效的专有部分总面积"); return; }
     try {
-      await request("/api/admin/settings", { method: "POST", body: JSON.stringify({ eligibleTotal }) });
+      await request("/api/admin/settings", { method: "POST", body: JSON.stringify({ eligibleTotal, totalArea }) });
       $("settingsMessage").textContent = "已保存，公开看板将实时读取";
       $("settingsMessage").className = "message ok";
       toast("正式基数已保存");

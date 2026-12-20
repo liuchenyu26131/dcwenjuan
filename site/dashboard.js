@@ -209,6 +209,16 @@
     setText("dashPhases", data.byPhase.length ? data.byPhase.map((item) => item.phase).join("、") : "暂无");
     setText("dashAreaCount", integer(data.area && data.area.reportedCount));
     setText("dashAreaVerified", integer(data.area && data.area.verifiedCount));
+    const totalPeople = number(registration.eligibleTotal);
+    const totalArea = number(registration.totalArea);
+    const quorum = data.quorumReference || {};
+    setText("refTotalPeople", totalPeople > 0 ? integer(totalPeople) : "待设置");
+    setText("refTotalArea", totalArea > 0 ? decimal(totalArea) : "待设置");
+    setText("refRequiredPeople", totalPeople > 0 ? integer(quorum.requiredPeople) + " 人" : "待设置");
+    setText("refRequiredArea", totalPeople > 0 && totalArea > 0 ? decimal(quorum.requiredArea) + " ㎡" : "待设置");
+    setText("quorumReferenceNote", totalPeople > 0 && totalArea > 0
+      ? "按当前正式清册基数计算：参与人数不得少于 " + integer(quorum.requiredPeople) + " 人，且参与专有部分面积不得少于 " + decimal(quorum.requiredArea) + "㎡。这只是参与门槛，最终是否通过还须满足参与者同意比例。"
+      : "正式清册基数尚未填写完整，暂不能计算参与门槛。");
     const phaseBox = byId("phaseBreakdown");
     const capacityBox = byId("capacityBreakdown");
     phaseBox.replaceChildren();

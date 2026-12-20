@@ -2952,6 +2952,135 @@ main {
   }
 }
 
+.quorum-reference {
+  margin-top: 12px;
+  padding: 22px 23px 18px;
+  color: #f7f3ee;
+  background: #1a1a1a;
+  border: 1px solid #33302c;
+  border-radius: 8px;
+}
+
+.quorum-reference-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 17px;
+}
+
+.quorum-reference-head > div {
+  display: grid;
+}
+
+.quorum-reference-head span {
+  color: #ff8126;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+}
+
+.quorum-reference-head h3 {
+  margin: 3px 0 0;
+  color: #fff;
+  font-size: 18px;
+}
+
+.quorum-reference-head p {
+  max-width: 520px;
+  margin: 0;
+  color: #bcb6af;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.quorum-reference-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.quorum-reference-grid > div {
+  min-width: 0;
+  padding: 14px;
+  background: #262422;
+  border: 1px solid #393631;
+  border-radius: 6px;
+}
+
+.quorum-reference-grid span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #d4cec6;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.quorum-reference-grid svg {
+  color: #ff7a18;
+  font-size: 15px;
+}
+
+.quorum-reference-grid strong {
+  display: block;
+  margin-top: 8px;
+  color: #ff8f35;
+  font: 700 24px/1.2 Georgia, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.quorum-reference-grid small {
+  display: block;
+  margin-top: 4px;
+  color: #8f8982;
+  font-size: 9px;
+}
+
+.quorum-reference-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 13px 0 0;
+  color: #c7c1ba;
+  font-size: 10px;
+}
+
+.quorum-reference-note svg {
+  flex: none;
+  margin-top: 1px;
+  color: #ff8126;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .quorum-reference {
+    padding: 19px 16px 16px;
+  }
+
+  .quorum-reference-head {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .quorum-reference-head p {
+    text-align: left;
+  }
+
+  .quorum-reference-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .quorum-reference-grid > div {
+    padding: 12px;
+  }
+
+  .quorum-reference-grid strong {
+    font-size: 20px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -3717,6 +3846,20 @@ body {
               </article>
             </div>
 
+            <div class="quorum-reference">
+              <div class="quorum-reference-head">
+                <div><span>正式清册基数</span><h3>本次表决参与门槛参考</h3></div>
+                <p>由管理员依据正式业主清册录入。以下分母和三分之二门槛应在表决前向业主公开，不能使用登记人数或自报面积代替。</p>
+              </div>
+              <div class="quorum-reference-grid">
+                <div><span><i data-lucide="users-round"></i>总业主代表数</span><strong id="refTotalPeople">—</strong><small>户 / 人</small></div>
+                <div><span><i data-lucide="ruler"></i>专有部分总面积</span><strong id="refTotalArea">—</strong><small>㎡</small></div>
+                <div><span><i data-lucide="user-check"></i>参与人数最低要求</span><strong id="refRequiredPeople">—</strong><small>不少于总数的 2/3</small></div>
+                <div><span><i data-lucide="calculator"></i>参与面积最低要求</span><strong id="refRequiredArea">—</strong><small>不少于总面积的 2/3</small></div>
+              </div>
+              <p class="quorum-reference-note"><i data-lucide="info"></i><span id="quorumReferenceNote">管理员尚未录入正式清册基数。</span></p>
+            </div>
+
             <div class="dashboard-footnotes">
               <div><i data-lucide="database"></i><p><strong>数据口径</strong><span id="dashAreaNote">自报房产证面积只作家庭登记和核验，不公开逐户面积，也不直接作为法定表决面积。</span></p></div>
               <div><i data-lucide="shield-check"></i><p><strong>隐私边界</strong><span>公开页面只读取汇总 JSON，不读取管理员私钥、个人登记码、姓名、房号或者逐户面积。</span></p></div>
@@ -4360,6 +4503,16 @@ body {
     setText("dashPhases", data.byPhase.length ? data.byPhase.map((item) => item.phase).join("、") : "暂无");
     setText("dashAreaCount", integer(data.area && data.area.reportedCount));
     setText("dashAreaVerified", integer(data.area && data.area.verifiedCount));
+    const totalPeople = number(registration.eligibleTotal);
+    const totalArea = number(registration.totalArea);
+    const quorum = data.quorumReference || {};
+    setText("refTotalPeople", totalPeople > 0 ? integer(totalPeople) : "待设置");
+    setText("refTotalArea", totalArea > 0 ? decimal(totalArea) : "待设置");
+    setText("refRequiredPeople", totalPeople > 0 ? integer(quorum.requiredPeople) + " 人" : "待设置");
+    setText("refRequiredArea", totalPeople > 0 && totalArea > 0 ? decimal(quorum.requiredArea) + " ㎡" : "待设置");
+    setText("quorumReferenceNote", totalPeople > 0 && totalArea > 0
+      ? "按当前正式清册基数计算：参与人数不得少于 " + integer(quorum.requiredPeople) + " 人，且参与专有部分面积不得少于 " + decimal(quorum.requiredArea) + "㎡。这只是参与门槛，最终是否通过还须满足参与者同意比例。"
+      : "正式清册基数尚未填写完整，暂不能计算参与门槛。");
     const phaseBox = byId("phaseBreakdown");
     const capacityBox = byId("capacityBreakdown");
     phaseBox.replaceChildren();

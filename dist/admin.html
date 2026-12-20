@@ -42,7 +42,7 @@ textarea,input[type=password],input[type=number],.field input{width:100%;padding
 
     <section class="panel" id="settingsPanel" hidden>
       <div class="panel-title"><span>03</span><div><h2>公开看板设置</h2><p>应登记总数必须来自正式业主清册或筹备组确认口径。</p></div></div>
-      <div class="key-row"><input id="eligibleTotal" type="number" min="1" step="1" placeholder="应登记业主代表总数"><button class="btn primary" id="saveSettings" type="button">保存基数并刷新公开看板</button><span id="settingsMessage" class="message"></span></div>
+      <div class="key-row"><input id="eligibleTotal" type="number" min="1" step="1" placeholder="总业主代表数"><input id="totalArea" type="number" min="0.01" step="0.01" placeholder="专有部分总面积（㎡）"><button class="btn primary" id="saveSettings" type="button">保存正式基数</button><span id="settingsMessage" class="message"></span></div>
       <p class="message">公开接口只显示提交数、核验数、分期分栋统计和参与人身份数量，不返回姓名、房号、逐户面积或回执。</p>
     </section>
   </main>
@@ -162,9 +162,11 @@ textarea,input[type=password],input[type=number],.field input{width:100%;padding
 
   $("saveSettings").addEventListener("click", async () => {
     const eligibleTotal = Number($("eligibleTotal").value);
-    if (!Number.isInteger(eligibleTotal) || eligibleTotal <= 0) { toast("请输入有效的应登记总数"); return; }
+    const totalArea = Number($("totalArea").value);
+    if (!Number.isInteger(eligibleTotal) || eligibleTotal <= 0) { toast("请输入有效的总业主代表数"); return; }
+    if (!Number.isFinite(totalArea) || totalArea <= 0) { toast("请输入有效的专有部分总面积"); return; }
     try {
-      await request("/api/admin/settings", { method: "POST", body: JSON.stringify({ eligibleTotal }) });
+      await request("/api/admin/settings", { method: "POST", body: JSON.stringify({ eligibleTotal, totalArea }) });
       $("settingsMessage").textContent = "已保存，公开看板将实时读取";
       $("settingsMessage").className = "message ok";
       toast("正式基数已保存");

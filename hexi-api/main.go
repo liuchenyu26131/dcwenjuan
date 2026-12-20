@@ -24,7 +24,7 @@ import (
 
 var (
 	allowedOrigins = map[string]bool{
-		"https://sps.yy-gp.com":          true,
+		"https://sps.yy-gp.com":           true,
 		"https://hexi.ominivita.ltd:8443": true,
 	}
 	capacities = map[string]bool{
@@ -113,6 +113,7 @@ CREATE TABLE IF NOT EXISTS households (
 CREATE INDEX IF NOT EXISTS idx_households_phase_building ON households(phase,building,status);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL);
 INSERT OR IGNORE INTO settings(key,value,updated_at) VALUES('eligible_total','0',datetime('now'));
+INSERT OR IGNORE INTO settings(key,value,updated_at) VALUES('total_area','0',datetime('now'));
 `
 	if _, err = db.Exec(schema); err != nil {
 		db.Close()
@@ -234,6 +235,8 @@ func (a *app) register(w http.ResponseWriter, r *http.Request) {
 func (a *app) progress(w http.ResponseWriter) {
 	var eligible int
 	_ = a.db.QueryRow(`SELECT CAST(value AS INTEGER) FROM settings WHERE key='eligible_total'`).Scan(&eligible)
+	var totalArea float64
+	_ = a.db.QueryRow(`SELECT CAST(value AS REAL) FROM settings WHERE key='total_area'`).Scan(&totalArea)
 	var submitted, verified, reported, verifiedArea int
 	_ = a.db.QueryRow(`SELECT COUNT(*), COALESCE(SUM(CASE WHEN status='verified' THEN 1 ELSE 0 END),0), COALESCE(SUM(CASE WHEN certificate_area>0 THEN 1 ELSE 0 END),0), COALESCE(SUM(CASE WHEN status='verified' AND certificate_area>0 THEN 1 ELSE 0 END),0) FROM households`).Scan(&submitted, &verified, &reported, &verifiedArea)
 	type phaseRow struct {
@@ -310,9 +313,15 @@ func (a *app) progress(w http.ResponseWriter) {
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
 		"schemaVersion": 2, "dataMode": mode, "updatedAt": time.Now().Format(time.RFC3339), "sourceLabel": source, "scopeLabel": "和喜御南台一二期",
-		"registration": map[string]any{"submitted": submitted, "verified": verified, "eligibleTotal": eligible, "coverageRate": rate},
+		"registration": map[string]any{"submitted": submitted, "verified": verified, "eligibleTotal": eligible, "totalArea": totalArea, "coverageRate": rate},
+		"quorumReference": map[string]any{
+			"requiredPeople": int(math.Ceil(float64(eligible) * 2 / 3)),
+			"requiredArea":   math.Round(totalArea*2/3*100) / 100,
+			"peopleRule":     "参与人数不少于总业主代表人数的三分之二",
+			"areaRule":       "参与面积不少于专有部分总面积的三分之二",
+		},
 		"byPhase": phases, "byBuilding": buildings,
-		"area": map[string]any{"reportedCount": reported, "verifiedCount": verifiedArea, "note": "自报房产证面积只作登记核验，不公开逐户面积，也不直接作为法定表决面积。"},
+		"area":             map[string]any{"reportedCount": reported, "verifiedCount": verifiedArea, "note": "自报房产证面积只作登记核验，不公开逐户面积，也不直接作为法定表决面积。"},
 		"participantTypes": participantTypes,
 	})
 }
@@ -362,9 +371,10 @@ func (a *app) admin(w http.ResponseWriter, r *http.Request, path string) {
 		return
 	}
 	var input struct {
-		ID            int64  `json:"id"`
-		Status        string `json:"status"`
-		EligibleTotal int    `json:"eligibleTotal"`
+		ID            int64   `json:"id"`
+		Status        string  `json:"status"`
+		EligibleTotal int     `json:"eligibleTotal"`
+		TotalArea     float64 `json:"totalArea"`
 	}
 	if err := decodeJSON(w, r, &input); err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "message": err.Error()})
@@ -393,12 +403,13 @@ func (a *app) admin(w http.ResponseWriter, r *http.Request, path string) {
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"ok": true})
 	case "/api/admin/settings":
-		if input.EligibleTotal <= 0 {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "message": "应登记总数无效"})
+		if input.EligibleTotal <= 0 || input.TotalArea <= 0 || input.TotalArea > 10000000 {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "message": "业主代表总数或专有部分总面积无效"})
 			return
 		}
 		_, _ = a.db.Exec(`INSERT INTO settings(key,value,updated_at) VALUES('eligible_total',?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at`, strconv.Itoa(input.EligibleTotal), now)
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "eligibleTotal": input.EligibleTotal})
+		_, _ = a.db.Exec(`INSERT INTO settings(key,value,updated_at) VALUES('total_area',?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at`, strconv.FormatFloat(input.TotalArea, 'f', 2, 64), now)
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "eligibleTotal": input.EligibleTotal, "totalArea": input.TotalArea})
 	default:
 		writeJSON(w, http.StatusNotFound, map[string]any{"ok": false, "message": "管理员接口不存在"})
 	}
